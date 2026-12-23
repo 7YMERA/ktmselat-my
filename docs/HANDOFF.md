@@ -112,8 +112,8 @@ Earlier attempts: a tram from Ayer Keroh to Banda Hilir planned in 2010, and a 1
 
 ## 7. What is built
 
-- Landing page with a live 3D station
-- Satellite map: drag, pinch, zoom, hover or tap a station for a turning preview
+- Scroll-driven landing intro: the Earth at night, the line lighting up from Butterworth to Iskandar Puteri, dawn over the coast, then a fall through cloud into Merlimau, Pontian and Kuala Selangor. The idea comes from Najmi's own site (7ymera.github.io). People who ask for reduced motion get a still page with one station
+- Globe map: a 3D Earth with the satellite map laid on it. Drag to turn, scroll or pinch to zoom, switch to night for city lights. Hover or tap a station for a large panel with a turning preview, joined to its pin by a dotted line. Without WebGL the old flat map is used
 - Station view: rotate, zoom, day and evening, thumbnail strip, arrow keys
 - "How it runs" page with the passing-track animation and the Melaka line
 - "Early design concepts" page (`#concepts`): floor plans, front views, tests and logo ideas, oldest first. Pictures are in `concepts/`
@@ -138,6 +138,10 @@ These are general station parts, not claims about a town. Each station's own loo
 **Layout, in metres from the centre (+z is the front):** platform 1 at z 8 to 13.1, tracks at z 15 and 19.2, platform 2 at z 21.1 to 25, road at about z 27 to 31, front garden from z 31.7. Props left over from the old layout are removed by `build()` if they would sit on the tracks or inside a wing.
 
 `life` holds each station's people, traffic and local details. Renders are in `docs/renders/`: `<slug>.jpg` from above, `<slug>-close.jpg` at eye level, and `<slug>-local.jpg` for five stations with local life worth a closer look. Label them "Concept" before posting.
+
+**The globe** is `world` in `index.html`, shared by the intro and the map. One unit is 0.3 degrees. `map.jpg` covers 100.0004 to 103.9004 E and 1.1206 to 5.6116 N, and all pins and lines are placed from it. `intro` holds the scroll timings: each caption's `data-a` and `data-b` are its start and end, from 0 to 1.
+
+**Earth pictures** in `earth/` come from NASA (Blue Marble and city lights, public domain), taken from Najmi's own site. The colour map was shifted to line up over South-East Asia and tinted to match this site's sea.
 
 **Adding a station**
 
