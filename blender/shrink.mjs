@@ -17,10 +17,11 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.glb') && (!only.len
   const doc = await io.read(dir + f), before = fs.statSync(dir + f).size;
   if (doc.getRoot().listExtensionsUsed().some(e => e.extensionName === 'EXT_meshopt_compression')) { console.log(f, 'already compressed,', kb(before)); continue }
   // Material names (glow, plants) matter to the site, so materials are never merged into a palette.
-  await doc.transform(dedup({ keepUniqueNames: true }), flatten());
+  const area = f === 'area.glb';   // props stay separate: the website places them one by one
+  await doc.transform(dedup({ keepUniqueNames: true }), ...(area ? [] : [flatten()]));
   // Meshes used many times (trees, palms, bushes) stay shared: copying them would make the file bigger.
   const uses = new Map(), shared = new Set(); for (const n of doc.getRoot().listNodes()) if (n.getMesh()) uses.set(n.getMesh(), (uses.get(n.getMesh()) || 0) + 1); uses.forEach((k, m) => k > 1 && m.listPrimitives().reduce((a, p) => a + (p.getIndices()?.getCount() || 0), 0) > 1500 && shared.add(m));
-  await doc.transform(join({ keepNamed: false, filter: n => !shared.has(n.getMesh()) }), prune({ keepAttributes: false, keepExtras: false }), weld(),
+  await doc.transform(...(area ? [] : [join({ keepNamed: false, filter: n => !shared.has(n.getMesh()) })]), prune({ keepAttributes: false, keepExtras: false }), weld(),
     reorder({ encoder: MeshoptEncoder }),
     quantize({ quantizePosition: 14, quantizeNormal: 8, quantizeTexcoord: 12, quantizeColor: 10 }));
   doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });

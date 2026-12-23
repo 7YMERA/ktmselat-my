@@ -18,7 +18,7 @@ for o in meshes:                       # flatten the hierarchy, keep placement
 for o in [o for o in sc.objects if o.type == 'EMPTY']: bpy.data.objects.remove(o)
 bev = 0
 m_ = re.search(r"['\n ]" + re.escape(n.replace('-', ' ')) + r"'?: \{[^}]*\br: ([\d.]+)", open('stations.js').read(), re.I); HALL = float(m_[1]) if m_ else 18   # where the ticket hall starts
-LOCAL = {'butterworth': ((-21.5, 8.2, 2.7), (0, 13, 2.6)), 'sungai-besar': ((3, 11.5, 2.2), (-11, 20, 1.4)), 'teluk-kemang': ((21.5, 1.5, 2.1), (13, 10, 3.6)), 'kuala-sungai-baru': ((18, -.5, 2.2), (24, 7, 1.7)), 'manjung': ((9.5, -44, 3.2), (-1, -33, 1.4))}   # slug: ((camera x, y, z), (target x, y, z)) in Blender axes, for stations with an extra picture of local life
+LOCAL = {'butterworth': ((-21.5, 12.7, 2.7), (0, 17.5, 2.6)), 'sungai-besar': ((3, 16, 2.2), (-11, 24.5, 1.4)), 'teluk-kemang': ((21.5, 6, 2.1), (13, 14.5, 3.6)), 'kuala-sungai-baru': ((18, 4, 2.2), (24, 11.5, 1.7)), 'manjung': ((9.5, -46, 3.2), (-1, -35, 1.4))}   # slug: ((camera x, y, z), (target x, y, z)) in Blender axes, for stations with an extra picture of local life
 ROUND = {k * 4 for k in range(8, 33)}   # triangle count of a capped cylinder with 8 to 32 sides
 for o in meshes:
     p = sum((o.matrix_world @ Vector(c) for c in o.bound_box), Vector()) / 8; x, y, z = p.x, -p.y, p.z   # y = web z axis

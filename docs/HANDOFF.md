@@ -114,7 +114,7 @@ Earlier attempts: a tram from Ayer Keroh to Banda Hilir planned in 2010, and a 1
 
 - Scroll-driven landing intro: the Earth at night, the line lighting up from Butterworth to Iskandar Puteri, dawn over the coast, then a fall through cloud into Merlimau, Pontian and Kuala Selangor. The idea comes from Najmi's own site (7ymera.github.io). People who ask for reduced motion get a still page with one station
 - Globe map: a 3D Earth with the satellite map laid on it. Drag to turn, scroll or pinch to zoom, switch to night for city lights. Hover or tap a station for a large panel with a turning preview, joined to its pin by a dotted line. Without WebGL the old flat map is used
-- Station view: rotate, zoom, day and evening, thumbnail strip, arrow keys
+- Station view: the whole area to the horizon, close-up stops with captions, a route line with phases, a map of Malaysia with the line lit up to this station, day and evening, arrow keys
 - "How it runs" page with the passing-track animation and the Melaka line
 - "Early design concepts" page (`#concepts`): floor plans, front views, tests and logo ideas, oldest first. Pictures are in `concepts/`
 - **28 stations in 3D.** Bagan Datuk is a bus stop and shows text only
@@ -128,16 +128,19 @@ Earlier attempts: a tram from Ayer Keroh to Banda Hilir planned in 2010, and a 1
 **What every station has**
 
 - Two electrified tracks and two platforms. Melaka Old Town has two tram tracks, low platforms and no overhead wire
-- A ticket hall on the right: staffed counter, ticket machines, gates and a departure board
+- A row of ticket gates in the middle, with covered seats behind them and about 5 m of open platform in front. The ticket hall is on the right (staffed counter, machines, departure board) and the amenities are on the left. Najmi asked for this layout: gates in the middle, counter to one side, seats behind the gates
+- Both platforms have sheltered seats, two priority seats with armrests, wheelchair spaces and a tactile path from the wide gate (`restSpot`, `priority`, `bay` and `guide`). Najmi asked for these with disabled people in mind, so keep them on every station
 - Amenities on the left: toilets, an accessible toilet, baby care, a surau and a kiosk
 - A covered footbridge with stairs and lifts. Melaka has a level crossing instead
 - Tactile strips, a wide gate, ramps, seats, bins, clear signs, and a road with buses, motorbikes and bicycles
 
 These are general station parts, not claims about a town. Each station's own look is in `STYLE` in `stations.js`: wall, roof, post and accent colours, and where the wings start.
 
-**Layout, in metres from the centre (+z is the front):** platform 1 at z 8 to 13.1, tracks at z 15 and 19.2, platform 2 at z 21.1 to 25, road at about z 27 to 31, front garden from z 31.7. Props left over from the old layout are removed by `build()` if they would sit on the tracks or inside a wing.
+**Layout, in metres from the centre (+z is the front):** waiting area at z 3.5 to 6.4, gates at z 7.2, platform 1 up to z 13.1, tracks at z 15 and 19.2, platform 2 at z 21.1 to 25 with its gates at z 26.1, road at about z 29 to 33, front garden from z 33.7. Props left over from the old layout are removed by `build()` if they would sit on the tracks or inside a wing. Station drawings still use the older positions: `build()` moves everything behind platform 1 back by `BACK` (4.5 m) and everything past the road out by `FRONT` (2 m).
 
 `life` holds each station's people, traffic and local details. Renders are in `docs/renders/`: `<slug>.jpg` from above, `<slug>-close.jpg` at eye level, and `<slug>-local.jpg` for five stations with local life worth a closer look. Label them "Concept" before posting.
+
+**The station page.** `land` in `index.html` draws everything beyond the 40 m model: ground, sea or river, tracks, road, trees, houses, hills, sky, and the arrival side (gerbang, parking, drop-off, path to the gates). `PL` holds each station's ground, coast, road and mural position, and must match `blender/stations.js`. `AR` says what grows and stands around it. The land is a typical setting for the area, not a survey of the real site. Repeated props come from `models/area.glb`. The home page and the map card still show the model on its round base. `LIFE`, `WALL` and `tourOf` hold the close-up stops, and captions only describe what is in the model. `PH` holds the phases for the route line. The outline of Malaysia is Natural Earth, public domain (`data/outline.json`, copied into `data.js`).
 
 **The globe** is `world` in `index.html`, shared by the intro and the map. One unit is 0.3 degrees. `map.jpg` covers 100.0004 to 103.9004 E and 1.1206 to 5.6116 N, and all pins and lines are placed from it. `intro` holds the scroll timings: each caption's `data-a` and `data-b` are its start and end, from 0 to 1.
 
@@ -147,7 +150,7 @@ These are general station parts, not claims about a town. Each station's own loo
 
 1. Model it in Blender, or add it to `stations.js` and run the two scripts.
 2. Export to `models/<slug>.glb`. The slug is the lowercase name with hyphens.
-3. Shrink it: `node shrink.mjs <slug>` from `blender/` (setup is at the top of that file). It skips models that are already shrunk.
+3. Shrink it: `node shrink.mjs <slug>` from `blender/` (setup is at the top of that file). It skips models that are already shrunk. For the shared props, export `area` from `draft.html`, copy it to `models/area.glb` and run `node shrink.mjs area`.
 4. Add its name to `MODELS` in `index.html`, and set `model_3d` to true in `data/stations.json`.
 
 **Model rules the site relies on:** disk radius 40 m, station centred, tracks in front. Materials named `glow…` light up in the evening. Materials named `plants…` sway. Kuala Selangor's fireflies are added in `index.html`.

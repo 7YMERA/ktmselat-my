@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 here = pathlib.Path(__file__).resolve().parent
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--allow-file-access-from-files']); g = b.new_page(); g.goto((here / 'draft.html').as_uri())
-    for n in g.evaluate('names'):
+    for n in ['area'] + g.evaluate('names'):   # 'area' holds the trees, houses and cars placed around every station
         if len(sys.argv) > 1 and n not in sys.argv[1:]: continue
         f = here / 'draft' / (n.lower().replace(' ', '-') + '.glb'); f.parent.mkdir(exist_ok=True)
         f.write_bytes(base64.b64decode(g.evaluate('n=>ex(n)', n))); print(f.name)

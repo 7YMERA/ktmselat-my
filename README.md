@@ -2,7 +2,7 @@
 
 A concept railway along the Strait of Melaka, with a 3D showcase of its stations. An independent idea by Najmi, not a KTMB or government project.
 
-**Site flow:** scroll-driven intro, globe map, then a station you can rotate and zoom. An early design concepts page shows how the stations took shape. "How it runs" explains the trains and the Melaka Heritage Line.
+**Site flow:** scroll-driven intro, globe map, then a station in its surroundings, with close-up stops, a route line and a small map of Malaysia. An early design concepts page shows how the stations took shape. "How it runs" explains the trains and the Melaka Heritage Line.
 
 ## Run it
 
@@ -24,7 +24,7 @@ Import the repo in Vercel with framework preset **Other**, no build command, out
 |---|---|
 | `index.html` | The whole site: styles, views and viewer code |
 | `data.js` | Station text, map positions, route lines, thumbnails |
-| `models/` | 3D stations exported from Blender (GLB) |
+| `models/` | 3D stations exported from Blender (GLB), plus `area.glb` with shared trees, houses and cars |
 | `concepts/` | Pictures on the early design concepts page |
 | `earth/` | Earth pictures for the globe, from NASA |
 | `map.jpg` | Satellite map, credit Esri, Maxar, Earthstar Geographics |
@@ -34,7 +34,7 @@ Import the repo in Vercel with framework preset **Other**, no build command, out
 | `blender/blend/` | Editable Blender files |
 | `blender/build.py` | Turns a draft into a `.blend`, a GLB and a render |
 | `blender/shrink.mjs` | Compresses the GLBs for the web |
-| `data/` | Clean station and route data (JSON, GeoJSON) |
+| `data/` | Clean station and route data (JSON, GeoJSON). The Malaysia outline is from Natural Earth, public domain |
 | `docs/` | Handoff, maps and renders |
 | `archive/illustrated-site/` | The earlier flat site, with drawings of all 28 stations |
 
