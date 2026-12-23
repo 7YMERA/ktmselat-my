@@ -2,7 +2,7 @@
 
 A concept railway along the Strait of Melaka, with a 3D showcase of its stations. An independent idea by Najmi, not a KTMB or government project.
 
-**Site flow:** landing page, satellite map, then a station you can rotate and zoom. "How it runs" explains the trains and the Melaka Heritage Line.
+**Site flow:** landing page, satellite map, then a station you can rotate and zoom. An early design concepts page shows how the stations took shape. "How it runs" explains the trains and the Melaka Heritage Line.
 
 ## Run it
 
@@ -25,6 +25,7 @@ Import the repo in Vercel with framework preset **Other**, no build command, out
 | `index.html` | The whole site: styles, views and viewer code |
 | `data.js` | Station text, map positions, route lines, thumbnails |
 | `models/` | 3D stations exported from Blender (GLB) |
+| `concepts/` | Pictures on the early design concepts page |
 | `map.jpg` | Satellite map, credit Esri, Maxar, Earthstar Geographics |
 | `vendor/` | three.js 0.147.0, its loader, and the Meshopt decoder |
 | `share.jpg`, `icon.svg`, `icon-180.png` | Link preview picture and icons |

@@ -4,17 +4,20 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 
 ## Start here: builder tasks
 
-The site works and is ready to deploy. Every rail station and the old town tram stop is now in 3D. Sections 1 to 11 explain why things are the way they are.
+The site is live at https://ktmselat-my.vercel.app. Vercel publishes `main`, so ask Najmi before merging there. Every rail station and the old town tram stop is in 3D. Sections 1 to 11 explain why things are the way they are.
 
 | # | Task | Status |
 |---|---|---|
-| 1 | Deploy to Vercel as `ktmselat-my` (preset Other, no build command). Najmi may do this himself, so check first | **To do.** https://ktmselat-my.vercel.app returned 404 on 23 December 2026 |
+| 1 | Deploy to Vercel as `ktmselat-my` | Done by Najmi, 23 December 2026 |
 | 2 | Test on a real iPhone and a mid-range Android: turning, pinching, tapping, and opening many stations in a row without a crash | **To do.** Only checked in an emulated 390 px phone. Pinching the map with a finger on a station pin now works. The site now keeps at most four models in memory |
-| 3 | Shrink the models | Done with Meshopt. The first ten and Seri Iskandar are under 1.5 MB. The 17 newer ones have more detail and are 1.3 to 2.2 MB each, inside Najmi's later limit of 5 MB |
+| 3 | Shrink the models | Done with Meshopt. The full stations are 1.5 to 2.9 MB each, inside Najmi's limit of 5 MB. Seri Iskandar is 0.5 MB |
 | 4 | Show Seri Iskandar in 3D | Done. Model copied from the LRT Laluan Ipoh repo; its `.blend` stays there |
 | 5 | Build Ayer Keroh hub, Banting, Port Dickson, Batu Pahat, Manjung | Done, to the quality standard in section 7 |
 | 6 | Build the other 12 stations | Done, to the same standard |
-| 7 | Add a sharing image and an icon | Done: `share.jpg`, `icon.svg`, `icon-180.png`. After deploying, send the link in WhatsApp to check it. The image address in `index.html` assumes the domain above |
+| 7 | Add a sharing image and an icon | Done: `share.jpg`, `icon.svg`, `icon-180.png`. Send the link in WhatsApp to check it. The picture still shows an older station model |
+| 8 | Make every station a full, working one | Done for 27 stations, see section 7. **Seri Iskandar is still the earlier, simpler model,** because it belongs to the LRT Laluan Ipoh repo |
+| 9 | Early design concepts page | Done, at `#concepts`. Najmi wants every design sheet kept there, so add new ones as they are made |
+| 10 | Logo | **Najmi to choose.** Three original ideas are on the concepts page, drawn in `concepts/logo-*.svg`. The red KTM train sign he first suggested looks like KTMB's own branding, so it isn't used |
 
 **Ask Najmi before doing these**
 
@@ -44,7 +47,8 @@ Decisions marked **[Najmi]** are his. **[Suggested]** came from Claude and he ha
 8. **Phase 4 [Najmi],** if there is budget: north to Butterworth through Kuala Selangor, Sekinchan, Sungai Besar, Teluk Intan, Kampung Gajah, Manjung, Temerlok and Taiping, joining the inland KTM. Bagan Datuk was on the main line at first; he moved it to an express bus from Teluk Intan.
 9. **LRT Laluan Ipoh [Najmi].** A line for Seri Iskandar's students grew into a separate ground-level light rail, first called LRT Ipoh and planned all the way from Manjung. It is now light rail from Ipoh to UiTM Perak, with an express bus on to Manjung. It has its own repo and site.
 10. **Melaka Heritage Line [Najmi asked for it].** A tram from Ayer Keroh to the old town.
-11. **3D showcase [Najmi].** Landing page, real satellite map, hover to see the station, rotate it like a hero in MLBB, with surroundings such as paddy fields. Models in Blender, in this repo.
+11. **Full stations [Najmi].** Each station should have what a real one has: two tracks, a ticket counter, amenities and a proper design.
+12. **3D showcase [Najmi].** Landing page, real satellite map, hover to see the station, rotate it like a hero in MLBB, with surroundings such as paddy fields. Models in Blender, in this repo.
 
 ## 3. The network
 
@@ -112,15 +116,28 @@ Earlier attempts: a tram from Ayer Keroh to Banda Hilir planned in 2010, and a 1
 - Satellite map: drag, pinch, zoom, hover or tap a station for a turning preview
 - Station view: rotate, zoom, day and evening, thumbnail strip, arrow keys
 - "How it runs" page with the passing-track animation and the Melaka line
+- "Early design concepts" page (`#concepts`): floor plans, front views, tests and logo ideas, oldest first. Pictures are in `concepts/`
 - **28 stations in 3D.** Bagan Datuk is a bus stop and shows text only
 - The map always names the main stops. Other names appear when you zoom in or pick a station
 - **Banting's screens are plain slats on purpose.** The carving waits for Mah Meri artists. **Temerlok has a blank board on purpose,** for residents to fill
 
 **How the models were made:** shapes were first written as code (`blender/stations.js`), exported, then brought into Blender by `blender/build.py`, which bevels edges, sorts objects into collections, adds sun, sky and camera, saves a `.blend`, exports the GLB and renders a preview. You can now edit the `.blend` files by hand. **Running `build.py` again overwrites hand edits,** so stop using it for a station once you have edited it. It now stops if a `.blend` already exists, unless you add `--force`.
 
-**Quality standard:** the branch `reference` sets it (`reference/README.md`). New stations and renders should be at least that good: soft edges, real plant shapes, two-tone ground, people and things that belong to the place, warm low sun. Match the quality, not the colours. The model rules below win where the two differ. The 17 newer stations follow it. The first ten, and Seri Iskandar, are still the earlier, simpler style.
+**Quality standard:** the branch `reference` sets it (`reference/README.md`). New stations and renders should be at least that good: soft edges, real plant shapes, two-tone ground, people and things that belong to the place, warm low sun. Match the quality, not the colours. The model rules below win where the two differ. All 27 stations built here follow it. Seri Iskandar doesn't yet.
 
-In `stations.js`, the finer parts switch on by themselves for every station listed after Port Klang. `life` holds each one's people, traffic and local details. Renders are in `docs/renders/`: `<slug>.jpg` from above and `<slug>-close.jpg` at eye level. Label them "Concept" before posting.
+**What every station has**
+
+- Two electrified tracks and two platforms. Melaka Old Town has two tram tracks, low platforms and no overhead wire
+- A ticket hall on the right: staffed counter, ticket machines, gates and a departure board
+- Amenities on the left: toilets, an accessible toilet, baby care, a surau and a kiosk
+- A covered footbridge with stairs and lifts. Melaka has a level crossing instead
+- Tactile strips, a wide gate, ramps, seats, bins, clear signs, and a road with buses, motorbikes and bicycles
+
+These are general station parts, not claims about a town. Each station's own look is in `STYLE` in `stations.js`: wall, roof, post and accent colours, and where the wings start.
+
+**Layout, in metres from the centre (+z is the front):** platform 1 at z 8 to 13.1, tracks at z 15 and 19.2, platform 2 at z 21.1 to 25, road at about z 27 to 31, front garden from z 31.7. Props left over from the old layout are removed by `build()` if they would sit on the tracks or inside a wing.
+
+`life` holds each station's people, traffic and local details. Renders are in `docs/renders/`: `<slug>.jpg` from above, `<slug>-close.jpg` at eye level, and `<slug>-local.jpg` for five stations with local life worth a closer look. Label them "Concept" before posting.
 
 **Adding a station**
 
@@ -129,7 +146,7 @@ In `stations.js`, the finer parts switch on by themselves for every station list
 3. Shrink it: `node shrink.mjs <slug>` from `blender/` (setup is at the top of that file). It skips models that are already shrunk.
 4. Add its name to `MODELS` in `index.html`, and set `model_3d` to true in `data/stations.json`.
 
-**Model rules the site relies on:** disk radius 40 m, station centred, track in front. Materials named `glow…` light up in the evening. Materials named `plants…` sway. Kuala Selangor's fireflies are added in `index.html`.
+**Model rules the site relies on:** disk radius 40 m, station centred, tracks in front. Materials named `glow…` light up in the evening. Materials named `plants…` sway. Kuala Selangor's fireflies are added in `index.html`.
 
 ## 8. Notes for the tasks
 
@@ -163,7 +180,7 @@ At Gemas to Johor Bahru's rate (RM8.9 billion for 192 km, about RM46 million per
 - Melaka tram, 2023: https://www.freemalaysiatoday.com/category/nation/2023/12/10/public-views-sought-on-19km-tram-system-for-melaka
 - Ayer Keroh HSR site moved: https://www.malaymail.com/news/malaysia/2020/07/22/new-kl-singapore-high-speed-rail-station-location-for-melaka-identified-say/1886992
 
-### Local details in the 17 newer stations
+### Local details in the stations added after the first ten
 
 Read on the page itself, 23 December 2026:
 
