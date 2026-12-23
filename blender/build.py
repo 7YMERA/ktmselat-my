@@ -55,7 +55,7 @@ if not night:                          # soft blue sky, warm near the horizon
     e_[0].position = .47; e_[0].color = (.46, .71, .86, 1); e_[1].position = .95; e_[1].color = (.3, .55, .78, 1)
     for q_, c_ in ((.51, (.98, .84, .66, 1)), (.6, (.5, .73, .86, 1))): e_.new(q_).color = c_
     mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = -1; nt.links.new(tc.outputs['Generated'], sp.inputs[0]); nt.links.new(sp.outputs['Z'], mr.inputs['Value']); nt.links.new(mr.outputs[0], rp.inputs[0]); nt.links.new(rp.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .6
-cd = bpy.data.cameras.new('Camera'); cd.lens = 58; co = bpy.data.objects.new('Camera', cd); a, e, r = .5, .32, 128
+cd = bpy.data.cameras.new('Camera'); cd.lens = 58; co = bpy.data.objects.new('Camera', cd); a, e, r = .5, .32, 141
 co.location = (math.sin(a) * math.cos(e) * r, -math.cos(a) * math.cos(e) * r, 3 + math.sin(e) * r); co.rotation_euler = (Vector((0, 0, 2)) - co.location).to_track_quat('-Z', 'Y').to_euler(); C['Rig'].objects.link(co); sc.camera = co
 for l in ((bpy.data.objects.new('Turntable', None)),): C['Rig'].objects.link(l); co.parent = l
 bpy.ops.object.select_all(action='DESELECT')
@@ -66,7 +66,9 @@ sc.render.engine = 'CYCLES'; sc.cycles.samples = sm; sc.cycles.use_denoising = T
 # eye-level camera, from platform 2 towards the ticket hall and the main building
 def eye(name, at, to):
     ed = bpy.data.cameras.new(name); ed.lens = 28; eo = bpy.data.objects.new(name, ed); eo.location = at; eo.rotation_euler = (Vector(to) - eo.location).to_track_quat('-Z', 'Y').to_euler(); C['Rig'].objects.link(eo); return eo
-VIEWS = [('-close', eye('Eye level', (HALL + 7.4, -22.4, 3.3), (HALL - 1.2, -3, 3.3)))] + ([('-local', eye('Local life', *LOCAL[n]))] if n in LOCAL else [])
+VIEWS = [('-close', eye('Eye level', (HALL + 7.4, -22.4, 3.3), (HALL - 1.2, -3, 3.3))), ('-gates', eye('Gates', (6.6, -19.6, 4.3), (1.6, -7, 2)))]; bpy.data.cameras['Gates'].lens = 26
+if night: sc.view_settings.exposure = 1.7
+VIEWS += ([('-local', eye('Local life', *LOCAL[n]))] if n in LOCAL else [])
 bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(f'blend/{n}.blend'), compress=True)
 t1 = time.time(); sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 88; sc.render.filepath = os.path.abspath(f'../docs/renders/{n}.jpg')
 if sm:
