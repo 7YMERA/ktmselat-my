@@ -1,0 +1,36 @@
+# KTM Selat
+
+A concept railway along the Strait of Melaka, with a 3D showcase of its stations. An independent idea by Najmi, not a KTMB or government project.
+
+**Site flow:** landing page, satellite map, then a station you can rotate and zoom. "How it runs" explains the trains and the Melaka Heritage Line.
+
+## Run it
+
+It is a static site with no build step.
+
+```
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000. Opening `index.html` directly will not work, because browsers block loading the models from disk.
+
+## Deploy
+
+Import the repo in Vercel with framework preset **Other**, no build command, output directory **/**. `.vercelignore` keeps the Blender files and docs off the site.
+
+## What is where
+
+| Path | What it is |
+|---|---|
+| `index.html` | The whole site: styles, views and viewer code |
+| `data.js` | Station text, map positions, route lines, thumbnails |
+| `models/` | 3D stations exported from Blender (GLB) |
+| `map.jpg` | Satellite map, credit Esri, Maxar, Earthstar Geographics |
+| `vendor/` | three.js 0.147.0 and its loader |
+| `blender/blend/` | Editable Blender files |
+| `blender/build.py` | Turns a draft into a `.blend`, a GLB and a render |
+| `data/` | Clean station and route data (JSON, GeoJSON) |
+| `docs/` | Handoff, maps and renders |
+| `archive/illustrated-site/` | The earlier flat site, with drawings of all 28 stations |
+
+Start with [docs/HANDOFF.md](docs/HANDOFF.md).
