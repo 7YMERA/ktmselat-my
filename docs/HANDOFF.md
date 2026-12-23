@@ -1,6 +1,6 @@
 # KTM Selat handoff
 
-Written 23 December 2026. Covers the whole discussion from first note to first 3D build, for whoever builds next. The sister project is LRT Ipoh: https://github.com/7YMERA/lrtlaluanipoh-my
+Written 23 December 2026. Covers the whole discussion from first note to first 3D build, for whoever builds next. The sister project is LRT Laluan Kinta (first called LRT Ipoh): https://github.com/7YMERA/lrtlaluanipoh-my
 
 ## 1. The idea in short
 
@@ -18,7 +18,7 @@ Decisions marked **[Najmi]** are his. **[Suggested]** came from Claude and he ha
 6. **Community stations [Najmi, long-held idea].** Districts must decorate and maintain their stations: local people, murals, cool spots. In a paddy field, the station must not overpower the surroundings.
 7. **Renamed KTM Selat [Najmi],** after the strait and the historical Negeri-Negeri Selat (Straits Settlements).
 8. **Phase 4 [Najmi],** if there is budget: north to Butterworth through Kuala Selangor, Sekinchan, Sungai Besar, Bagan Datuk, Teluk Intan, Kampung Gajah, Manjung, Temerlok and Taiping, joining the inland KTM.
-9. **LRT Ipoh [Najmi].** A line for Seri Iskandar's students grew into a separate ground-level light rail from Manjung to Ipoh. It has its own repo.
+9. **LRT Laluan Kinta [Najmi].** A line for Seri Iskandar's students grew into a separate ground-level light rail, first called LRT Ipoh and planned all the way from Manjung. It is now light rail from Ipoh to UiTM Perak, with an express bus on to Manjung. It has its own repo and site.
 10. **Melaka Heritage Line [Najmi asked for it].** A tram from Ayer Keroh to the old town.
 11. **3D showcase [Najmi].** Landing page, real satellite map, hover to see the station, rotate it like a hero in MLBB, with surroundings such as paddy fields. Models in Blender, in this repo.
 
@@ -35,7 +35,7 @@ Lengths are measured from approximate lines. See `data/routes.geojson` and `docs
 | Phase 4: Port Klang to Taiping | 285 km | Only if budget allows |
 | Taiping to Butterworth | 80 km | Shares KTM's existing track |
 | Melaka Heritage Line | 11 km | Tram |
-| LRT Ipoh | 70 km | Separate project |
+| LRT Laluan Kinta | 32 km rail, 39 km bus | Separate project |
 
 **Express stops:** Butterworth, Taiping, Manjung, Teluk Intan, Kuala Selangor, Port Klang, KLIA, Port Dickson, Ayer Keroh, Muar, Batu Pahat, Iskandar Puteri.
 
@@ -108,7 +108,7 @@ Earlier attempts: a tram from Ayer Keroh to Banda Hilir planned in 2010, and a 1
 4. **Satellite image rights.** Confirm Esri's terms allow this public use, or switch to a licensed or illustrated map.
 5. **Malay version.** It suits the communities involved.
 6. **Sharing image and icon.** None yet.
-7. **Link to the LRT Ipoh site** once it is live.
+7. **Check the link to the LRT Laluan Kinta site** once both are live.
 
 ## 9. Check before going public
 

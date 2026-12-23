@@ -55,12 +55,12 @@
    "building": "Red brick and round ovens, after the town's Foochow bakeries.",
    "walls": "Foochow settlers, bakers and the navy families of Lumut.",
    "cool_spots": "Gong pian from the oven, Lumut jetty and the ferry to Pangkor.",
-   "growth": "The transfer to LRT Ipoh, shipyard and navy jobs, and an easy way to reach Pangkor."
+   "growth": "The bus link to LRT Laluan Kinta, shipyard and navy jobs, and an easy way to reach Pangkor."
   },
   {
    "name": "Seri Iskandar",
    "slug": "seri-iskandar",
-   "line": "LRT Ipoh",
+   "line": "LRT Laluan Kinta",
    "lon": 100.975,
    "lat": 4.359,
    "km_from_port_klang": null,
