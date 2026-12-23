@@ -14,10 +14,10 @@ The site is live at https://ktmselat-my.vercel.app. Vercel publishes `main`, so 
 | 4 | Show Seri Iskandar in 3D | Done. Model copied from the LRT Laluan Ipoh repo; its `.blend` stays there |
 | 5 | Build Ayer Keroh hub, Banting, Port Dickson, Batu Pahat, Manjung | Done, to the quality standard in section 7 |
 | 6 | Build the other 12 stations | Done, to the same standard |
-| 7 | Add a sharing image and an icon | Done: `share.jpg`, `icon.svg`, `icon-180.png`. Send the link in WhatsApp to check it. The picture still shows an older station model |
+| 7 | Add a sharing image and an icon | Done: `share.jpg`, `icon.svg`, `icon-180.png`. Send the link in WhatsApp to check it. |
 | 8 | Make every station a full, working one | Done for 27 stations, see section 7. **Seri Iskandar is still the earlier, simpler model,** because it belongs to the LRT Laluan Ipoh repo |
 | 9 | Early design concepts page | Done, at `#concepts`. Najmi wants every design sheet kept there, so add new ones as they are made |
-| 10 | Logo | **Najmi picked A** (coast and railway) and asked for a more modern version. He still has to choose between A1, A2 and A3. All are on the concepts page, drawn in `concepts/logo-*.svg`. The red KTM train sign he first suggested looks like KTMB's own branding, so it isn't used |
+| 10 | Logo | **Done.** Najmi picked A3: thin white tracks along the coast, crossing the sun. `logo.svg` is the full mark, `icon.svg` has thicker lines for small sizes, `icon-180.png` is for phones. All are on the concepts page, drawn in `concepts/logo-*.svg`. The red KTM train sign he first suggested looks like KTMB's own branding, so it isn't used |
 
 **Ask Najmi before doing these**
 

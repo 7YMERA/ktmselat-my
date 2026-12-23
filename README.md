@@ -29,6 +29,7 @@ Import the repo in Vercel with framework preset **Other**, no build command, out
 | `earth/` | Earth pictures for the globe, from NASA |
 | `map.jpg` | Satellite map, credit Esri, Maxar, Earthstar Geographics |
 | `vendor/` | three.js 0.147.0, its loader, and the Meshopt decoder |
+| `logo.svg` | The logo |
 | `share.jpg`, `icon.svg`, `icon-180.png` | Link preview picture and icons |
 | `blender/blend/` | Editable Blender files |
 | `blender/build.py` | Turns a draft into a `.blend`, a GLB and a render |
