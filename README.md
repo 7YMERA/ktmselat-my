@@ -26,9 +26,11 @@ Import the repo in Vercel with framework preset **Other**, no build command, out
 | `data.js` | Station text, map positions, route lines, thumbnails |
 | `models/` | 3D stations exported from Blender (GLB) |
 | `map.jpg` | Satellite map, credit Esri, Maxar, Earthstar Geographics |
-| `vendor/` | three.js 0.147.0 and its loader |
+| `vendor/` | three.js 0.147.0, its loader, and the Meshopt decoder |
+| `share.jpg`, `icon.svg`, `icon-180.png` | Link preview picture and icons |
 | `blender/blend/` | Editable Blender files |
 | `blender/build.py` | Turns a draft into a `.blend`, a GLB and a render |
+| `blender/shrink.mjs` | Compresses the GLBs for the web |
 | `data/` | Clean station and route data (JSON, GeoJSON) |
 | `docs/` | Handoff, maps and renders |
 | `archive/illustrated-site/` | The earlier flat site, with drawings of all 28 stations |

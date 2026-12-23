@@ -4,17 +4,17 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 
 ## Start here: builder tasks
 
-The site works and is ready to deploy. Work in this order. Sections 1 to 11 explain why things are the way they are.
+The site works and is ready to deploy. Every rail station and the old town tram stop is now in 3D. Sections 1 to 11 explain why things are the way they are.
 
-| # | Task | Done when |
+| # | Task | Status |
 |---|---|---|
-| 1 | Deploy to Vercel as `ktmselat-my` (preset Other, no build command). Najmi may do this himself, so check first | The site opens at https://ktmselat-my.vercel.app and models load |
-| 2 | Test on a real iPhone and a mid-range Android | Turning, pinching and tapping work, and a station opens without a crash |
-| 3 | Shrink the models with Meshopt or Draco. Merlimau and Sekinchan are over 5 MB; most are about 2 MB | Every model is under 1.5 MB and looks the same |
-| 4 | Show Seri Iskandar in 3D. Its model exists in the LRT Laluan Ipoh repo: copy `models/seri-iskandar.glb`, or link to that site | Its card no longer says the model is still to come |
-| 5 | Build the first five missing stations: Ayer Keroh hub, Banting, Port Dickson, Batu Pahat, Manjung | Each has a `.blend`, a GLB, a render and an entry in `MODELS` |
-| 6 | Build the other 12: Butterworth, Temerlok, Teluk Intan, Sungai Besar, KLIA, Teluk Kemang, Kuala Linggi, Kuala Sungai Baru, Telok Mas, Semerah, Parit Raja Selatan, Iskandar Puteri | Same as above |
-| 7 | Add a sharing image and an icon | Links show a picture in WhatsApp and Instagram |
+| 1 | Deploy to Vercel as `ktmselat-my` (preset Other, no build command). Najmi may do this himself, so check first | **To do.** https://ktmselat-my.vercel.app returned 404 on 23 December 2026 |
+| 2 | Test on a real iPhone and a mid-range Android: turning, pinching, tapping, and opening many stations in a row without a crash | **To do.** Only checked in an emulated 390 px phone. Pinching the map with a finger on a station pin now works. The site now keeps at most four models in memory |
+| 3 | Shrink the models | Done with Meshopt. The first ten and Seri Iskandar are under 1.5 MB. The 17 newer ones have more detail and are 1.3 to 2.2 MB each, inside Najmi's later limit of 5 MB |
+| 4 | Show Seri Iskandar in 3D | Done. Model copied from the LRT Laluan Ipoh repo; its `.blend` stays there |
+| 5 | Build Ayer Keroh hub, Banting, Port Dickson, Batu Pahat, Manjung | Done, to the quality standard in section 7 |
+| 6 | Build the other 12 stations | Done, to the same standard |
+| 7 | Add a sharing image and an icon | Done: `share.jpg`, `icon.svg`, `icon-180.png`. After deploying, send the link in WhatsApp to check it. The image address in `index.html` assumes the domain above |
 
 **Ask Najmi before doing these**
 
@@ -112,23 +112,30 @@ Earlier attempts: a tram from Ayer Keroh to Banda Hilir planned in 2010, and a 1
 - Satellite map: drag, pinch, zoom, hover or tap a station for a turning preview
 - Station view: rotate, zoom, day and evening, thumbnail strip, arrow keys
 - "How it runs" page with the passing-track animation and the Melaka line
-- **10 stations in 3D:** Merlimau, Sekinchan, Kuala Selangor, Pontian, Muar, Pengkalan Balak, Kampung Gajah, Taiping, Port Klang, Melaka Old Town
-- The other 18 map stations show a flat drawing. Bagan Datuk is a bus stop and shows text only
+- **28 stations in 3D.** Bagan Datuk is a bus stop and shows text only
+- The map always names the main stops. Other names appear when you zoom in or pick a station
+- **Banting's screens are plain slats on purpose.** The carving waits for Mah Meri artists. **Temerlok has a blank board on purpose,** for residents to fill
 
-**How the models were made:** shapes were first written as code (`blender/stations.js`), exported, then brought into Blender by `blender/build.py`, which bevels edges, sorts objects into collections, adds sun, sky and camera, saves a `.blend`, exports the GLB and renders a preview. You can now edit the `.blend` files by hand. **Running `build.py` again overwrites hand edits,** so stop using it for a station once you have edited it.
+**How the models were made:** shapes were first written as code (`blender/stations.js`), exported, then brought into Blender by `blender/build.py`, which bevels edges, sorts objects into collections, adds sun, sky and camera, saves a `.blend`, exports the GLB and renders a preview. You can now edit the `.blend` files by hand. **Running `build.py` again overwrites hand edits,** so stop using it for a station once you have edited it. It now stops if a `.blend` already exists, unless you add `--force`.
+
+**Quality standard:** the branch `reference` sets it (`reference/README.md`). New stations and renders should be at least that good: soft edges, real plant shapes, two-tone ground, people and things that belong to the place, warm low sun. Match the quality, not the colours. The model rules below win where the two differ. The 17 newer stations follow it. The first ten, and Seri Iskandar, are still the earlier, simpler style.
+
+In `stations.js`, the finer parts switch on by themselves for every station listed after Port Klang. `life` holds each one's people, traffic and local details. Renders are in `docs/renders/`: `<slug>.jpg` from above and `<slug>-close.jpg` at eye level. Label them "Concept" before posting.
 
 **Adding a station**
 
 1. Model it in Blender, or add it to `stations.js` and run the two scripts.
 2. Export to `models/<slug>.glb`. The slug is the lowercase name with hyphens.
-3. Add its name to `MODELS` in `index.html`.
+3. Shrink it: `node shrink.mjs <slug>` from `blender/` (setup is at the top of that file). It skips models that are already shrunk.
+4. Add its name to `MODELS` in `index.html`, and set `model_3d` to true in `data/stations.json`.
 
 **Model rules the site relies on:** disk radius 40 m, station centred, track in front. Materials named `glow…` light up in the evening. Materials named `plants…` sway. Kuala Selangor's fireflies are added in `index.html`.
 
 ## 8. Notes for the tasks
 
 - Station ideas are in `data/stations.json`.
-- Paddy fields are the heaviest part of a model. Merging small objects helps too.
+- Paddy fields are the heaviest part of a model. `shrink.mjs` merges small objects and compresses the rest. The `.blend` files keep full quality.
+- The new models are concepts drawn from the short station notes, not surveys. The leaning tower, the lighthouse and Fort Supai are simplified and not to scale.
 - Confirm Esri's terms allow this public use, or switch to a licensed or illustrated map.
 - `docs/maps/full-route.jpg`, `phase-4.jpg` and `lrt-ipoh.jpg` are early drawings. They show the Ipoh line as rail all the way to Manjung, and the main line going through Bagan Datuk. The site's own map is the current one: rail from Ipoh to UiTM Perak, then a dashed bus line to Manjung, with another from Teluk Intan to Bagan Datuk.
 - `archive/illustrated-site/` also keeps the old "LRT Ipoh" name. Leave it as a record.
@@ -155,3 +162,35 @@ At Gemas to Johor Bahru's rate (RM8.9 billion for 192 km, about RM46 million per
 - Melaka tram, 2010: https://transitmalaysia.com/2010/10/03/melaka-tram-project-gets-the-nod/
 - Melaka tram, 2023: https://www.freemalaysiatoday.com/category/nation/2023/12/10/public-views-sought-on-19km-tram-system-for-melaka
 - Ayer Keroh HSR site moved: https://www.malaymail.com/news/malaysia/2020/07/22/new-kl-singapore-high-speed-rail-station-location-for-melaka-identified-say/1886992
+
+### Local details in the 17 newer stations
+
+Read on the page itself, 23 December 2026:
+
+| Station | Detail in the model | Source |
+|---|---|---|
+| Teluk Intan | Tower looks eight storeys high from outside, has a clock, built 1885, leans | https://en.wikipedia.org/wiki/Leaning_Tower_of_Teluk_Intan |
+| Telok Mas | Small gold boat on the roof, for the legend of the boat that sank with its gold | https://penang-traveltips.com/malaysia/malacca/telok-mas.htm |
+| Semerah | Blue shophouses at the back | https://www.penang-traveltips.com/malaysia/johor/batu-pahat/semerah.htm |
+| Batu Pahat | Well cut from rock, linked by legend to the town's name. The real well is at Minyak Beku | https://en.wikipedia.org/wiki/Batu_Pahat_Well |
+| Kuala Linggi | Fort with four cannon | https://en.wikipedia.org/wiki/Kota_Supai |
+| Teluk Kemang | Birdwatchers and migrating raptors, mid-February to mid-April | https://www.freemalaysiatoday.com/category/leisure/2022/03/24/watching-migrating-birds-of-prey-at-tanjung-tuan-lighthouse |
+| Banting | Oil palms and mangroves, as on Carey Island | https://www.malaysiakini.com/news/123773 |
+| Sungai Besar | Fishing, coconuts and farming | https://en.wikipedia.org/wiki/Sungai_Besar |
+| Kuala Sungai Baru | Fishing as the main work | https://en.wikipedia.org/wiki/Kuala_Sungai_Baru |
+| KLIA | "Airport in the forest" idea | https://bernama.com/en/thoughts/news.php?id=2519829 |
+| Ayer Keroh hub | Long-roofed Melaka house, as shown at Mini Malaysia | https://en.wikipedia.org/wiki/Malaysia_Heritage_Studios |
+| Butterworth | Double-deck ferry. Yellow is confirmed only for the preserved museum ferry | https://www.thestar.com.my/lifestyle/culture/2026/01/28/penang-ferry-museum-charts-a-cross-channel-legacy |
+
+**Not confirmed. Check with local people:**
+
+- Manjung: the charcoal clay ovens for gong pian. A Malay Mail article describes them, but the page could not be opened, only its search summary: https://malaymail.com/news/eat-drink/2018/04/29/ready-to-savour-sitiawan/1624925
+- Kuala Linggi: that the fort's walls are red laterite.
+- Port Dickson: the opening year of the old railway. The town council's page gives 1891 as the year it was proposed. No date is shown in the model.
+- Butterworth: motorbikes and bicycles waiting to board (search summary only).
+- Batu Pahat: the art deco shops and the garment trade. Semerah: the orchards. Both come from the station notes.
+- Iskandar Puteri: facts about the Sungai Pulai mangroves. The Ramsar site was down.
+- Parit Raja Selatan: nothing was found on UTHM student building projects.
+- Temerlok: nothing was found. The model claims nothing and its board stays blank.
+
+Vegetable plots, parks, goats, cats, food stalls and traffic are general scenery, not claims about a town.
