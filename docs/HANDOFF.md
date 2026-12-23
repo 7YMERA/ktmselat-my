@@ -1,6 +1,30 @@
 # KTM Selat handoff
 
-Written 23 December 2026. Covers the whole discussion from first note to first 3D build, for whoever builds next. The sister project is LRT Laluan Ipoh (earlier called LRT Ipoh): https://github.com/7YMERA/lrtlaluanipoh-my
+Updated 23 December 2026. Covers the whole discussion from first note to first 3D build, for the builder agent taking over. The sister project is LRT Laluan Ipoh (earlier called LRT Ipoh): https://github.com/7YMERA/lrtlaluanipoh-my
+
+## Start here: builder tasks
+
+The site works and is ready to deploy. Work in this order. Sections 1 to 11 explain why things are the way they are.
+
+| # | Task | Done when |
+|---|---|---|
+| 1 | Deploy to Vercel as `ktmselat-my` (preset Other, no build command). Najmi may do this himself, so check first | The site opens at https://ktmselat-my.vercel.app and models load |
+| 2 | Test on a real iPhone and a mid-range Android | Turning, pinching and tapping work, and a station opens without a crash |
+| 3 | Shrink the models with Meshopt or Draco. Merlimau and Sekinchan are over 5 MB; most are about 2 MB | Every model is under 1.5 MB and looks the same |
+| 4 | Show Seri Iskandar in 3D. Its model exists in the LRT Laluan Ipoh repo: copy `models/seri-iskandar.glb`, or link to that site | Its card no longer says the model is still to come |
+| 5 | Build the first five missing stations: Ayer Keroh hub, Banting, Port Dickson, Batu Pahat, Manjung | Each has a `.blend`, a GLB, a render and an entry in `MODELS` |
+| 6 | Build the other 13: Butterworth, Temerlok, Teluk Intan, Bagan Datuk, Sungai Besar, KLIA, Teluk Kemang, Kuala Linggi, Kuala Sungai Baru, Telok Mas, Semerah, Parit Raja Selatan, Iskandar Puteri | Same as above |
+| 7 | Add a sharing image and an icon | Links show a picture in WhatsApp and Instagram |
+
+**Ask Najmi before doing these**
+
+- **Bagan Datuk:** main line, branch or bus? The suggestion is a branch or a bus from Teluk Intan, which saves about 15 to 20 minutes per through train. Until he decides, leave the route as drawn.
+- **Malay version:** suggested, not requested.
+- **Changing the name, route, train types or station list.** Those are his decisions.
+
+**Don't change without a reason:** the "Independent concept" line, the imagery credit, 160 km/h, two tracks with passing tracks, no Intercity service, a tram (not an LRT) in Melaka.
+
+**For every change:** follow `CLAUDE.md`, test at 390 px and on desktop with the console open, and update this file.
 
 ## 1. The idea in short
 
@@ -100,15 +124,13 @@ Earlier attempts: a tram from Ayer Keroh to Banda Hilir planned in 2010, and a 1
 
 **Model rules the site relies on:** disk radius 40 m, station centred, track in front. Materials named `glow…` light up in the evening. Materials named `plants…` sway. Kuala Selangor's fireflies are added in `index.html`.
 
-## 8. What to do next
+## 8. Notes for the tasks
 
-1. **Remaining 19 stations in 3D.** Ideas for each are in `data/stations.json`. Start with Ayer Keroh, Banting, Port Dickson, Batu Pahat and Bagan Datuk.
-2. **Loading speed.** Models are 2 to 5 MB each. Compress with Meshopt or Draco, and merge small objects. Paddy fields are the heaviest.
-3. **Test on real phones.** Only tested in a desktop browser at phone size.
-4. **Satellite image rights.** Confirm Esri's terms allow this public use, or switch to a licensed or illustrated map.
-5. **Malay version.** It suits the communities involved.
-6. **Sharing image and icon.** None yet.
-7. **Check the link to the LRT Laluan Ipoh site** once both are live.
+- Station ideas are in `data/stations.json`.
+- Paddy fields are the heaviest part of a model. Merging small objects helps too.
+- Confirm Esri's terms allow this public use, or switch to a licensed or illustrated map.
+- `docs/maps/full-route.jpg`, `phase-4.jpg` and `lrt-ipoh.jpg` are early drawings. They show the Ipoh line as rail all the way to Manjung. The site's own map is the current one: rail from Ipoh to UiTM Perak, then a dashed bus line to Manjung.
+- `archive/illustrated-site/` also keeps the old "LRT Ipoh" name. Leave it as a record.
 
 ## 9. Check before going public
 
