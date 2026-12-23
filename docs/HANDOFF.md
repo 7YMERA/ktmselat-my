@@ -17,7 +17,7 @@ The site is live at https://ktmselat-my.vercel.app. Vercel publishes `main`, so 
 | 7 | Add a sharing image and an icon | Done: `share.jpg`, `icon.svg`, `icon-180.png`. Send the link in WhatsApp to check it. The picture still shows an older station model |
 | 8 | Make every station a full, working one | Done for 27 stations, see section 7. **Seri Iskandar is still the earlier, simpler model,** because it belongs to the LRT Laluan Ipoh repo |
 | 9 | Early design concepts page | Done, at `#concepts`. Najmi wants every design sheet kept there, so add new ones as they are made |
-| 10 | Logo | **Najmi to choose.** Three original ideas are on the concepts page, drawn in `concepts/logo-*.svg`. The red KTM train sign he first suggested looks like KTMB's own branding, so it isn't used |
+| 10 | Logo | **Najmi picked A** (coast and railway) and asked for a more modern version. He still has to choose between A1, A2 and A3. All are on the concepts page, drawn in `concepts/logo-*.svg`. The red KTM train sign he first suggested looks like KTMB's own branding, so it isn't used |
 
 **Ask Najmi before doing these**
 
