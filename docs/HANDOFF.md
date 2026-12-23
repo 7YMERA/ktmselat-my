@@ -140,6 +140,8 @@ These are general station parts, not claims about a town. Each station's own loo
 
 `life` holds each station's people, traffic and local details. Renders are in `docs/renders/`: `<slug>.jpg` from above, `<slug>-close.jpg` at eye level, and `<slug>-local.jpg` for five stations with local life worth a closer look. Label them "Concept" before posting.
 
+**Pictures in `docs/renders/`** still show the stations before the gates and seats were moved. Render them again with `build.py` before using them.
+
 **The station page.** `land` in `index.html` draws everything beyond the 40 m model: ground, sea or river, tracks, road, trees, houses, hills, sky, and the arrival side (gerbang, parking, drop-off, path to the gates). `PL` holds each station's ground, coast, road and mural position, and must match `blender/stations.js`. `AR` says what grows and stands around it. The land is a typical setting for the area, not a survey of the real site. Repeated props come from `models/area.glb`. The home page and the map card still show the model on its round base. `LIFE`, `WALL` and `tourOf` hold the close-up stops, and captions only describe what is in the model. `PH` holds the phases for the route line. The outline of Malaysia is Natural Earth, public domain (`data/outline.json`, copied into `data.js`).
 
 **The globe** is `world` in `index.html`, shared by the intro and the map. One unit is 0.3 degrees. `map.jpg` covers 100.0004 to 103.9004 E and 1.1206 to 5.6116 N, and all pins and lines are placed from it. `intro` holds the scroll timings: each caption's `data-a` and `data-b` are its start and end, from 0 to 1.
