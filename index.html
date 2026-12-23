@@ -135,10 +135,10 @@ canvas{display:block;touch-action:none}#gl{position:absolute;inset:0;width:100%;
 <h3>6. Gates, seats and the way in</h3><p>First the gates moved to the middle. They were too close to the trains, so they went further back, with covered seats behind them and open platform in front.</p>
 <figure><a href="concepts/gates-first-try.jpg" target="_blank" rel="noopener"><img src="concepts/gates-first-try.jpg" width="1320" height="694" loading="lazy" alt="Six stations with ticket gates close to the platform edge"></a><figcaption>First try: the gates are in the middle, but too close to the edge.</figcaption></figure>
 <figure><a href="concepts/gates-and-seats.jpg" target="_blank" rel="noopener"><img src="concepts/gates-and-seats.jpg" width="1650" height="3111" loading="lazy" alt="All 27 stations with gates further back and seats behind them"></a><figcaption>Now: seats, gates, then about 5 m of platform.</figcaption></figure>
-<figure><a href="concepts/way-in.jpg" target="_blank" rel="noopener"><img src="concepts/way-in.jpg" width="1760" height="1388" loading="lazy" alt="Sixteen stations seen from the road, with a gerbang and parking"></a><figcaption>The way in from the road: a gerbang in each station&#39;s colours, parking and a drop-off.</figcaption></figure>
+<figure><a href="concepts/way-in.jpg" target="_blank" rel="noopener"><img src="concepts/way-in.jpg" width="1760" height="1200" loading="lazy" alt="Sixteen stations seen from the road, with a gerbang and parking"></a><figcaption>The way in from the road: a gerbang in each station&#39;s colours, parking and a drop-off.</figcaption></figure>
 <h3>7. The whole area</h3><p>The round base gave way to land that runs to the horizon, with close-up stops that show what makes each station different.</p>
-<figure><a href="concepts/whole-area.jpg" target="_blank" rel="noopener"><img src="concepts/whole-area.jpg" width="1760" height="2429" loading="lazy" alt="All 27 stations in their surroundings"></a><figcaption>All 27 stations in their surroundings.</figcaption></figure>
-<figure><a href="concepts/close-stops.jpg" target="_blank" rel="noopener"><img src="concepts/close-stops.jpg" width="1760" height="2429" loading="lazy" alt="A close-up of local life at each station"></a><figcaption>One local moment at each station.</figcaption></figure>
+<figure><a href="concepts/whole-area.jpg" target="_blank" rel="noopener"><img src="concepts/whole-area.jpg" width="1320" height="2700" loading="lazy" alt="All 27 stations in their surroundings"></a><figcaption>All 27 stations in their surroundings.</figcaption></figure>
+<figure><a href="concepts/close-stops.jpg" target="_blank" rel="noopener"><img src="concepts/close-stops.jpg" width="1320" height="2700" loading="lazy" alt="A close-up of local life at each station"></a><figcaption>One local moment at each station.</figcaption></figure>
 </div></section>
 
 <script src="vendor/three.min.js"></script>
@@ -418,43 +418,46 @@ const bs=[...document.querySelectorAll('#strip button')],at=bs.findIndex(b=>b.da
 const LIFE={
 "Butterworth":["Waiting for the ferry","Motorbikes and bicycles line up to roll onto the ferry.",[-21.5,2.9,-8.2],[0,2.6,-13]],
 "Taiping":["The old engine","A small steam engine in the park, for Malaya's first railway.",[7,5,45],[0,1.4,33.5]],
-"Temerlok":["The blank board","Nothing is painted here yet. The village should choose what goes on it.",[17,3.4,17],[9,1.8,2]],
+"Temerlok":["The blank board","Nothing is painted here yet. The village should choose what goes on it.",[15.5,2.9,8.2],[11.2,1.8,2]],
 "Manjung":["Three brick ovens","Bakers at work by the ovens across the road.",[8,6,47],[0,1.4,34.5]],
 "Kampung Gajah":["The vegetable plot","Neighbours tend the beds while two goats look on.",[17,5,46],[5,0.8,33.5]],
-"Teluk Intan":["Picnic by the tower","Families on mats under the leaning tower.",[33,7,24],[24,5,-2]],
+"Teluk Intan":["Picnic by the tower","Families on mats under the leaning tower.",[33,7,24],[25,4,-2]],
 "Sungai Besar":["At the jetty","Fishing crews bring in the catch behind the station.",[3,2.4,-11.5],[-11,1.4,-20]],
 "Sekinchan":["Between the fields","Farmers in cone hats and riders on the road through the gold rice.",[8,4.5,41],[-2,1,28]],
 "Kuala Selangor":["Fireflies by the river","Tiny lights in the trees, and lamps kept low.",[-24,4,4],[-8,3,-16]],
 "Port Klang":["Lorries to the port","Cargo and commuters share the road out front.",[1,5,42],[-11,1.4,28]],
 "Banting":["The oil palm lorry","A full load of fruit bunches on its way past.",[1,4,40],[-9,1.5,28]],
 "KLIA":["Bags packed","Travellers and their suitcases under the canopy.",[9,3.6,9],[-3,1.6,0]],
-"Port Dickson":["The photo spot","A family poses at the big PD sign.",[9,4,47],[3,1.6,33]],
-"Teluk Kemang":["Counting the hawks","Birdwatchers with telescopes, looking out for raptors.",[21.5,2.3,-1.5],[13,3.4,-10]],
+"Port Dickson":["Out on the sand","Umbrellas and sailboats behind the station.",[24,3,4],[20,2,-8]],
+"Teluk Kemang":["Counting the hawks","Birdwatchers with telescopes, looking out for raptors.",[21.5,2.6,-1],[13,2.5,-10]],
 "Kuala Linggi":["The fort on the hill","Visitors and four cannon, after Fort Supai.",[26,19,-7],[18.6,6,-19]],
 "Kuala Sungai Baru":["Boat builders","A new hull takes shape beside the station.",[18,2.4,0.5],[24,1.7,-7]],
 "Pengkalan Balak":["Turtles on the sand","A quiet corner of the beach is left for them.",[-25,4.2,-3],[-17,.4,-11]],
-"Ayer Keroh hub":["Meeting point","A family waits behind the gates, under the long roof.",[6,3.4,6],[0,1.7,9.3]],
-"Melaka Old Town":["Trishaws","Flower-covered trishaws wait across the road.",[8,4.5,47],[-1,1.2,33]],
+"Ayer Keroh hub":["Meeting point","A family waits behind the gates, under the long roof.",[-6.2,2.6,10.1],[.3,1.7,9.2]],
+"Melaka Old Town":["Trishaws","Flower-covered trishaws wait across the road.",[11.5,4.5,46],[4.5,1.2,33]],
 "Telok Mas":["Stories on the steps","Atok and nenek sit on the steps while the family listens.",[3.4,3.4,9.2],[-1,1.8,5.2]],
 "Merlimau":["Through the paddy","Bicycles and motorbikes on the road between the fields.",[8,4.5,41],[-2,1,28]],
 "Muar":["In the park","Friends on the bench and children with a ball across the road.",[-.5,3.4,42.5],[-6,.9,34]],
-"Semerah":["The blue shophouses","A blue row stands beyond the orchard.",[7,10,-9],[-5,3.4,-31]],
+"Semerah":["The orchard","Fruit trees beside the blue shophouses.",[7,10,-9],[-5,3.4,-31]],
 "Batu Pahat":["Tailors at work","Sewing machines set up across the road.",[8.6,3.2,40.5],[4,1,33.7]],
 "Parit Raja Selatan":["Student builders","A new frame goes up, with drawings in hand.",[33.5,3.6,.5],[24.4,1.5,-2.6]],
-"Pontian":["Pineapples on the move","A lorry load of fruit passes the vegetable beds.",[-3,4,41],[-11,1.5,28]],
+"Pontian":["Fruit on the move","A lorry load of fruit passes the vegetable beds.",[-3,4,41],[-11,1.5,28]],
 "Iskandar Puteri":["By the mangroves","Visitors on the boardwalk behind the station.",[-12,3.6,-8],[-22,1.4,-19]]};
 const WALL={
-"Batu Pahat":[[-10.4,2,8.4],[-12,1.3,4.75]],
+"Batu Pahat":[[-12.8,1.7,8.4],[-12,1.3,4.75]],
+"Taiping":[[-9,3,-12],[-11.5,1.9,-4.1]],
+"Port Dickson":[[6.5,2.4,42.5],[4.5,1.5,33.6]],
+"Kampung Gajah":[[8.4,1.9,8.3],[7.6,1.25,3.75]],
 "Pontian":[[8,5,24],[0,2.6,8]],
 "Pengkalan Balak":[[8,5,22],[0,3,4]],
 "Melaka Old Town":[[8,3.2,9],[1,1.8,2]],
 "Banting":[[7,3.4,7.6],[-2,3.2,-4]],
-"Temerlok":[[16,4.4,17],[2,2.4,0]],
+"Temerlok":[[13,3.2,8],[9,2,0]],
 "Manjung":[[-8,3,44],[-13.4,1.3,33.6]]};
 const BLD={};
 let shots=[];const orbit=(c,t)=>{const v=new THREE.Vector3(...c).sub(new THREE.Vector3(...t)),d=v.length();return{t:new THREE.Vector3(...t),yaw:Math.atan2(v.x,v.z),pitch:Math.asin(v.y/d),dist:d}};
 // buildings stand 4.5 m further back than their drawings, and the road side 2 m further out (see BACK and FRONT in stations.js)
-const moved=(c,t)=>{const d=t[2]<8?-4.5:t[2]>26?2:0;return[[c[0],c[1],c[2]+d],[t[0],t[1],t[2]+d]]};
+const moved=(c,t)=>{const d=t[2]<10.5?-4.5:t[2]>26?2:0;return[[c[0],c[1],c[2]+d],[t[0],t[1],t[2]+d]]};
 const tourOf=s=>{const n=s.n,P=land&&land.PL[n],out=[[P||!webgl?'The whole area':'The station','<b>Nearby:</b> '+s.s,webgl&&{t:new THREE.Vector3(P?7:0,3,2),yaw:.5,pitch:P?.235:.3,dist:P?98:112}]];if(!webgl)return[...out,['The building',s.b],['On the walls',s.w]];out.push(['The building',s.b,BLD[n]?orbit(...BLD[n]):orbit([15,13,46],[0,4,0])]);const m=P&&P.m;out.push(['On the walls',s.w,WALL[n]?orbit(...moved(...WALL[n])):m?orbit([m[0]+2.4,m[1]+1,m[2]+Math.max(7,m[3]*.95)],[m[0],m[1],m[2]]):orbit([10,6,24],[0,3,0])]);if(P){out.push(['Tickets and gates','The gates are in the middle, with covered seats behind them. The ticket counter and machines are to the right, and the toilets, surau and kiosk to the left.',orbit([7.6,4.4,19.4],[.8,1.9,7])]);out.push(['Easy for everyone','Sheltered seats on both platforms, priority seats with armrests, wheelchair spaces, lifts, ramps and a tactile path from the wide gate.',orbit([14.6,3.9,17.6],[10.9,1.75,10])]);out.push(['Coming in','Through the gerbang from the road, then parking for cars and motorbikes, a drop-off and a covered path to the gates.',orbit([113,11,-13],[78,2.6,4.5])]);const l=LIFE[n];if(l)out.push([l[0],l[1],orbit(...moved(l[2],l[3]))])}return out};
 const showStop=i=>{stop=i;document.querySelectorAll('#tour button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));document.querySelectorAll('#tour p').forEach((p,j)=>p.hidden=j!==i);$('say').innerHTML=shots[i][1];const tb=document.querySelectorAll('#tour button')[i],tw=$('tour');if(tw.scrollWidth>tw.clientWidth+4)tw.scrollTo({left:tb.offsetLeft-60,behavior:calm?'auto':'smooth'});const o=shots[i]&&shots[i][2];if(o){O.go={...o,t:o.t.clone()};O.idle=0;const T=2*Math.PI;O.yaw=o.yaw+((O.yaw-o.yaw+Math.PI)%T+T)%T-Math.PI}};
 const openStation=(s,h)=>{const same=want===s.n&&view==='show'&&shots.length&&$('info').dataset.n===s.n;load(s.n);host(q('#show .host'));if(same)return;const p=phOf(s.n);shots=tourOf(s);$('info').dataset.n=s.n;$('info').innerHTML=`<h2>${s.n}</h2><div class="phs" style="--p:${s.line?'#ff9ec4':K.c[p.d]}"><i></i>${s.line||p.t}</div><ul id="tour">${shots.map(([t,x],i)=>`<li><button aria-pressed="${!i}">${t}</button><p${i?' hidden':''}>${x}</p></li>`).join('')}</ul><p id="say" aria-live="polite"></p>`;document.querySelectorAll('#tour button').forEach((b,i)=>b.onclick=()=>showStop(i));if(!$('mini').firstChild)mini();showStop(0);const o=shots[0][2];if(o){O.t.copy(o.t);O.yaw=o.yaw+(calm?0:.35);O.pitch=o.pitch;O.dist=o.dist*(calm?1:1.12);if(calm)O.go=null}requestAnimationFrame(()=>showProgress(s))};
