@@ -140,12 +140,15 @@ These are general station parts, not claims about a town. Each station's own loo
 
 `life` holds each station's people, traffic and local details. Renders are in `docs/renders/`: `<slug>.jpg` from above, `<slug>-close.jpg` at eye level, `<slug>-gates.jpg` for the ticket gates, and `<slug>-local.jpg` for five stations with local life worth a closer look. Label them "Concept" before posting.
 
-**Intro: the window seat [Najmi, 24 December 2026].** The globe intro was too close to his personal site, so the landing page is now a train window. The title is printed on a pulled-down blind; scrolling lifts it and rolls the train. Towns pass in building order: phases 1 to 3 south from Port Klang (dawn to sunset), the blind drops for the change at Port Klang, then phase 4 north overnight, and KTM's existing track to Butterworth at dawn. A ticket gets a hole punched as each phase is finished. At the end the doors open onto the real globe map.
+**Front page [Najmi, 24 December 2026].** The site opens on `#front`, a plain, semi-corporate page: the real satellite globe with the line, then a rail map of all 26 stations that folds into rows to fit the screen, then "Experience riding it". Use the real Earth imagery for maps, not a drawn outline (his words: "use the real earth model"). `hero`, `rail` and `ride1` in `index.html` draw it. The window seat below is now its own page at `#ride`: it plays by itself in about 72 seconds, and scrolling takes over. With reduced motion or no 3D the ride isn't offered.
+
+**Station pages on phones [Najmi: "too full. compact it"].** One card holds the name, arrows, close-up stops and a slim route line. Tapping the route line opens the small map and the station strip.
+
+**Intro: the window seat [Najmi, 24 December 2026].** The globe intro was too close to his personal site, so it became a train window. The title is printed on a pulled-down blind; scrolling lifts it and rolls the train. Towns pass in building order: phases 1 to 3 south from Port Klang (dawn to sunset), the blind drops for the change at Port Klang, then phase 4 north overnight, and KTM's existing track to Butterworth at dawn. A ticket gets a hole punched as each phase is finished. At the end the doors open onto the real globe map.
 
 - `KEY` and `KN` in `index.html` are the timetable (scroll position to station number). `HR`, `HK` and `HN` set the light by station. `ZN` and `PLACE` say what stands outside at each station.
 - The view uses only facts already in `data.js` and the light `models/area.glb` parts. It is imagined, not surveyed. Section 10 of the concepts page says so.
 - The map on the page is only drawn at the end, so the Esri and NASA credit shows there.
-- With reduced motion or no 3D, a still landing page shows instead.
 
 **Sound [Najmi].** All of it is made in the browser (`band` in `index.html`): rail joints that follow the train's speed, the place outside (`AIR` sets the mix per station), a chime, the punch, the blind, the doors and our own slow tune. No recordings, no songs, no KTM announcements. It is off until someone taps "Sound: off", because browsers block sound before a tap. Station pages play their place, and the map plays only the music. No call to prayer is imitated near the mosque; keep it that way.
 

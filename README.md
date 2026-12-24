@@ -2,7 +2,7 @@
 
 A concept railway along the Strait of Melaka, with a 3D showcase of its stations. An independent idea by Najmi, not a KTMB or government project.
 
-**Site flow:** window-seat intro with optional sound, globe map, then a station in its surroundings, with close-up stops, a route line and a small map of Malaysia. An early design concepts page shows how the stations took shape. "How it runs" explains the trains and the Melaka Heritage Line.
+**Site flow:** front page with the real globe and a rail map of every station, an optional window-seat ride with sound, globe map, then a station in its surroundings, with close-up stops, a route line and a small map of Malaysia. An early design concepts page shows how the stations took shape. "How it runs" explains the trains and the Melaka Heritage Line.
 
 ## Run it
 
