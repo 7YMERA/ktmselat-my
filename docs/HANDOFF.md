@@ -140,7 +140,14 @@ These are general station parts, not claims about a town. Each station's own loo
 
 `life` holds each station's people, traffic and local details. Renders are in `docs/renders/`: `<slug>.jpg` from above, `<slug>-close.jpg` at eye level, `<slug>-gates.jpg` for the ticket gates, and `<slug>-local.jpg` for five stations with local life worth a closer look. Label them "Concept" before posting.
 
-**Intro in build order [Najmi, 24 December 2026: "we wont b building it straight from butterwoth to iskandarputeri"].** The scrolling intro builds the line phase by phase: 1, 2 and 3 south from Port Klang, then 4 north to Taiping, then KTM's existing track to Butterworth. `KEY` in `index.html` sets how much is built at each point of the scroll, and `SEG` holds the order. Each phase uses its map colour, and the dashed line is what isn't built yet. How it runs lists the same four phases.
+**Intro: the window seat [Najmi, 24 December 2026].** The globe intro was too close to his personal site, so the landing page is now a train window. The title is printed on a pulled-down blind; scrolling lifts it and rolls the train. Towns pass in building order: phases 1 to 3 south from Port Klang (dawn to sunset), the blind drops for the change at Port Klang, then phase 4 north overnight, and KTM's existing track to Butterworth at dawn. A ticket gets a hole punched as each phase is finished. At the end the doors open onto the real globe map.
+
+- `KEY` and `KN` in `index.html` are the timetable (scroll position to station number). `HR`, `HK` and `HN` set the light by station. `ZN` and `PLACE` say what stands outside at each station.
+- The view uses only facts already in `data.js` and the light `models/area.glb` parts. It is imagined, not surveyed. Section 10 of the concepts page says so.
+- The map on the page is only drawn at the end, so the Esri and NASA credit shows there.
+- With reduced motion or no 3D, a still landing page shows instead.
+
+**Sound [Najmi].** All of it is made in the browser (`band` in `index.html`): rail joints that follow the train's speed, the place outside (`AIR` sets the mix per station), a chime, the punch, the blind, the doors and our own slow tune. No recordings, no songs, no KTM announcements. It is off until someone taps "Sound: off", because browsers block sound before a tap. Station pages play their place, and the map plays only the music. No call to prayer is imitated near the mosque; keep it that way.
 
 **Pick-up loop [Najmi, 24 December 2026: "should have a road to pick up"].** Every station has one, drawn in `land` in `index.html`, not in the models: in through the gerbang, a covered kerb on the left, round an island and back out, with parking off the way out. The bus stands at Manjung and Ayer Keroh hub have their own road to it. A road must never just stop at a station. The land's road and tracks start under the edge of the model, so keep that overlap if the model's edge changes.
 
