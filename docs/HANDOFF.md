@@ -10,12 +10,12 @@ The site is live at https://ktmselat-my.vercel.app. Vercel publishes `main`, so 
 |---|---|---|
 | 1 | Deploy to Vercel as `ktmselat-my` | Done by Najmi, 23 December 2026 |
 | 2 | Test on a real iPhone and a mid-range Android: turning, pinching, tapping, and opening many stations in a row without a crash | **To do.** Only checked in an emulated 390 px phone. Pinching the map with a finger on a station pin now works. The site now keeps at most four models in memory |
-| 3 | Shrink the models | Done with Meshopt. The full stations are 1.5 to 2.9 MB each, inside Najmi's limit of 5 MB. Seri Iskandar is 0.5 MB |
-| 4 | Show Seri Iskandar in 3D | Done. Model copied from the LRT Laluan Ipoh repo; its `.blend` stays there |
+| 3 | Shrink the models | Done with Meshopt. The full stations are 1.5 to 2.9 MB each, inside Najmi's limit of 5 MB. |
+| 4 | Show LRT Laluan Ipoh | Done as a link. Najmi asked for the LRT to be left to its own builder, so this site only draws the line and links to https://lrtlaluanipoh-my.vercel.app. The links are on the Seri Iskandar map card, in the route strip next to Manjung, and on How it runs. The old Seri Iskandar model was removed. **Don't build LRT stations here** |
 | 5 | Build Ayer Keroh hub, Banting, Port Dickson, Batu Pahat, Manjung | Done, to the quality standard in section 7 |
 | 6 | Build the other 12 stations | Done, to the same standard |
 | 7 | Add a sharing image and an icon | Done: `share.jpg`, `icon.svg`, `icon-180.png`. Send the link in WhatsApp to check it. |
-| 8 | Make every station a full, working one | Done for 27 stations, see section 7. **Seri Iskandar is still the earlier, simpler model,** because it belongs to the LRT Laluan Ipoh repo |
+| 8 | Make every station a full, working one | Done for 27 stations, see section 7. Seri Iskandar belongs to the LRT project, see task 4 |
 | 9 | Early design concepts page | Done, at `#concepts`. Najmi wants every design sheet kept there, so add new ones as they are made |
 | 10 | Logo | **Done.** Najmi picked A3: thin white tracks along the coast, crossing the sun. `logo.svg` is the full mark, `icon.svg` has thicker lines for small sizes, `icon-180.png` is for phones. All are on the concepts page, drawn in `concepts/logo-*.svg`. The red KTM train sign he first suggested looks like KTMB's own branding, so it isn't used |
 
@@ -117,13 +117,13 @@ Earlier attempts: a tram from Ayer Keroh to Banda Hilir planned in 2010, and a 1
 - Station view: the whole area to the horizon, close-up stops with captions, a route line with phases, a map of Malaysia with the line lit up to this station, day and evening, arrow keys
 - "How it runs" page with the passing-track animation and the Melaka line
 - "Early design concepts" page (`#concepts`): floor plans, front views, tests and logo ideas, oldest first. Pictures are in `concepts/`
-- **28 stations in 3D.** Bagan Datuk is a bus stop and shows text only
+- **27 stations in 3D.** Bagan Datuk is a bus stop and shows text only. Seri Iskandar shows a drawing and a link to the LRT site
 - The map always names the main stops. Other names appear when you zoom in or pick a station
 - **Banting's screens are plain slats on purpose.** The carving waits for Mah Meri artists. **Temerlok has a blank board on purpose,** for residents to fill
 
 **How the models were made:** shapes were first written as code (`blender/stations.js`), exported, then brought into Blender by `blender/build.py`, which bevels edges, sorts objects into collections, adds sun, sky and camera, saves a `.blend`, exports the GLB and renders a preview. You can now edit the `.blend` files by hand. **Running `build.py` again overwrites hand edits,** so stop using it for a station once you have edited it. It now stops if a `.blend` already exists, unless you add `--force`.
 
-**Quality standard:** the branch `reference` sets it (`reference/README.md`). New stations and renders should be at least that good: soft edges, real plant shapes, two-tone ground, people and things that belong to the place, warm low sun. Match the quality, not the colours. The model rules below win where the two differ. All 27 stations built here follow it. Seri Iskandar doesn't yet.
+**Quality standard:** the branch `reference` sets it (`reference/README.md`). New stations and renders should be at least that good: soft edges, real plant shapes, two-tone ground, people and things that belong to the place, warm low sun. Match the quality, not the colours. The model rules below win where the two differ. All 27 stations built here follow it.
 
 **What every station has**
 

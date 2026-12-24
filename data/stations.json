@@ -65,7 +65,7 @@
    "lat": 4.359,
    "km_from_port_klang": null,
    "express": false,
-   "model_3d": true,
+   "model_3d": false,
    "building": "A wide sun canopy over stepped seating, where students study between trains.",
    "walls": "Students from across Malaysia, and the locals who host them.",
    "cool_spots": "The university lakes, food stalls and evening cycling.",
