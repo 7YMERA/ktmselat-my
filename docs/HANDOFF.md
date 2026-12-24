@@ -140,6 +140,8 @@ These are general station parts, not claims about a town. Each station's own loo
 
 `life` holds each station's people, traffic and local details. Renders are in `docs/renders/`: `<slug>.jpg` from above, `<slug>-close.jpg` at eye level, `<slug>-gates.jpg` for the ticket gates, and `<slug>-local.jpg` for five stations with local life worth a closer look. Label them "Concept" before posting.
 
+**Intro in build order [Najmi, 24 December 2026: "we wont b building it straight from butterwoth to iskandarputeri"].** The scrolling intro builds the line phase by phase: 1, 2 and 3 south from Port Klang, then 4 north to Taiping, then KTM's existing track to Butterworth. `KEY` in `index.html` sets how much is built at each point of the scroll, and `SEG` holds the order. Each phase uses its map colour, and the dashed line is what isn't built yet. How it runs lists the same four phases.
+
 **Pick-up loop [Najmi, 24 December 2026: "should have a road to pick up"].** Every station has one, drawn in `land` in `index.html`, not in the models: in through the gerbang, a covered kerb on the left, round an island and back out, with parking off the way out. The bus stands at Manjung and Ayer Keroh hub have their own road to it. A road must never just stop at a station. The land's road and tracks start under the edge of the model, so keep that overlap if the model's edge changes.
 
 **Pictures in `docs/renders/`** (86) show the current stations. They were rendered from the committed `.blend` files with the camera and exposure settings now in `build.py`. The `.blend` files themselves don't have the gates camera, the wider overhead camera or Kuala Selangor's brighter exposure yet.
