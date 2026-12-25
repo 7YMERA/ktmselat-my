@@ -5,7 +5,7 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 
 ## Mind the Train: one site for every line
 
-**[Najmi, 25 December 2026]:** put KTM Selat, LRT Laluan Ipoh and the Melaka tram in one place, "like my portfolio site, but for a daydreamer like me who loves trains". Najmi chose the name. Planned repo and link: `mindthetrain-my`. Not renamed yet.
+**[Najmi, 25 December 2026]:** put KTM Selat, LRT Laluan Ipoh and the Melaka tram in one place, "like my portfolio site, but for a daydreamer like me who loves trains". Najmi chose the name. Najmi renamed the repo and added the new address on 25 December 2026: `7YMERA/mindthetrain-my` and https://mindthetrain-my.vercel.app
 
 | File | What it is |
 |---|---|
@@ -21,11 +21,13 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 - **Each line keeps its own look.** The front page has its own too: yellow, asphalt grey and stencil letters
 - **Add a new line:** a carriage, a row on the board, a row in the map list and a path on the map, all in `index.html`
 
-**To go live, in this order:** add `mindthetrain-my.vercel.app` to the Vercel project (sharing pictures use that address), merge, rename the GitHub repo, then redirect the old LRT site to `/ipoh/index.html`. Keep `ktmselat-my.vercel.app` on the project so old links work.
+**Live since 25 December 2026.** Two loose ends: `ktmselat-my.vercel.app` answers 404 since the rename, so old shared links break until Najmi adds that address back to the Vercel project; and the old LRT site still runs on its own and should redirect to `/ipoh/index.html`.
+
+**Versions:** the README keeps the version history. Add a row there for a notable change, and a picture in `docs/screens/`.
 
 ## Start here: builder tasks
 
-The site is live at https://ktmselat-my.vercel.app. Vercel publishes `main`, so ask Najmi before merging there. Every rail station and the old town tram stop is in 3D. Sections 1 to 11 explain why things are the way they are.
+The site is live at https://mindthetrain-my.vercel.app. Vercel publishes `main`, so ask Najmi before merging there. Every rail station and the old town tram stop is in 3D. Sections 1 to 11 explain why things are the way they are.
 
 | # | Task | Status |
 |---|---|---|
