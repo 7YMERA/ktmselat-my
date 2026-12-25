@@ -106,7 +106,7 @@ Every line on one site. The front page began as a drawn platform and became a 3D
 | **3.2** | 25 Dec | **A railway in the sky.** The front page is now real 3D. A train with a carriage for each line flies above the clouds from dawn to night, and stops at a floating station for every line. The last station is made of stars. | `9268efb` |
 | **3.3** | 25 Dec | **All of Malaysia.** Clicking a line flies you there through the clouds. The globe is gone: the map is now Malaysia itself, lifted out of the sea. Sabah and Sarawak get a railway, KBK, with stations at Bintulu and Tanjung Aru. | `f302236` |
 | **3.4** | 25 Dec | **The bridge gets its train.** The Putrajaya Monorail stopped in 2004 with its lake bridge already built. Here it runs, beside the walking and cycling path that opened there in December 2026. | `a7ca3f8` |
-| **3.5** | 25 Dec | **Two railways, one map.** KTM Selat and KBK now open together. Push your mouse to the edge of the screen to cross the sea, zoom in on a side, then keep going until you're inside a station. The Borneo line also got its name, KBK, and its hornbill. | this version |
+| **3.5** | 25 Dec | **Two railways, one map.** KTM Selat and KBK now open together. Push your mouse to the edge of the screen to cross the sea, zoom in on a side, then keep going until you're inside a station. The Borneo line also got its name, KBK, and its hornbill. You can also lay the government's own RFN5 rail map over KTM Selat. | this version |
 
 Tried and dropped along the way (still in git history): the globe, the fall from orbit, the drawn platform, a scroll through the four building phases, and a hand-drawn map that lost to the real satellite one. The design sheets are on the site, under *Early concepts*.
 
