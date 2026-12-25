@@ -105,7 +105,7 @@ Every line on one site. The front page began as a drawn platform and became a 3D
 | **3.1** | 25 Dec | **Going underground, sort of.** LRT Elmina runs in a green trench, with the park carrying on over the top: three cut-open stations and a scroll from the street to the platform. The Klang Valley wishlist maps the Circle Line, extensions people are asking for and our own ideas, with a new station hidden in a hill at Semenyih. | `d90c1bc` |
 | **3.2** | 25 Dec | **A railway in the sky.** The front page is now real 3D. A train with a carriage for each line flies above the clouds from dawn to night, and stops at a floating station for every line. The last station is made of stars. | `9268efb` |
 | **3.3** | 25 Dec | **All of Malaysia.** Clicking a line flies you there through the clouds. The globe is gone: the map is now Malaysia itself, lifted out of the sea. Sabah and Sarawak get a railway, KKB, with stations at Bintulu and Tanjung Aru. | `f302236` |
-| **3.4** | 25 Dec | **The bridge gets its train.** The Putrajaya Monorail stopped in 2004 with its lake bridge already built. Here it runs, beside the walking and cycling path that opened there in December 2026. | latest |
+| **3.4** | 25 Dec | **The bridge gets its train.** The Putrajaya Monorail stopped in 2004 with its lake bridge already built. Here it runs, beside the walking and cycling path that opened there in December 2026. | `a7ca3f8` |
 
 Tried and dropped along the way (still in git history): the globe, the fall from orbit, the drawn platform, a scroll through the four building phases, and a hand-drawn map that lost to the real satellite one. The design sheets are on the site, under *Early concepts*.
 
