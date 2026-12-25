@@ -18,6 +18,7 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 | `wishlist.html` | The Klang Valley wishlist map, and LRT Bangi–Semenyih |
 | `kbk.html` | KBK, Keretapi Bayu Kenyalang. Scrolling rides the line from Kuching to Tanjung Aru on the 3D map. Bintulu and Tanjung Aru are in 3D |
 | `putrajaya.html` | The Putrajaya Monorail, tried again: a scroll over the real lake bridge to a station at Dataran Rakyat. Model code is `blender/putrajaya.js`, built with `blender/putrajaya.py` |
+| `ktmkbk.html`, `ktmkbk.js` | KTM Selat and KBK on one map, where the front page's two Board buttons go. Three depths (both, one side, one station), then the station opens in 3D with `slice.js`. Holding the mouse at the left or right edge moves to the other side. `selat.html` and `kbk.html` are still the full pages, linked from here. `#ktm`, `#kbk` or a station name in the address opens there |
 | `borneo-line.js` | KBK's stops and lines. The Sabah part is the real railway, the rest is a rough sketch |
 | `malaysia.js`, `malaysia/` | The 3D map of Malaysia used by `selat.html` and `kbk.html`. It replaced the globe |
 | `pierce.js` | The flight through the clouds when you click from one page to another. A new page needs an entry in its `LINE` list |

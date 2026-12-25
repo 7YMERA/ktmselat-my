@@ -5,7 +5,7 @@ One site for six imagined railways: KTM Selat, LRT Laluan Ipoh, KBK in Sabah and
 Read `docs/HANDOFF.md` first. It has the full story, decisions and next steps.
 
 - Static site, no build step. Serve with `python3 -m http.server`; models don't load from `file://`.
-- `index.html` is the front page, a 3D ride drawn by `dream.js`. `selat.html` is KTM Selat, `melaka.html` is the tram, `ipoh/` is LRT Laluan Ipoh, looked after by its own builder. `elmina.html` is LRT Elmina, `wishlist.html` is the Klang Valley wishlist, `kbk.html` is KBK and `putrajaya.html` is the Putrajaya Monorail. All four use `slice.js`. `pierce.js` is the flight between pages, `malaysia.js` is the 3D map of Malaysia.
+- `index.html` is the front page, a 3D ride drawn by `dream.js`. `selat.html` is KTM Selat, `melaka.html` is the tram, `ipoh/` is LRT Laluan Ipoh, looked after by its own builder. `elmina.html` is LRT Elmina, `wishlist.html` is the Klang Valley wishlist, `ktmkbk.html` is the shared map of KTM Selat and KBK, `kbk.html` is KBK and `putrajaya.html` is the Putrajaya Monorail. All four use `slice.js`. `pierce.js` is the flight between pages, `malaysia.js` is the 3D map of Malaysia.
 - KTM Selat's code is in `selat.html`; its station content is in `data.js`. `data/` is the clean reference copy and isn't loaded by the site, so change both.
 - `blender/build.py` overwrites the `.blend` and GLB. Never run it on a station that was edited by hand.
 - Test at 390 px wide as well as desktop, and check the browser console.
