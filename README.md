@@ -8,11 +8,11 @@
 
 **[Ride it live](https://mindthetrain-my.vercel.app)**
 
-[KTM Selat](https://mindthetrain-my.vercel.app/selat.html) · [LRT Laluan Ipoh](https://mindthetrain-my.vercel.app/ipoh/index.html) · [KKB](https://mindthetrain-my.vercel.app/kkb.html) · [Melaka tram](https://mindthetrain-my.vercel.app/melaka.html) · [LRT Elmina](https://mindthetrain-my.vercel.app/elmina.html) · [Klang Valley wishlist](https://mindthetrain-my.vercel.app/wishlist.html)
+[KTM Selat](https://mindthetrain-my.vercel.app/selat.html) · [LRT Laluan Ipoh](https://mindthetrain-my.vercel.app/ipoh/index.html) · [KKB](https://mindthetrain-my.vercel.app/kkb.html) · [Melaka tram](https://mindthetrain-my.vercel.app/melaka.html) · [LRT Elmina](https://mindthetrain-my.vercel.app/elmina.html) · [Putrajaya Monorail](https://mindthetrain-my.vercel.app/putrajaya.html) · [Klang Valley wishlist](https://mindthetrain-my.vercel.app/wishlist.html)
 
 </div>
 
-Five imagined railways in one place to explore, every one with stations in 3D. Everything that moves on this page is the real site, recorded.
+Six imagined railways in one place to explore, every one with stations in 3D. Everything that moves on this page is the real site, recorded.
 
 | Click a line and fly there | Malaysia, day and night |
 |---|---|
@@ -52,7 +52,7 @@ The idea is still the same. Almost everything else has been rebuilt since.
 
 ## Version history
 
-**Current version: 3.3.** The old versions below were started up again from git and recorded, so you can watch them move. The first number changes when the site changes character. The second goes up for a major overhaul or a notable new feature. Small fixes don't get a number. To see a version's changes, run `git show <commit>`.
+**Current version: 3.4.** The old versions below were started up again from git and recorded, so you can watch them move. The first number changes when the site changes character. The second goes up for a major overhaul or a notable new feature. Small fixes don't get a number. To see a version's changes, run `git show <commit>`.
 
 ### Early versions (1.x): KTM Selat, station by station
 
@@ -104,7 +104,8 @@ Every line on one site. The front page began as a drawn platform and became a 3D
 | **3.0** | 25 Dec | **One site for every line.** A new front page, LRT Laluan Ipoh brought in from its own site, and a new page for the Melaka tram. The lines get icons: a tiger for Selat, limestone hills for Ipoh and a mouse-deer for Melaka. | `75f90dc`, `2483646` |
 | **3.1** | 25 Dec | **Going underground, sort of.** LRT Elmina runs in a green trench, with the park carrying on over the top: three cut-open stations and a scroll from the street to the platform. The Klang Valley wishlist maps the Circle Line, extensions people are asking for and our own ideas, with a new station hidden in a hill at Semenyih. | `d90c1bc` |
 | **3.2** | 25 Dec | **A railway in the sky.** The front page is now real 3D. A train with a carriage for each line flies above the clouds from dawn to night, and stops at a floating station for every line. The last station is made of stars. | `9268efb` |
-| **3.3** | 25 Dec | **All of Malaysia.** Clicking a line flies you there through the clouds. The globe is gone: the map is now Malaysia itself, lifted out of the sea. Sabah and Sarawak get a railway, KKB, with stations at Bintulu and Tanjung Aru. | this version |
+| **3.3** | 25 Dec | **All of Malaysia.** Clicking a line flies you there through the clouds. The globe is gone: the map is now Malaysia itself, lifted out of the sea. Sabah and Sarawak get a railway, KKB, with stations at Bintulu and Tanjung Aru. | `f302236` |
+| **3.4** | 25 Dec | **The bridge gets its train.** The Putrajaya Monorail stopped in 2004 with its lake bridge already built. Here it runs, beside the walking and cycling path that opened there in December 2026. | latest |
 
 Tried and dropped along the way (still in git history): the globe, the fall from orbit, the drawn platform, a scroll through the four building phases, and a hand-drawn map that lost to the real satellite one. The design sheets are on the site, under *Early concepts*.
 
@@ -144,6 +145,12 @@ A ground-level tram from Ayer Keroh to the old town: about 11 km and four stops.
 
 A neighbourhood railway in an open trench, so parks and streets carry on over the top: about 23 km on two routes that split at Denai Alam. Three stations are in 3D. Selangor is studying its own Kita Selangor Rail Line; this is our idea, not the state's.
 
+### Putrajaya Monorail (`putrajaya.html`)
+
+Putrajaya built a monorail bridge and never ran a train on it. Our version is shorter than the old plan: eight stops, about 5 km, no tunnel, and the bridge keeps its walking and cycling path. The page also covers why the real one stopped, and what could go wrong with ours.
+
+![A monorail crossing the lake bridge beside cyclists, then arriving under giant hibiscus](docs/gif/putrajaya.gif)
+
 ### The Klang Valley wishlist (`wishlist.html`)
 
 One satellite map with each new line marked as an official plan, something people are asking for, or our idea. Every request has a source. LRT Bangi–Semenyih has one station in 3D.
@@ -168,7 +175,8 @@ Then open <http://localhost:8000>. Opening the files directly won't work, becaus
 | `melaka.html` | The Melaka tram |
 | `elmina.html`, `wishlist.html` | LRT Elmina and the Klang Valley wishlist |
 | `kkb.html`, `borneo-line.js` | KKB, and its stops and lines |
-| `slice.js` | The 3D viewer for LRT Elmina, the wishlist and KKB |
+| `putrajaya.html` | The Putrajaya Monorail |
+| `slice.js` | The 3D viewer for LRT Elmina, the wishlist, KKB and Putrajaya |
 | `pierce.js` | The flight through the clouds between pages |
 | `malaysia.js`, `malaysia/` | The 3D map of Malaysia, and its pictures |
 | `models/` | The stations (GLB), plus `area.glb` with shared trees, houses and cars |
@@ -194,4 +202,4 @@ Vercel leaves out `blender/`, `data/`, `docs/` and `archive/`.
 
 ## Credits
 
-Satellite imagery: Esri, Maxar, Earthstar Geographics. City lights at night: NASA. Malaysia outline: Natural Earth. Station positions on the wishlist map: Wikidata. Fonts on the newer pages: Saira Stencil One, Overpass, Chonburi, Baloo 2 and Bowlby One, licences in [`fonts/LICENSE.txt`](fonts/LICENSE.txt).
+Satellite imagery: Esri, Maxar, Earthstar Geographics. City lights at night: NASA. Malaysia outline: Natural Earth. Station positions on the wishlist map: Wikidata. Fonts on the newer pages: Saira Stencil One, Overpass, Chonburi, Baloo 2, Bowlby One and Righteous, licences in [`fonts/LICENSE.txt`](fonts/LICENSE.txt).

@@ -1,6 +1,6 @@
-<script src="../vendor/three.min.js"></script><script src="../vendor/GLTFExporter.js"></script><script src="stations.js"></script><script src="elmina.js"></script><script>
-THREE.ColorManagement.legacyMode=false;const kit=makeKit(THREE);kit.glow.name='glow';const elm=makeElmina(kit);window.names=[...kit.names,...elm.names];
-window.ex=n=>new Promise((ok,no)=>{const g=n==='area'?kit.props():elm.names.includes(n)?elm.build(n):kit.build(n);g.name=n;const rm=[],ad=[];let k=0;
+<script src="../vendor/three.min.js"></script><script src="../vendor/GLTFExporter.js"></script><script src="stations.js"></script><script src="elmina.js"></script><script src="putrajaya.js"></script><script>
+THREE.ColorManagement.legacyMode=false;const kit=makeKit(THREE);kit.glow.name='glow';const elm=makeElmina(kit),pj=makePutrajaya(kit);window.names=[...kit.names,...elm.names,...pj.names];
+window.ex=n=>new Promise((ok,no)=>{const g=n==='area'?kit.props():pj.names.includes(n)?pj.build(n):elm.names.includes(n)?elm.build(n):kit.build(n);g.name=n;const rm=[],ad=[];let k=0;
 g.updateMatrixWorld(true);
 // area: one mesh per material in each prop, so the website can repeat them cheaply
 if(n==='area')for(const p of g.children){const by=new Map();p.traverse(o=>{if(o.isMesh)by.set(o.material,[...(by.get(o.material)||[]),o])});const out=[];by.forEach((L,m)=>{const A={position:[],normal:[]};if(m.map)A.uv=[];if(m.vertexColors)A.color=[];for(const o of L){const q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();q.applyMatrix4(o.matrixWorld);for(const k in A)A[k].push(...q.attributes[k].array)}const b=new THREE.BufferGeometry();for(const k in A)b.setAttribute(k,new THREE.Float32BufferAttribute(A[k],k==='uv'?2:3));const mm=new THREE.Mesh(b,m);mm.name=p.name+'_'+out.length;out.push(mm)});p.clear();out.forEach(o=>p.add(o))}
