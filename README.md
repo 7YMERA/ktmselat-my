@@ -84,7 +84,7 @@ Every line on one site. You stand on a platform, and each carriage that pulls in
 | Version | Date | What changed | Commit |
 |---|---|---|---|
 | **3.0** | 25 Dec | **One site for every line.** A new front page, LRT Laluan Ipoh brought in from its own site, and a new page for the Melaka tram. The lines get icons: a tiger for Selat, limestone hills for Ipoh and a mouse-deer for Melaka. | `75f90dc`, `2483646` |
-| **3.1** | 25 Dec | **Going underground, sort of.** LRT Elmina runs in a green trench, with the park carrying on over the top: three cut-open stations and a scroll from the street to the platform. The Klang Valley wishlist maps the Circle Line, extensions people are asking for and our own ideas, with a new station hidden in a hill at Semenyih. | this commit |
+| **3.1** | 25 Dec | **Going underground, sort of.** LRT Elmina runs in a green trench, with the park carrying on over the top: three cut-open stations and a scroll from the street to the platform. The Klang Valley wishlist maps the Circle Line, extensions people are asking for and our own ideas, with a new station hidden in a hill at Semenyih. | `d90c1bc` |
 
 | LRT Elmina | The Klang Valley wishlist |
 |---|---|
