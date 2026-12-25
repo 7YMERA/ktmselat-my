@@ -1,11 +1,11 @@
 # Mind the Train
 
-One site for three imagined railways: KTM Selat, LRT Laluan Ipoh and the Melaka tram.
+One site for four imagined railways: KTM Selat, LRT Laluan Ipoh, the Melaka tram and LRT Elmina.
 
 Read `docs/HANDOFF.md` first. It has the full story, decisions and next steps.
 
 - Static site, no build step. Serve with `python3 -m http.server`; models don't load from `file://`.
-- `index.html` is the front page (the platform). `selat.html` is KTM Selat, `melaka.html` is the tram, `ipoh/` is LRT Laluan Ipoh, looked after by its own builder.
+- `index.html` is the front page (the platform). `selat.html` is KTM Selat, `melaka.html` is the tram, `ipoh/` is LRT Laluan Ipoh, looked after by its own builder. `elmina.html` is LRT Elmina, `wishlist.html` is the Klang Valley wishlist, and both use `slice.js`.
 - KTM Selat's code is in `selat.html`; its station content is in `data.js`. `data/` is the clean reference copy and isn't loaded by the site, so change both.
 - `blender/build.py` overwrites the `.blend` and GLB. Never run it on a station that was edited by hand.
 - Test at 390 px wide as well as desktop, and check the browser console.

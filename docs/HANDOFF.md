@@ -13,6 +13,9 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 | `selat.html` | KTM Selat, moved from `index.html`. Where these notes say `index.html`, read `selat.html` |
 | `ipoh/` | A copy of `7YMERA/lrtlaluanipoh-my` at `c5bde79`, without its Blender files and docs. Its builder still looks after it |
 | `melaka.html` | The Melaka tram. The street is imagined, not drawn from real buildings |
+| `elmina.html` | LRT Elmina. Scrolling moves a camera from the street down to the platform |
+| `wishlist.html` | The Klang Valley wishlist map, and LRT Bangi–Semenyih |
+| `slice.js` | The 3D viewer for those two pages: one canvas, moved between the scroll and the full-screen view |
 | `icons/` | Line icons: tiger (T2) and limestone hills (L1) picked by Najmi. The mouse-deer for Melaka and the yellow diamond are the builder's suggestions, not picked yet |
 | `stops/` | Small copies of the station pictures, for the front page |
 
@@ -24,6 +27,19 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 **Live since 25 December 2026.** Two loose ends: `ktmselat-my.vercel.app` answers 404 since the rename, so old shared links break until Najmi adds that address back to the Vercel project; and the old LRT site still runs on its own and should redirect to `/ipoh/index.html`.
 
 **Versions:** the README keeps the version history. Add a row there for a notable change, and a picture in `docs/screens/`.
+
+## LRT Elmina and the wishlist
+
+**[Najmi, 25 December 2026]:** a line for homes, not for growth ("just to make the community feel connected and safer"), that doesn't cut the area with fences. Najmi suggested the Elizabeth line's half-underground stations, then asked for the Circle Line and extensions of the Kajang, Putrajaya and Shah Alam lines on a map as "my suggestion and demands from others", and an LRT for Bangi and Semenyih if an MRT would be too long.
+
+- **Najmi asked to say it's an idea from the Selangor government.** The state's real idea is the Kita Selangor Rail Line: first study done, feasibility study next, route not final (Media Selangor, August 2026). Only Wikipedia's list names an Elmina stop. So the page says the state is studying rail here and LRT Elmina is our own touch. Don't write that the state proposed or backs LRT Elmina
+- **Design:** track 7 m down in an open trench, garden bridges over it, timber net roof (Canary Wharf), patterned brick and daylight (Paddington). Purple and lime. Don't copy the roundel or the Elizabeth line's branding
+- **Route:** a sketch read off the satellite map, about 13 km plus a 10 km branch from Denai Alam to Stadium Shah Alam. Not surveyed. No trench cost was found, so none is given
+- **Semenyih:** one oral story says the name comes from a word for "hidden" (Wikipedia), so the station is inside a hill. The hills and waterfall stand for the ones around the town, not a real place
+- **Who is asking:** Semenyih's assemblyman raised the missing link between the Kajang and Putrajaya lines (The Star, 5 August 2026). FMT, 16 May 2019, is an opinion piece. Bangi comes from a 2013 forum thread. Rawang is from MalaysiaNow, 6 June 2022. Banting is our idea
+- **Circle Line:** 51 km, Final Railway Scheme approved 17 July 2025, building expected from 2027. Our shape is rough between the interchanges
+
+**Models:** `blender/elmina.js` draws them with the helpers in `stations.js`; `blender/elmina.py` bevels, renders and exports; then `node shrink.mjs <name>`. These are cut-open slices, 100 m wide, not 40 m disks, so `build.py` doesn't fit them. Trains are separate models and the page moves them. Like `build.py`, don't run `elmina.py` on a `.blend` edited by hand.
 
 ## Start here: builder tasks
 

@@ -1,6 +1,6 @@
 # Mind the Train
 
-Railways Malaysia could have, by **Muhammad Alif Najmi**. Three imagined lines in one place to explore: **KTM Selat**, **LRT Laluan Ipoh** and the **Melaka Heritage Line**. Live at **<https://mindthetrain-my.vercel.app>**.
+Railways Malaysia could have, by **Muhammad Alif Najmi**. Four imagined lines in one place to explore: **KTM Selat**, **LRT Laluan Ipoh**, the **Melaka Heritage Line** and **LRT Elmina**, plus a wishlist map for the Klang Valley. Live at **<https://mindthetrain-my.vercel.app>**.
 
 Plain HTML, CSS and JavaScript, served by Vercel. There is no framework and no build step: edit a file, push to `main`, and the site updates in a minute or two.
 
@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript, served by Vercel. There is no framework and no b
 
 ![The front page today: a platform with the train pulling in](docs/screens/v3-platform.webp)
 
-The site's main pages are: **[`/`](https://mindthetrain-my.vercel.app)** (the platform), **[`/selat.html`](https://mindthetrain-my.vercel.app/selat.html)** (KTM Selat), **[`/ipoh/`](https://mindthetrain-my.vercel.app/ipoh/index.html)** (LRT Laluan Ipoh) and **[`/melaka.html`](https://mindthetrain-my.vercel.app/melaka.html)** (the Melaka tram).
+The site's main pages are: **[`/`](https://mindthetrain-my.vercel.app)** (the platform), **[`/selat.html`](https://mindthetrain-my.vercel.app/selat.html)** (KTM Selat), **[`/ipoh/`](https://mindthetrain-my.vercel.app/ipoh/index.html)** (LRT Laluan Ipoh), **[`/melaka.html`](https://mindthetrain-my.vercel.app/melaka.html)** (the Melaka tram), **[`/elmina.html`](https://mindthetrain-my.vercel.app/elmina.html)** (LRT Elmina) and **[`/wishlist.html`](https://mindthetrain-my.vercel.app/wishlist.html)** (the Klang Valley wishlist).
 
 ---
 
@@ -38,7 +38,7 @@ The idea is still the same. Almost everything else has been rebuilt since.
 
 ## Version history
 
-**Current version: 3.0.** The first number changes when the site changes character. The second goes up for a major overhaul or a notable new feature. Small fixes don't get a number. To see a version's changes, run `git show <commit>`.
+**Current version: 3.1.** The first number changes when the site changes character. The second goes up for a major overhaul or a notable new feature. Small fixes don't get a number. To see a version's changes, run `git show <commit>`.
 
 ### Early versions (1.x): KTM Selat, station by station
 
@@ -75,7 +75,7 @@ The opening stops looking like a space film and starts looking like a train.
 
 ### Latest version (3.x): Mind the Train
 
-Three lines, one site. You stand on a platform, and each carriage that pulls in is a railway.
+Every line on one site. You stand on a platform, and each carriage that pulls in is a railway.
 
 | A carriage | The Melaka tram |
 |---|---|
@@ -84,6 +84,11 @@ Three lines, one site. You stand on a platform, and each carriage that pulls in 
 | Version | Date | What changed | Commit |
 |---|---|---|---|
 | **3.0** | 25 Dec | **One site for every line.** A new front page, LRT Laluan Ipoh brought in from its own site, and a new page for the Melaka tram. The lines get icons: a tiger for Selat, limestone hills for Ipoh and a mouse-deer for Melaka. | `75f90dc`, `2483646` |
+| **3.1** | 25 Dec | **Going underground, sort of.** LRT Elmina runs in a green trench, with the park carrying on over the top: three cut-open stations and a scroll from the street to the platform. The Klang Valley wishlist maps the Circle Line, extensions people are asking for and our own ideas, with a new station hidden in a hill at Semenyih. | this commit |
+
+| LRT Elmina | The Klang Valley wishlist |
+|---|---|
+| ![Elmina Central Park, cut open to show the train under the park](docs/screens/v31-elmina.webp) | ![Semenyih station inside a green hill](docs/screens/v31-semenyih.webp) |
 
 Tried and dropped along the way (still in git history): the fall from orbit, a scroll through the four building phases, and a hand-drawn map that lost to the real satellite one. The design sheets are on the site, under *Early concepts*.
 
@@ -107,6 +112,14 @@ Light rail from Ipoh to Seri Iskandar and UiTM Perak: about 32 km, nine stations
 
 A ground-level tram from Ayer Keroh to the old town: about 11 km and four stops. Two of the stops are in 3D. The street on this page is imagined, not drawn from real buildings.
 
+### LRT Elmina (`elmina.html`)
+
+A neighbourhood railway in an open trench, so parks and streets carry on over the top: about 23 km on two routes that split at Denai Alam. Three stations are in 3D. Selangor is studying its own Kita Selangor Rail Line; this is our idea, not the state's.
+
+### The Klang Valley wishlist (`wishlist.html`)
+
+One satellite map with each new line marked as an official plan, something people are asking for, or our idea. Every request has a source. LRT Bangi–Semenyih has one station in 3D.
+
 ---
 
 ## Run it
@@ -125,10 +138,12 @@ Then open <http://localhost:8000>. Opening the files directly won't work, becaus
 | `selat.html`, `data.js` | KTM Selat, and its station text and map lines |
 | `ipoh/` | LRT Laluan Ipoh, with its own models and pictures |
 | `melaka.html` | The Melaka tram |
+| `elmina.html`, `wishlist.html` | LRT Elmina and the Klang Valley wishlist |
+| `slice.js` | The 3D viewer both of those pages use |
 | `models/` | KTM Selat and Melaka stations (GLB), plus `area.glb` with shared trees, houses and cars |
 | `icons/`, `stops/`, `fonts/` | Line icons, small station pictures and fonts |
 | `concepts/` | Design sheets shown on the early concepts page |
-| `earth/`, `map.jpg`, `map-small.jpg` | Globe pictures and the satellite map |
+| `earth/`, `map*.jpg` | Globe pictures and the satellite maps |
 | `vendor/` | three.js 0.147.0, its loader and the Meshopt decoder |
 | `blender/` | Editable Blender files and the scripts that export them |
 | `data/` | Clean station and route data (JSON, GeoJSON) |
@@ -148,4 +163,4 @@ Vercel leaves out `blender/`, `data/`, `docs/` and `archive/`.
 
 ## Credits
 
-Satellite imagery: Esri, Maxar, Earthstar Geographics. Earth: NASA. Malaysia outline: Natural Earth. Fonts on the front page and the Melaka page: Saira Stencil One, Overpass and Chonburi, licences in [`fonts/LICENSE.txt`](fonts/LICENSE.txt).
+Satellite imagery: Esri, Maxar, Earthstar Geographics. Earth: NASA. Malaysia outline: Natural Earth. Station positions on the wishlist map: Wikidata. Fonts on the newer pages: Saira Stencil One, Overpass, Chonburi and Baloo 2, licences in [`fonts/LICENSE.txt`](fonts/LICENSE.txt).
