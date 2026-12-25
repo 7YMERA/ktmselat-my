@@ -207,6 +207,9 @@ window.makeKit = function (THREE) {
     'Port Klang': { l: 18, r: 18, wall: '#5b83a8', roof: '#d8dedb', kind: 'flat', post: '#22343a', acc: '#c23a22' },
     'Ayer Keroh hub': { l: 22, r: 22 },
     Banting: { l: 19, r: 19, wall: '#a9774a', roof: '#5b4334', post: '#4a3426' },
+    // Borneo
+    Bintulu: { l: 19, r: 19, wall: '#f3e6cc', roof: '#b98a4e', kind: 'flat', post: '#6d4a30' },
+    'Tanjung Aru': { l: 19, r: 19, wall: '#fbf3e6', roof: '#f39a4a', kind: 'flat', post: '#fbf3e6' },
     'Port Dickson': { l: 19, r: 19, wall: '#fbfaf5', roof: '#fbfaf5', kind: 'flat', post: '#fbfaf5' },
     'Batu Pahat': { l: 21.2, r: 21.2, wall: '#f6e6c0', roof: '#f6e6c0', kind: 'flat', post: '#0c5a60' },
     Manjung: { l: 17.2, r: 17.2, wall: '#a9492f', roof: '#5b4334' },
@@ -428,6 +431,35 @@ window.makeKit = function (THREE) {
       each(3, i => bench(-8 + i * 8, 0, .45, 4)); sign('Banting', 0, 5.3, 6.9, 6);
       each(12, i => palm([-33, -30, -34, 33, 30, 34, -25, -15, -5, 5, 15, 25][i], [-9, -3, 4, -6, 0, 5, 26, 30, 32, 32, 30, 26][i], 7 + i % 3)); boat(-12, -26, '#6d4a30', .9, .2); each(4, i => mangrove(-22 + i * 8, -28 - (i === 1 || i === 2 ? 3 : 0), 1)); jetty(-3, -17.5, 2, 9); person(-3, -16, { y: .9 })
     },
+    // Borneo. Bintulu: the terendak, the woven Melanau sun hat, big enough to stand under
+    Bintulu() {
+      base({ g: 'grass', people: 9 }); backSea(-17, 1.8, .14, '#3a8f98'); const wd = wood('#6d4a30');
+      const weave = tex('terendak', 1024, (g, q) => { g.fillStyle = '#e2bd7c'; g.fillRect(0, 0, q, q); g.strokeStyle = '#b98a4e'; g.lineWidth = 3; for (let i = 0; i < 64; i++) { g.beginPath(); g.moveTo(i * 16, 0); g.lineTo(i * 16, q); g.stroke() } const N = 16, w = q / N; for (let i = 0; i < N; i++) { const x = i * w; g.fillStyle = i % 2 ? '#b3261e' : '#221a18'; g.beginPath(); g.moveTo(x + w * .08, q * .86); g.lineTo(x + w * .92, q * .86); g.lineTo(x + w / 2, q * .2); g.fill(); g.fillStyle = '#f2c14e'; g.beginPath(); g.moveTo(x + w * .3, q * .82); g.lineTo(x + w * .7, q * .82); g.lineTo(x + w / 2, q * .46); g.fill() } for (const [y, h, c] of [[.88, .035, '#221a18'], [.925, .03, '#b3261e'], [.965, .035, '#7a4a22'], [.14, .03, '#b3261e'], [.0, .11, '#7a4a22']]) { g.fillStyle = c; g.fillRect(0, y * q, q, h * q) } for (let i = 0; i < 48; i++) { g.fillStyle = '#f2c14e'; g.fillRect(i * q / 48 + 4, .893 * q, 9, 9) } });
+      const top = TM(weave, { side: 2, roughness: .75 }), hat = (x, z, R1, y, h) => {
+        const pr = []; for (let i = 0; i <= 16; i++) { const t = i / 16; pr.push(new T.Vector2(.02 + R1 * Math.pow(t, .93), h * (1 - t) - Math.sin(t * PI) * h * .05)) } const g = new T.LatheGeometry(pr, 72); { const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i), 1 - u.getY(i)) } add(g, top, x, y, z); ball(.42, M('#7a4a22'), x, y + h + .05, z, 1); add(new T.TorusGeometry(R1, .14, 8, 72), M('#7a4a22'), x, y, z).rotation.x = PI / 2;
+        const b = kitbag(); each(10, i => { const a = i / 10 * 6.283; b.limb(V(0, .3, 0), V(Math.sin(a) * R1 * .74, y + h * .22, Math.cos(a) * R1 * .74), .14, '#7a5136', .09, 7); b.limb(V(0, y + h * .8, 0), V(Math.sin(a) * R1 * .97, y + .1, Math.cos(a) * R1 * .97), .08, '#a87a45', .06, 6) }); for (const f of [.45, .74]) for (let i = 0; i < 30; i++) { const a = i / 30 * 6.283, c = (i + 1) / 30 * 6.283, yy = y + h * (1 - f) - .12; b.limb(V(Math.sin(a) * R1 * f, yy, Math.cos(a) * R1 * f), V(Math.sin(c) * R1 * f, yy, Math.cos(c) * R1 * f), .06, '#a87a45', .06, 5) } add(b.done(), folkMat, x, 0, z);
+      };
+      box(38, .35, 13, wood('#b08a58'), 0, 0, 0); hat(0, -.6, 10.6, 5.2, 5.6); hat(-15.6, .6, 7, 4.2, 3.7); hat(15.6, .6, 7, 4.2, 3.7);
+      // woven screens between the posts
+      const mat1 = TM(tex('anyam', 256, (g, q) => { g.fillStyle = '#d9b374'; g.fillRect(0, 0, q, q); for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { g.fillStyle = (x + y) % 4 === 0 ? '#b3261e' : (x + y) % 4 === 2 ? '#c79a58' : '#e2bd7c'; g.fillRect(x * 16, y * 16, 15, 15) } }, 4, 1)); for (const x of [-15.6, 15.6]) { box(8, 2.4, .18, mat1, x, .35, -4.6); each(2, i => box(.22, 2.9, .22, wd, x - 4 + i * 8, .3, -4.6)) }
+      each(2, i => bench(-5 + i * 10, 1.4, .35, 4)); each(6, i => ball(.2, glow, Math.sin(i * 1.047) * 4.6, 5.7, Math.cos(i * 1.047) * 4.6 - .6, 2)); sign('Bintulu', 0, 4.1, 9.4, 6);
+      boat(-13, -27, '#c23a22', 1, .4); boat(9, -30, '#0c5a60', .9, -.3); each(8, i => palm([-33, -29, 33, 30, -20, 22, 9, -9][i], [-7, 3, -6, 4, -12, -13, 31, 32][i], 7 + i % 3)); tree(-27, -11, 1.3); tree(28, -10, 1.2); tree(-30, 26, 1.1); tree(31, 24, 1.1)
+    },
+    // Tanjung Aru: a sun going down into the sea, under the casuarina (aru) trees it is named after
+    'Tanjung Aru'() {
+      base({ g: 'sand', p: '#dcc9a0', people: 9 }); backSea(-15, 2, .14, '#3f9aa0'); const wh = M('#fbf3e6');
+      box(30, .35, 12.4, wood('#b08a58'), 0, 0, -.4); const C1 = ['#ffd45e', '#fbb040', '#f5893a', '#e8603c', '#c9405a'];
+      each(5, i => { const R1 = 8.2 + i * .95, z = -5.8 + i * 2.35, sh = new T.Shape(); sh.absarc(0, 0, R1 + .5, 0, PI, false); sh.absarc(0, 0, R1, PI, 0, true); const g = new T.ExtrudeGeometry(sh, { depth: 2.15, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 2, curveSegments: 48 }); add(g, M(C1[i], { roughness: .55 }), 0, .35, z) });
+      // a fan of glass and timber at the sea end
+      { const b = kitbag(); each(9, i => { const a = (i + 1) / 10 * PI; b.limb(V(Math.cos(a) * 2.6, .35 + Math.sin(a) * 2.6, 0), V(Math.cos(a) * 8.2, .35 + Math.sin(a) * 8.2, 0), .08, '#fbf3e6', .08, 6) }); for (let i = 0; i < 24; i++) { const a = i / 24 * PI, c = (i + 1) / 24 * PI; for (const q of [2.6, 5.4]) b.limb(V(Math.cos(a) * q, .35 + Math.sin(a) * q, 0), V(Math.cos(c) * q, .35 + Math.sin(c) * q, 0), .09, '#fbf3e6', .09, 6) } add(b.done(), folkMat, 0, 0, -5.4) }
+      for (const s of [-1, 1]) { box(6.2, .3, 8, wh, s * 15.6, 3.7, -.4); for (const [x, z] of [[13, 3], [18, 3], [13, -4], [18, -4]]) cyl(.17, .2, 3.4, wh, s * x, .35, z, 12); box(4.6, 2.5, .2, TM(planks('#c98a5a')), s * 15.6, .35, -4.3) }
+      each(2, i => bench(-4 + i * 8, 1.4, .35, 4)); each(5, i => ball(.19, glow, -5 + i * 2.5, 6.4 + Math.sin(i / 4 * PI) * 1.1, 0, 2)); sign('Tanjung Aru', 0, 4.4, 5.95, 6.4);
+      // steps down to the sand, for watching the sun go
+      each(4, i => box(26 - i * .6, .55 - i * .13, 1.1, M(i % 2 ? '#efe0c2' : '#e4d0aa'), 0, 0, -7.2 - i * 1.05));
+      if (typeof folk === 'function' && fine) each(9, i => folk(-11 + i * 2.7, -8.2 - (i % 3) * 1.05, { pose: i % 4 === 1 ? 'wave' : 'look', r: PI + rr(-.4, .4), y: .42 - (i % 3) * .13, tud: i % 3 === 1 ? ['#f7c948', '#0c5a60', '#e8a0a8'][i % 3] : 0 }));
+      const aru = (x, z, h) => { const b = kitbag(), g = ['#5f7f52', '#4e6e48', '#74905f', '#3f5f40']; b.limb(V(0, 0, 0), V(.3, h * .55, .1), .26, '#7a6350', .17, 8); b.limb(V(.3, h * .55, .1), V(.1, h, 0), .17, '#7a6350', .04, 7); for (let i = 0; i < 46; i++) { const t = .24 + .76 * i / 45, a = i * 2.4, l = (1 - t) * h * .27 + .55, y = t * h, q = V(.25 + Math.sin(a) * l, y + l * .5, Math.cos(a) * l); b.limb(V(.25, y, .05), q, .05, '#7a6350', .02, 5); for (let k = 0; k < 7; k++) { const f = .35 + k * .12, m = V(.25, y, .05).lerp(q, Math.min(1, f)); b.limb(m, V(m.x + rr(-.3, .3), m.y - rr(.7, 1.5), m.z + rr(-.3, .3)), .085, g[(i + k) % 4], .012, 5) } } const o = add(b.done(), folkMat, x, 0, z); o.rotation.y = rnd() * 6; return o };
+      each(9, i => aru([-31, -26, -35, 31, 26, 35, -21, 22, 30][i], [-6, 2, 3, -7, 1, 4, -10, -11, 25][i], 9 + (i * 7 % 5))); each(3, i => palm([-30, 14, -12][i], [25, 32, 32][i], 7)); sail(-11, -26, 1.1, .3); sail(10, -30, 1, -.3, '#fbf7ec'); boat(20, -25, '#0c5a60', .9, .5); each(3, i => brolly(-25 + i * 25, -13.2, ['#f7c948', '#0c5a60', '#e4573a'][i])); stall(-23, 7, '#c23a22', .4); spread(field(150, (x, z) => clear(x, z, 26, 14) && z > 27), grassBlade(.9, .12), ['#8fae5a', '#a9bd6a'])
+    },
     'Port Dickson'() {
       base({ g: 'sand', p: '#ded3b8', people: 11 }); backSea(-15, 2, .14, '#3f9fae'); const w = M('#faf7ee', { roughness: .6 }), tl = M('#0c5a60'), rd = M('#d9482f'), gl = M('#2f7f86', { roughness: .15, metalness: .2 });
       box(36, .5, 12, M('#e2dac4'), 0, 0, 1);
@@ -636,6 +668,8 @@ window.makeKit = function (THREE) {
       // a plain workbench and blank timber, kept free for the carvers
       inGroup(-10, .45, 1.6, 0, () => { box(3.4, .12, 1, wood('#a5773f'), 20.5, .85, 2); for (const q of [-1.4, 1.4]) box(.14, .85, .8, wood('#6b4b32'), 20.5 + q, 0, 2); each(5, i => { const l = cyl(.2, .24, 1.3 + i * .12, wood(['#b57a48', '#8a5530'][i % 2]), 23.3 + i * .55, 0, 2 + (i % 2) * .5, 12); l.rotation.z = .04 * (i - 2) }); each(2, i => cyl(.14, .16, .8, wood('#b57a48'), 20 + i, .97, 2, 12)); }); folk(-7, 2.2, { y: .45, tud: '#f3b6c4', long: 1 }); folk(1, 2, { y: .45, pose: 'hold', item: 'book' }); folk(8.5, 2.5, { y: .45, pose: 'walk', item: 'pack' }); cat(-3.4, 3.2, .7, '#3b3430', .45); net(-6, -16.2, -10.5, -16)
     },
+    Bintulu() { lane(); taman(); bus(-16, 22.3, '#0c5a60'); kapcai(3, 21.4, 0, '#c23a22', {}); cycle(12, 23.2, PI, '#0c5a60', { hat: 'cone' }); grass(480, onLand(-12)); folk(-13, 5, { hat: 'cone', pose: 'wave', y: .35 }); folk(12, 5, { hat: 'cone', y: .35 }); each(3, i => commuter(-4 + i * 4, 4.4, { y: .35 })); cat(6, 5, -.4) },
+    'Tanjung Aru'() { lane(20.4, 23.8, '#8a7d66'); taman('#e6d3a2', '#c9b07a'); bus(-14, 22.3, '#c23a22'); kapcai(3, 21.4, 0, '#0c5a60', {}); cycle(12, 23, PI, '#f0b429', {}); grass(160, (x, z) => z > 31.5 && x * x + z * z < 1490, ['#8fae5a', '#a9bd6a']); each(4, i => commuter(-6 + i * 4, 4, { y: .35 })) },
     'Port Dickson'() {
       lane(20.4, 24.2, '#77736a'); taman('#e6d3a2', '#c9b07a', 0); grass(200, (x, z) => onLand(99)(x, z) || z > 25 && x * x + z * z < 1490, ['#8fae5a', '#a9bd6a']); bus(-17, 22.3, '#d9482f'); kapcai(3, 21.4, 0, '#0c5a60', {}); cycle(10, 23.1, PI, '#f0b429', {}); cycle(12.6, 23.4, PI, '#c23a22', { s: .8 });
       each(3, i => mat(-20 + i * 15, -10.2 - (i % 2) * .6, ['#c23a22', '#0c5a60', '#f0b429'][i], i, 3)); kid(-10, -11.5, { pose: 'work' }); kid(-8.6, -11.2, { pose: 'wave' }); const c = kitbag(); c.put(new T.CylinderGeometry(.5, .7, .5, 14), '#d8bd84', c.at(0, .25, 0)); for (let i = 0; i < 4; i++) { const a = i * 1.57; c.put(new T.CylinderGeometry(.2, .24, .6, 10), '#e2ca94', c.at(Math.cos(a) * .7, .3, Math.sin(a) * .7)); c.put(new T.ConeGeometry(.23, .3, 10), '#d8bd84', c.at(Math.cos(a) * .7, .74, Math.sin(a) * .7)) } add(c.done(), folkMat, -9.3, 0, -12.2);

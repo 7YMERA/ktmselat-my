@@ -3,6 +3,7 @@
     { "source": "/selat", "destination": "/selat.html", "permanent": false },
     { "source": "/melaka", "destination": "/melaka.html", "permanent": false },
     { "source": "/elmina", "destination": "/elmina.html", "permanent": false },
+    { "source": "/kkb", "destination": "/kkb.html", "permanent": false },
     { "source": "/wishlist", "destination": "/wishlist.html", "permanent": false },
     { "source": "/ipoh", "destination": "/ipoh/index.html", "permanent": false }
   ]

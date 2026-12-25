@@ -16,6 +16,10 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 | `melaka.html` | The Melaka tram. The street is imagined, not drawn from real buildings |
 | `elmina.html` | LRT Elmina. Scrolling moves a camera from the street down to the platform |
 | `wishlist.html` | The Klang Valley wishlist map, and LRT Bangi–Semenyih |
+| `kkb.html` | KKB, Keretapi Kepulauan Borneo. Scrolling rides the line from Kuching to Tanjung Aru on the 3D map. Bintulu and Tanjung Aru are in 3D |
+| `borneo-line.js` | KKB's stops and lines. The Sabah part is the real railway, the rest is a rough sketch |
+| `malaysia.js`, `malaysia/` | The 3D map of Malaysia used by `selat.html` and `kkb.html`. It replaced the globe |
+| `pierce.js` | The flight through the clouds when you click from one page to another. A new page needs an entry in its `LINE` list |
 | `slice.js` | The 3D viewer for those two pages: one canvas, moved between the scroll and the full-screen view |
 | `icons/` | Line icons: tiger (T2) and limestone hills (L1) picked by Najmi. The mouse-deer for Melaka and the yellow diamond are the builder's suggestions, not picked yet |
 | `stops/` | Small copies of the station pictures, for the front page |
@@ -24,7 +28,9 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 - **Old links:** `index.html` sends any old KTM Selat address, such as `/#muar`, to `selat.html`. Keep that
 - **Each line keeps its own look.** The front page has its own too: yellow, asphalt grey and stencil letters
 - **Add a new line:** a carriage (`LV`) and an island (`IS`) in `dream.js`; a card, a button, a row in the map list and a path on the map in `index.html`
-- **Front page models:** `models/front/` holds light copies of four stations, 1.4 to 2 MB each. After changing one of those stations, run `node front.mjs <selat|ipoh|melaka|elmina>` in `blender/`
+- **KKB facts and sources:** Najmi chose the name. The Sabah State Railway is real: 134 km, Tanjung Aru to Tenom, first built from 1896 (https://en.wikipedia.org/wiki/Sabah_State_Railway). The Trans-Borneo Railway study was finished in August 2026 and names Kuching, Samarahan, Sri Aman, Sarikei, Sibu, Bintulu, Miri, Brunei and Limbang (https://www.bernama.com/en/general/news.php?id=2620171). Sarawak wants Bintulu to Samalaju first (The Borneo Post, 30 May 2026). The Kuching line closed in 1933 (borneohistory.net). Terendak: roots.gov.sg. The company, stations and passenger service are ours
+- **README loops:** `docs/gif/` is made by stepping the page frame by frame in headless Chromium and joining the frames with ffmpeg. The old versions were checked out from git and recorded the same way. Keep the top one under about 8 MB
+- **Front page models:** `models/front/` holds light copies of five stations, 1.4 to 2 MB each. After changing one of those stations, run `node front.mjs <selat|ipoh|kkb|melaka|elmina>` in `blender/`
 - **No drawn front page:** the first one was a flat platform. Najmi called it plain for a site full of 3D (25 December 2026). It's kept on the concepts page
 - **Without 3D**, the front page shows station pictures. With reduced motion, nothing moves unless you scroll
 
