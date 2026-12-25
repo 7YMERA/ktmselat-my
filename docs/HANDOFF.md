@@ -16,10 +16,10 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 | `melaka.html` | The Melaka tram. The street is imagined, not drawn from real buildings |
 | `elmina.html` | LRT Elmina. Scrolling moves a camera from the street down to the platform |
 | `wishlist.html` | The Klang Valley wishlist map, and LRT Bangi–Semenyih |
-| `kkb.html` | KKB, Keretapi Kepulauan Borneo. Scrolling rides the line from Kuching to Tanjung Aru on the 3D map. Bintulu and Tanjung Aru are in 3D |
+| `kbk.html` | KBK, Keretapi Bayu Kenyalang. Scrolling rides the line from Kuching to Tanjung Aru on the 3D map. Bintulu and Tanjung Aru are in 3D |
 | `putrajaya.html` | The Putrajaya Monorail, tried again: a scroll over the real lake bridge to a station at Dataran Rakyat. Model code is `blender/putrajaya.js`, built with `blender/putrajaya.py` |
-| `borneo-line.js` | KKB's stops and lines. The Sabah part is the real railway, the rest is a rough sketch |
-| `malaysia.js`, `malaysia/` | The 3D map of Malaysia used by `selat.html` and `kkb.html`. It replaced the globe |
+| `borneo-line.js` | KBK's stops and lines. The Sabah part is the real railway, the rest is a rough sketch |
+| `malaysia.js`, `malaysia/` | The 3D map of Malaysia used by `selat.html` and `kbk.html`. It replaced the globe |
 | `pierce.js` | The flight through the clouds when you click from one page to another. A new page needs an entry in its `LINE` list |
 | `slice.js` | The 3D viewer for those two pages: one canvas, moved between the scroll and the full-screen view |
 | `icons/` | Line icons: tiger (T2) and limestone hills (L1) picked by Najmi. The mouse-deer for Melaka and the yellow diamond are the builder's suggestions, not picked yet |
@@ -30,9 +30,9 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 - **Each line keeps its own look.** The front page has its own too: yellow, asphalt grey and stencil letters
 - **Add a new line:** a carriage (`LV`) and an island (`IS`) in `dream.js`; a card, a button, a row in the map list and a path on the map in `index.html`
 - **Putrajaya facts and sources:** two planned lines, 13.2 and 6.8 km, stopped in 2004 (EdgeProp 2018, TRANSIT 2009). Called not viable in July 2026 (The Star, Malay Mail). Bridge opened to walkers and cyclists on 17 December 2026 (The Star). Homes within 1 km of an LRT station were worth 12.3% more (Dziauddin 2021, doi 10.22146/ijg.46302). Dataran Rakyat and the other stop names come from the old plan as listed on Wikipedia; their positions, the route, the station design and sharing the bridge are ours. It isn't a carriage on the front page ride, to keep that ride short
-- **KKB facts and sources:** Najmi chose the name. The Sabah State Railway is real: 134 km, Tanjung Aru to Tenom, first built from 1896 (https://en.wikipedia.org/wiki/Sabah_State_Railway). The Trans-Borneo Railway study was finished in August 2026 and names Kuching, Samarahan, Sri Aman, Sarikei, Sibu, Bintulu, Miri, Brunei and Limbang (https://www.bernama.com/en/general/news.php?id=2620171). Sarawak wants Bintulu to Samalaju first (The Borneo Post, 30 May 2026). The Kuching line closed in 1933 (borneohistory.net). Terendak: roots.gov.sg. The company, stations and passenger service are ours
+- **KBK facts and sources:** Najmi chose the name on 25 December 2026. Bayu is from Negeri di Bawah Bayu (Sabah), Kenyalang from Bumi Kenyalang (Sarawak). It was first called KKB, Keretapi Kepulauan Borneo. The icon is K1, a train with a hornbill's beak; the others are in `concepts/`. The Sabah State Railway is real: 134 km, Tanjung Aru to Tenom, first built from 1896 (https://en.wikipedia.org/wiki/Sabah_State_Railway). The Trans-Borneo Railway study was finished in August 2026 and names Kuching, Samarahan, Sri Aman, Sarikei, Sibu, Bintulu, Miri, Brunei and Limbang (https://www.bernama.com/en/general/news.php?id=2620171). Sarawak wants Bintulu to Samalaju first (The Borneo Post, 30 May 2026). The Kuching line closed in 1933 (borneohistory.net). Terendak: roots.gov.sg. The company, stations and passenger service are ours
 - **README loops:** `docs/gif/` is made by stepping the page frame by frame in headless Chromium and joining the frames with ffmpeg. The old versions were checked out from git and recorded the same way. Keep the top one under about 8 MB
-- **Front page models:** `models/front/` holds light copies of five stations, 1.4 to 2 MB each. After changing one of those stations, run `node front.mjs <selat|ipoh|kkb|melaka|elmina>` in `blender/`
+- **Front page models:** `models/front/` holds light copies of five stations, 1.4 to 2 MB each. After changing one of those stations, run `node front.mjs <selat|ipoh|kbk|melaka|elmina>` in `blender/`
 - **No drawn front page:** the first one was a flat platform. Najmi called it plain for a site full of 3D (25 December 2026). It's kept on the concepts page
 - **Without 3D**, the front page shows station pictures. With reduced motion, nothing moves unless you scroll
 

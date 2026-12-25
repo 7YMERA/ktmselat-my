@@ -4,7 +4,7 @@ window.Dream=(()=>{const T=window.THREE,calm=matchMedia('(prefers-reduced-motion
 const V=(x,y,z)=>new T.Vector3(x,y,z),C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=x=>(x=C(x),x*x*(3-2*x)),mix=(a,b,k)=>a+(b-a)*k;
 let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
 // islands: file, middle, and where the camera stands (turn, height, distance)
-const IS=[{f:'selat',p:[250,2,-72],a:.42,e:.27},{f:'ipoh',p:[560,16,-104],a:-.45,e:.3},{f:'kkb',p:[880,4,-72],a:.42,e:.27},{f:'melaka',p:[1200,0,-72],a:.5,e:.25},{f:'elmina',p:[1520,12,-62],a:-.36,e:.3},{f:'',p:[1850,6,-72],a:.3,e:.2}];
+const IS=[{f:'selat',p:[250,2,-72],a:.42,e:.27},{f:'ipoh',p:[560,16,-104],a:-.45,e:.3},{f:'kbk',p:[880,4,-72],a:.42,e:.27},{f:'melaka',p:[1200,0,-72],a:.5,e:.25},{f:'elmina',p:[1520,12,-62],a:-.36,e:.3},{f:'',p:[1850,6,-72],a:.3,e:.2}];
 const PTS=[[-900,-6,-260],[-560,-2,-90],[-300,0,-14],[-190,2,0],[-90,2,0],[20,8,-10],[120,8,-34],[200,-4,-20],[250,-5,-16],[300,-4,-18],[380,10,-50],[450,20,-46],[510,10,-24],[560,8,-20],[610,9,-24],[700,22,-66],[770,14,-52],[830,-2,-20],[880,-4,-16],[930,-2,-20],[1020,22,-66],[1090,12,-52],[1150,-6,-20],[1200,-8,-16],[1250,-6,-20],[1330,14,-54],[1400,18,-50],[1470,5,-24],[1520,3,-20],[1570,4,-22],[1650,14,-50],[1730,12,-46],[1800,0,-20],[1850,-1,-16],[1900,0,-20],[2020,16,-60],[2160,34,-140]].map(a=>V(...a));
 const track=new T.CatmullRomCurve3(PTS,false,'centripetal');track.arcLengthDivisions=1900;const LEN=track.getLength();
 const sAt=x=>{let a=0,b=1;for(let i=0;i<34;i++){const m=(a+b)/2;track.getPointAt(m).x<x?a=m:b=m}return a*LEN};

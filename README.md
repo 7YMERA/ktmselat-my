@@ -8,7 +8,7 @@
 
 **[Ride it live](https://mindthetrain-my.vercel.app)**
 
-[KTM Selat](https://mindthetrain-my.vercel.app/selat.html) · [LRT Laluan Ipoh](https://mindthetrain-my.vercel.app/ipoh/index.html) · [KKB](https://mindthetrain-my.vercel.app/kkb.html) · [Melaka tram](https://mindthetrain-my.vercel.app/melaka.html) · [LRT Elmina](https://mindthetrain-my.vercel.app/elmina.html) · [Putrajaya Monorail](https://mindthetrain-my.vercel.app/putrajaya.html) · [Klang Valley wishlist](https://mindthetrain-my.vercel.app/wishlist.html)
+[KTM Selat](https://mindthetrain-my.vercel.app/selat.html) · [LRT Laluan Ipoh](https://mindthetrain-my.vercel.app/ipoh/index.html) · [KBK](https://mindthetrain-my.vercel.app/kbk.html) · [Melaka tram](https://mindthetrain-my.vercel.app/melaka.html) · [LRT Elmina](https://mindthetrain-my.vercel.app/elmina.html) · [Putrajaya Monorail](https://mindthetrain-my.vercel.app/putrajaya.html) · [Klang Valley wishlist](https://mindthetrain-my.vercel.app/wishlist.html)
 
 </div>
 
@@ -17,8 +17,8 @@ Six imagined railways in one place to explore, every one with stations in 3D. Ev
 | Click a line and fly there | Malaysia, day and night |
 |---|---|
 | ![Clouds roll in, a train bursts out of them, and the next page appears](docs/gif/flight.gif) | ![The map zooms out from the west coast to all of Malaysia, then night falls](docs/gif/malaysia.gif) |
-| **KKB, from Kuching to Kota Kinabalu** | **LRT Elmina, down through the park** |
-| ![The KKB line drawing itself across Sarawak and Sabah](docs/gif/kkb.gif) | ![The view sinks from a playground to a train platform below it](docs/gif/elmina.gif) |
+| **KBK, from Kuching to Kota Kinabalu** | **LRT Elmina, down through the park** |
+| ![The KBK line drawing itself across Sarawak and Sabah](docs/gif/kbk.gif) | ![The view sinks from a playground to a train platform below it](docs/gif/elmina.gif) |
 
 Plain HTML, CSS and JavaScript, served by Vercel. There is no framework and no build step: edit a file, push to `main`, and the site updates in a minute or two.
 
@@ -104,7 +104,7 @@ Every line on one site. The front page began as a drawn platform and became a 3D
 | **3.0** | 25 Dec | **One site for every line.** A new front page, LRT Laluan Ipoh brought in from its own site, and a new page for the Melaka tram. The lines get icons: a tiger for Selat, limestone hills for Ipoh and a mouse-deer for Melaka. | `75f90dc`, `2483646` |
 | **3.1** | 25 Dec | **Going underground, sort of.** LRT Elmina runs in a green trench, with the park carrying on over the top: three cut-open stations and a scroll from the street to the platform. The Klang Valley wishlist maps the Circle Line, extensions people are asking for and our own ideas, with a new station hidden in a hill at Semenyih. | `d90c1bc` |
 | **3.2** | 25 Dec | **A railway in the sky.** The front page is now real 3D. A train with a carriage for each line flies above the clouds from dawn to night, and stops at a floating station for every line. The last station is made of stars. | `9268efb` |
-| **3.3** | 25 Dec | **All of Malaysia.** Clicking a line flies you there through the clouds. The globe is gone: the map is now Malaysia itself, lifted out of the sea. Sabah and Sarawak get a railway, KKB, with stations at Bintulu and Tanjung Aru. | `f302236` |
+| **3.3** | 25 Dec | **All of Malaysia.** Clicking a line flies you there through the clouds. The globe is gone: the map is now Malaysia itself, lifted out of the sea. Sabah and Sarawak get a railway, KBK, with stations at Bintulu and Tanjung Aru. | `f302236` |
 | **3.4** | 25 Dec | **The bridge gets its train.** The Putrajaya Monorail stopped in 2004 with its lake bridge already built. Here it runs, beside the walking and cycling path that opened there in December 2026. | `a7ca3f8` |
 
 Tried and dropped along the way (still in git history): the globe, the fall from orbit, the drawn platform, a scroll through the four building phases, and a hand-drawn map that lost to the real satellite one. The design sheets are on the site, under *Early concepts*.
@@ -129,9 +129,11 @@ Light rail from Ipoh to Seri Iskandar and UiTM Perak: about 32 km, nine stations
 
 ![Tronoh station seen from inside the train](docs/screens/v3-ipoh.webp)
 
-### KKB, Keretapi Kepulauan Borneo (`kkb.html`)
+### KBK, Keretapi Bayu Kenyalang (`kbk.html`)
 
-The peninsula has KTM, so Sabah and Sarawak get KKB. It runs from Kuching to Beaufort, then joins the Sabah State Railway, which is real and running. The route follows the towns in the 2026 Trans-Borneo Railway study. The name, the stations and the join are ours.
+The peninsula has KTM, so Sabah and Sarawak get KBK. It runs from Kuching to Beaufort, then joins the Sabah State Railway, which is real and running. The route follows the towns in the 2026 Trans-Borneo Railway study. The name, the stations and the join are ours.
+
+Bayu is the wind, for Sabah, the land below the wind. Kenyalang is the hornbill, for Sarawak, the land of the hornbills.
 
 | Bintulu, under three terendak | Tanjung Aru, a setting sun |
 |---|---|
@@ -174,9 +176,9 @@ Then open <http://localhost:8000>. Opening the files directly won't work, becaus
 | `ipoh/` | LRT Laluan Ipoh, with its own models and pictures |
 | `melaka.html` | The Melaka tram |
 | `elmina.html`, `wishlist.html` | LRT Elmina and the Klang Valley wishlist |
-| `kkb.html`, `borneo-line.js` | KKB, and its stops and lines |
+| `kbk.html`, `borneo-line.js` | KBK, and its stops and lines |
 | `putrajaya.html` | The Putrajaya Monorail |
-| `slice.js` | The 3D viewer for LRT Elmina, the wishlist, KKB and Putrajaya |
+| `slice.js` | The 3D viewer for LRT Elmina, the wishlist, KBK and Putrajaya |
 | `pierce.js` | The flight through the clouds between pages |
 | `malaysia.js`, `malaysia/` | The 3D map of Malaysia, and its pictures |
 | `models/` | The stations (GLB), plus `area.glb` with shared trees, houses and cars |
