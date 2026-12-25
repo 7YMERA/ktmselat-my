@@ -56,9 +56,9 @@ day(qs);const nr=C(Math.round(qs)-1,0,5);if(nr!==near){near=nr;const o=IS[nr];su
 land.forEach(w=>{if(!w)return;const u=w.userData,a=calm?1:ss((now-u.t)/1500);w.visible=Math.abs(cam.position.x-w.position.x)<330&&qs>.3;w.position.y=u.y-(1-a)*60+(calm?0:Math.sin(now/1900+u.i*2)*.7)});
 if(stars){stars.visible=qs>4.6;stars.material.opacity=C((qs-4.9)*1.4)*(calm?.9:.82+Math.sin(now/600)*.1);if(!calm)stars.position.y=IS[5].p[1]+Math.sin(now/1900)*.7}
 if(!calm)heap.position.x=Math.sin(now/26000)*22;
-ren.render(sc,cam);if(!calm&&dt&&pr>1){slow=slow*.95+dt*50;if(slow>32){pr=Math.max(1,pr-.35);slow=16;ren.setPixelRatio(pr);ren.setSize(W,H,false)}}if(cb.move)cb.move(qs,Math.abs(qs-was)*60);if(!calm||qs!==q)raf=requestAnimationFrame(frame)};
+if(!calm&&dt&&pr>1){slow=slow*.95+dt*50;if(slow>32){pr=Math.max(1,pr-.35);slow=16;ren.setPixelRatio(pr);ren.setSize(W,H,false)}}ren.render(sc,cam);if(cb.move)cb.move(qs,Math.abs(qs-was)*60);if(!calm||qs!==q)raf=requestAnimationFrame(frame)};
 const wake=()=>{if(on&&!raf)raf=requestAnimationFrame(frame)};
-return{calm,start(el,o){pin=el;cb=o||{};cv=pin.querySelector('canvas');phone=innerWidth<760;try{ren=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){return false}
+return{calm,start(el,o){pin=el;cb=o||{};cv=pin.querySelector('canvas');phone=innerWidth<760;try{ren=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});ren.debug.checkShaderErrors=false}catch(e){return false}
 ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=.86;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;ren.shadowMap.autoUpdate=false;
 sc=new T.Scene();fog=sc.fog=new T.Fog('#fbd9ae',170,560);cam=new T.PerspectiveCamera(34,1,1,1200);sun=new T.DirectionalLight('#fff',2.5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-62,right:62,top:58,bottom:-58,near:10,far:240});sun.shadow.normalBias=.12;hemi=new T.HemisphereLight('#fff','#888',.8);sc.add(sun,sun.target,hemi);
 layTrack();makeClouds();size();addEventListener('resize',()=>{size();wake()});if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});

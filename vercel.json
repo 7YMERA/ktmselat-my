@@ -14,6 +14,16 @@
       "source": "/ipoh",
       "destination": "/ipoh/index.html",
       "permanent": false
+    },
+    {
+      "source": "/kbk",
+      "destination": "/ktmkbk#kbk",
+      "permanent": false
+    },
+    {
+      "source": "/kbk.html",
+      "destination": "/ktmkbk#kbk",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -24,10 +34,6 @@
     {
       "source": "/map",
       "destination": "/map.html"
-    },
-    {
-      "source": "/kbk",
-      "destination": "/kbk.html"
     },
     {
       "source": "/melaka",
