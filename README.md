@@ -1,3 +1,9 @@
+# Mind the Train
+
+Railways Malaysia could have: KTM Selat, LRT Laluan Ipoh and the Melaka tram, by Alif Najmi. Independent concepts, not official projects.
+
+Run it with `python3 -m http.server`, then open `index.html`. The notes below are about KTM Selat, in `selat.html`.
+
 # KTM Selat
 
 A concept railway along the Strait of Melaka, with a 3D showcase of its stations. An independent idea by Najmi, not a KTMB or government project.
@@ -12,7 +18,7 @@ It is a static site with no build step.
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. Opening `index.html` directly will not work, because browsers block loading the models from disk.
+Open http://localhost:8000. Opening `selat.html` directly will not work, because browsers block loading the models from disk.
 
 ## Deploy
 
@@ -22,7 +28,7 @@ Import the repo in Vercel with framework preset **Other**, no build command, out
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole site: styles, views and viewer code |
+| `selat.html` | The whole site: styles, views and viewer code |
 | `data.js` | Station text, map positions, route lines, thumbnails |
 | `models/` | 3D stations exported from Blender (GLB), plus `area.glb` with shared trees, houses and cars |
 | `concepts/` | Pictures on the early design concepts page |

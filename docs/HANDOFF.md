@@ -2,6 +2,27 @@
 
 Updated 23 December 2026. Covers the whole discussion from first note to first 3D build, for the builder agent taking over. The sister project is LRT Laluan Ipoh (earlier called LRT Ipoh): https://github.com/7YMERA/lrtlaluanipoh-my
 
+
+## Mind the Train: one site for every line
+
+**[Najmi, 25 December 2026]:** put KTM Selat, LRT Laluan Ipoh and the Melaka tram in one place, "like my portfolio site, but for a daydreamer like me who loves trains". Najmi chose the name. Planned repo and link: `mindthetrain-my`. Not renamed yet.
+
+| File | What it is |
+|---|---|
+| `index.html` | The front page. You stand on a platform and scrolling brings the train in. Each carriage is a line, and its doors open when it stops. Then the shared map, every stop, and about |
+| `selat.html` | KTM Selat, moved from `index.html`. Where these notes say `index.html`, read `selat.html` |
+| `ipoh/` | A copy of `7YMERA/lrtlaluanipoh-my` at `c5bde79`, without its Blender files and docs. Its builder still looks after it |
+| `melaka.html` | The Melaka tram. The street is imagined, not drawn from real buildings |
+| `icons/` | Line icons: tiger (T2) and limestone hills (L1) picked by Najmi. The mouse-deer for Melaka and the yellow diamond are the builder's suggestions, not picked yet |
+| `stops/` | Small copies of the station pictures, for the front page |
+
+- **Only these things differ in `ipoh/index.html`:** it loads `../vendor/`, links to `../selat.html` and `../index.html`, and has the new title and sharing addresses. Do the same again when copying in a newer version
+- **Old links:** `index.html` sends any old KTM Selat address, such as `/#muar`, to `selat.html`. Keep that
+- **Each line keeps its own look.** The front page has its own too: yellow, asphalt grey and stencil letters
+- **Add a new line:** a carriage, a row on the board, a row in the map list and a path on the map, all in `index.html`
+
+**To go live, in this order:** add `mindthetrain-my.vercel.app` to the Vercel project (sharing pictures use that address), merge, rename the GitHub repo, then redirect the old LRT site to `/ipoh/index.html`. Keep `ktmselat-my.vercel.app` on the project so old links work.
+
 ## Start here: builder tasks
 
 The site is live at https://ktmselat-my.vercel.app. Vercel publishes `main`, so ask Najmi before merging there. Every rail station and the old town tram stop is in 3D. Sections 1 to 11 explain why things are the way they are.
