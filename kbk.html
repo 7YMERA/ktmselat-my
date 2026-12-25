@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KBK, trains for Sabah and Sarawak · Mind the Train</title><script src="pierce.js"></script>
+<title>KBK, trains for Sabah and Sarawak · Mind the Train</title><script src="pierce.js"></script><script src="sound.js"></script>
 <meta name="description" content="Keretapi Bayu Kenyalang: an imagined railway from Kuching to Kota Kinabalu, joined to the real one in Sabah.">
 <meta property="og:type" content="website"><meta property="og:title" content="KBK, trains for Sabah and Sarawak"><meta property="og:description" content="An imagined railway from Kuching to Kota Kinabalu, joined to the real one in Sabah."><meta property="og:image" content="https://mindthetrain-my.vercel.app/share-kbk.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/kbk.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-mind-180.png"><meta name="theme-color" content="#0d5239">
@@ -24,7 +24,7 @@ dialog.sl{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-he
 @media(max-height:520px){.pg.h h1{font-size:84px}.pg{bottom:22px;padding:14px 18px;font-size:16px;line-height:1.35}.pg.h{top:18px}}
 .flat #go{height:auto;padding:30px 0}.flat .st{position:static;height:auto;background:url(malaysia/map-2k.webp) 88% 0/auto 300px no-repeat;padding-top:310px}.flat .pg{position:static;opacity:1!important;visibility:visible!important;margin:0 16px 14px}.flat :is(.d,#tr){display:none}
 </style></head><body>
-<header class="top"><a href="index.html" aria-label="Mind the Train, front page"><img src="icons/mind.svg" width="32" height="32" alt=""><b>Mind the Train</b></a><a href="ktmkbk.html#ktm"><img src="icons/selat.svg" width="30" height="30" alt="KTM Selat"><span>KTM Selat</span></a><a href="ipoh/index.html"><img src="icons/ipoh.svg" width="30" height="30" alt="LRT Laluan Ipoh"><span>LRT Ipoh</span></a></header>
+<header class="top"><a href="index.html" aria-label="Mind the Train, front page"><img src="icons/mind.svg" width="32" height="32" alt=""><b>Mind the Train</b></a><a href="map.html#ktm"><img src="icons/selat.svg" width="30" height="30" alt="KTM Selat"><span>KTM Selat</span></a><a href="ipoh/index.html"><img src="icons/ipoh.svg" width="30" height="30" alt="LRT Laluan Ipoh"><span>LRT Ipoh</span></a><span data-sound></span></header>
 <main><section id="go" aria-label="Ride from Kuching to Kota Kinabalu"><div class="st">
 <img id="tr" src="icons/kbk.svg" alt="">
 <div class="pg h"><h1>KBK</h1><p>Keretapi Bayu Kenyalang</p><p>Bayu is the wind, for Sabah. Kenyalang is the hornbill, for Sarawak. Scroll to ride it.</p></div>
@@ -52,7 +52,7 @@ const ride=[...idea,...real.slice(0,11).reverse().slice(1)],D=[0];for(let i=1;i<
 const at=n=>{const q=BORNEO.stops.find(s=>s[0]===n);return near(q[1],q[2])},stop=[0,at('Kuching'),at('Bintulu'),(at('Miri')+at('Limbang'))/2,D[D.length-1]];
 const dots=BORNEO.stops.map(([n,la,lo])=>{const e=document.createElement('div'),k=n==='Bintulu'||n==='Tanjung Aru';e.className='d'+(k?' k':'')+(['Kuching','Sibu','Bintulu','Miri','Tanjung Aru','Beaufort'].includes(n)?' l':'')+(n==='Kuching'?' u':'');e.innerHTML=`<i></i><span>${n}</span>`;st.insertBefore(e,tr);return[e,w.at(la,lo,.03),k||['Kuching','Miri','Tenom'].includes(n)]});
 let p=0,ps=null,last=0,raf=0,on=true,t0=0;const N=pg.length-1;
-const read=()=>{const r=go.getBoundingClientRect();p=C(-(r.top-61)/(r.height-innerHeight+61))*N;on=r.bottom>0};
+const read=()=>{const r=go.getBoundingClientRect();p=C(-(r.top-61)/(r.height-innerHeight+61))*N;on=r.bottom>0;Sound.tune(on&&p>N*.62?'sabah':'sarawak')};
 const frame=t=>{raf=0;if(!on||document.hidden)return;const dt=Math.min(.05,(t-(last||t))/1000);last=t;if(!t0&&w.earth)t0=t;if(ps===null||calm)ps=p;ps+=(p-ps)*(1-Math.exp(-dt*5));if(Math.abs(p-ps)<.0004)ps=p;
 const W=w.W(),H=w.H(),tall=W/H<.8,i=Math.min(N-1,Math.floor(ps)),k=ss((ps-i-.18)/.64),s=mix(stop[i],stop[i+1],k),[la,lo]=pos(s),z=C(ps*1.25),e=ss(z),far=w.fit(tall?12.6:14.5,tall?8:7.6)*(tall?1:1.25),d=mix(far,(tall?15:11)*(1+.35*Math.sin(Math.PI*k)),e),op=calm?1:t0?ss((t-t0)/2200):0;
 w.off(tall?0:-W*mix(.2,.17,e),tall?H*mix(-.13,.13,e):H*.02*e);w.sun(52);w.view(mix(3.9,la,e),mix(114.4,lo,e),d*(1.35-.35*op),mix(.55,.72,e),calm?0:Math.sin(t/8000)*.04+mix(0,-.12,e));drawn.material.uniforms.to.value=s/iE;w.draw(t,dt||.016);
