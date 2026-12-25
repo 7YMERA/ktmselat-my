@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>/* old KTM Selat links used this page: send them on */if(location.hash&&!/^#(platform|lines|stops|about)$/.test(location.hash))location.replace('selat.html'+location.hash)</script>
 <title>Mind the Train</title>
+<script src="pierce.js"></script>
 <meta name="description" content="Railways Malaysia could have. Ride a train above the clouds and explore four imagined lines in 3D: KTM Selat, LRT Laluan Ipoh, the Melaka tram and LRT Elmina.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mind the Train"><meta property="og:title" content="Mind the Train"><meta property="og:description" content="Railways Malaysia could have. Ride a train above the clouds and explore four imagined lines in 3D.">
 <meta property="og:url" content="https://mindthetrain-my.vercel.app/"><meta property="og:image" content="https://mindthetrain-my.vercel.app/share-mind.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A yellow train above the clouds, in front of the words Mind the Train"><meta name="twitter:card" content="summary_large_image">
@@ -38,7 +39,6 @@ h1,h2,h3,p,ul,figure{margin:0;padding:0}h1,h2,h3{text-wrap:balance}img{display:b
 #rt button{position:relative;width:48px;height:48px;padding:0;border:4px solid #17191d;border-radius:13px;background:#17191d;cursor:pointer;overflow:hidden;transition:transform .25s}#rt img{width:100%;height:100%;border-radius:8px}#rt button[aria-current=true]{border-color:var(--y);transform:scale(1.18)}#rt .q{font:400 27px/1 Stencil,Over,sans-serif;color:var(--y);border-style:dashed;border-color:var(--y)}
 #dn{position:absolute;right:clamp(14px,3vw,40px);bottom:14px;z-index:4;font-weight:700;color:#fff;background:#17191d;border-radius:8px;padding:0 14px;text-decoration:none;min-height:44px;display:flex;align-items:center}
 #still{position:absolute;inset:0;z-index:2;display:none}.no3d #still{display:block}.no3d #world{display:none}#still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
-#fade{position:fixed;z-index:30;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .45s .17s}#fade.on{opacity:1}
 /* below the platform */
 .sec{padding:clamp(88px,10vw,130px) clamp(18px,5vw,80px)}.sec h2{font:400 clamp(36px,5.4vw,80px)/.95 Stencil,Over,sans-serif;text-transform:uppercase}
 #lines{background:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,90px);align-items:center}#lines>div>p{margin-top:16px;max-width:48ch;font-size:19px}
@@ -71,7 +71,7 @@ footer{background:var(--ink);padding:26px clamp(18px,5vw,80px) 34px;font-size:15
 <h3><img src="icons/elmina.svg" width="40" height="40" alt="">LRT Elmina and the wishlist</h3><div class="row"><a href="elmina.html#elmina-central-park"><img src="stops/elmina-central-park.jpg" width="520" height="325" loading="lazy" alt=""><span>Elmina Central Park</span></a><a href="elmina.html#denai-alam"><img src="stops/denai-alam.jpg" width="520" height="325" loading="lazy" alt=""><span>Denai Alam</span></a><a href="elmina.html#kwasa-damansara"><img src="stops/kwasa-damansara.jpg" width="520" height="325" loading="lazy" alt=""><span>Kwasa Damansara</span></a><a href="wishlist.html#semenyih"><img src="stops/semenyih.jpg" width="520" height="325" loading="lazy" alt=""><span>Semenyih</span></a></div></section>
 <section id="about" class="sec"><div class="g"><div><h2>Made by a daydreamer</h2><p style="margin-top:20px">I'm Alif Najmi, and I love trains. This is where I keep the railways I wish Malaysia had.</p><p>None of them are real projects. The towns, the coast and the old tin railway are. The stations are my guess at what could stand there.</p></div><ul><li><a href="selat.html#ride">Ride KTM Selat from a window seat<span>→</span></a></li><li><a href="selat.html#concepts">Early concepts for KTM Selat<span>→</span></a></li><li><a href="ipoh/index.html#concepts">Early concepts for LRT Laluan Ipoh<span>→</span></a></li><li><a href="https://jalankita-my.vercel.app" target="_blank" rel="noopener">Jalan Kita, my plan for safer streets<span>↗</span></a></li><li><a href="https://7ymera.github.io" target="_blank" rel="noopener">More of my work<span>↗</span></a></li></ul></div></section></main>
 <footer><span>Independent concepts, not KTMB, Prasarana or government projects.</span><span>Imagery: Esri, Maxar, Earthstar Geographics</span></footer>
-<div id="fade"></div>
+
 <script src="vendor/three.min.js" defer></script><script src="vendor/GLTFLoader.js" defer></script><script src="vendor/meshopt_decoder.js" defer></script><script src="dream.js" defer></script>
 <script>addEventListener('DOMContentLoaded',()=>{
 const $=i=>document.getElementById(i),all=(s,p=document)=>[...p.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=x=>(x=C(x),x*x*(3-2*x));
@@ -89,11 +89,7 @@ const Snd={on:false,C:null,run(s){if(this.on&&this.g)this.g.gain.setTargetAtTime
 set(b){this.on=b;const e=document.querySelector('.sd');e.setAttribute('aria-pressed',b);if(b&&!this.C){const A=window.AudioContext||window.webkitAudioContext;if(!A)return this.on=false;const c=this.C=new A(),n=c.createBuffer(1,c.sampleRate*3,c.sampleRate),d=n.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=l*.97+(Math.random()*2-1)*.1;const j=(i/c.sampleRate*3)%1,cl=j<.03||j>.11&&j<.14?.55:0;d[i]=l*1.4+cl*(Math.random()*2-1)*.35}const s=c.createBufferSource(),f=c.createBiquadFilter();s.buffer=n;s.loop=true;f.type='lowpass';f.frequency.value=520;this.g=c.createGain();this.g.gain.value=0;s.connect(f).connect(this.g).connect(c.destination);s.start()}if(this.C)b?this.C.resume().then(()=>this.chime()):this.C.suspend()}};
 document.querySelector('.sd').onclick=()=>Snd.set(!Snd.on);
 nav.forEach(b=>b.onclick=()=>{const j=+b.dataset.g;scrollTo({top:plat.offsetTop+(plat.offsetHeight-innerHeight)*Math.min(1,(j-HOLD*.5)/N),behavior:calm?'auto':'smooth'})});
-// boarding: the camera flies into the station first
-const plainClick=e=>!(e.metaKey||e.ctrlKey||e.shiftKey||e.button),leave=(u,i)=>{if(calm||!three){location.href=u;return}$('fade').classList.add('on');Dream.dive(i,()=>location.href=u)};
-all('[data-in]').forEach(a=>a.addEventListener('click',e=>{if(!plainClick(e))return;e.preventDefault();leave(a.getAttribute('href'),+a.closest('.pt').dataset.i)}));
-all('[data-rnd]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const l=all('.row a'),u=l[Math.floor(Math.random()*l.length)].getAttribute('href');if(b.closest('.pt'))leave(u,5);else location.href=u}));
-addEventListener('pageshow',e=>{$('fade').classList.remove('on');if(e.persisted)Dream.reset&&Dream.reset()});
+all('[data-rnd]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const l=all('.row a');Pierce.go(l[Math.floor(Math.random()*l.length)].href)}));
 // the map draws itself, and pointing at a line picks it out
 const ln=$('lines');new IntersectionObserver((e,o)=>e.forEach(x=>{if(x.isIntersecting){ln.classList.add('in');o.disconnect()}}),{threshold:.25}).observe(ln.querySelector('svg'));
 all('#lines li a').forEach(a=>{const s=b=>()=>{ln.classList.toggle('f',b);all('.ln').forEach(g=>g.classList.toggle('hi',b&&g.dataset.l===a.dataset.l))};a.onpointerenter=a.onfocus=s(true);a.onpointerleave=a.onblur=s(false)});
