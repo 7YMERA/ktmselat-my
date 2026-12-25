@@ -46,6 +46,7 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 
 **[Najmi, 25 December 2026]:** a line for homes, not for growth ("just to make the community feel connected and safer"), that doesn't cut the area with fences. Najmi suggested the Elizabeth line's half-underground stations, then asked for the Circle Line and extensions of the Kajang, Putrajaya and Shah Alam lines on a map as "my suggestion and demands from others", and an LRT for Bangi and Semenyih if an MRT would be too long.
 
+- **Icon:** Najmi picked E2, the train that is also a tree trunk, in December 2026. E1 to E3 are in `concepts/`
 - **Najmi asked to say it's an idea from the Selangor government.** The state's real idea is the Kita Selangor Rail Line: first study done, feasibility study next, route not final (Media Selangor, August 2026). Only Wikipedia's list names an Elmina stop. So the page says the state is studying rail here and LRT Elmina is our own touch. Don't write that the state proposed or backs LRT Elmina
 - **Design:** track 7 m down in an open trench, garden bridges over it, timber net roof (Canary Wharf), patterned brick and daylight (Paddington). Purple and lime. Don't copy the roundel or the Elizabeth line's branding
 - **Route:** a sketch read off the satellite map, about 13 km plus a 10 km branch from Denai Alam to Stadium Shah Alam. Not surveyed. No trench cost was found, so none is given
