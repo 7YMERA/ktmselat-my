@@ -8,9 +8,9 @@ Plain HTML, CSS and JavaScript, served by Vercel. There is no framework and no b
 
 > **AI agents:** start with [`CLAUDE.md`](CLAUDE.md) and [`docs/HANDOFF.md`](docs/HANDOFF.md), then read only the README section you need.
 
-![The front page today: a platform with the train pulling in](docs/screens/v3-platform.webp)
+![The front page today: a 3D train above the clouds](docs/screens/v32-sky.webp)
 
-The site's main pages are: **[`/`](https://mindthetrain-my.vercel.app)** (the platform), **[`/selat.html`](https://mindthetrain-my.vercel.app/selat.html)** (KTM Selat), **[`/ipoh/`](https://mindthetrain-my.vercel.app/ipoh/index.html)** (LRT Laluan Ipoh), **[`/melaka.html`](https://mindthetrain-my.vercel.app/melaka.html)** (the Melaka tram), **[`/elmina.html`](https://mindthetrain-my.vercel.app/elmina.html)** (LRT Elmina) and **[`/wishlist.html`](https://mindthetrain-my.vercel.app/wishlist.html)** (the Klang Valley wishlist).
+The site's main pages are: **[`/`](https://mindthetrain-my.vercel.app)** (the ride), **[`/selat.html`](https://mindthetrain-my.vercel.app/selat.html)** (KTM Selat), **[`/ipoh/`](https://mindthetrain-my.vercel.app/ipoh/index.html)** (LRT Laluan Ipoh), **[`/melaka.html`](https://mindthetrain-my.vercel.app/melaka.html)** (the Melaka tram), **[`/elmina.html`](https://mindthetrain-my.vercel.app/elmina.html)** (LRT Elmina) and **[`/wishlist.html`](https://mindthetrain-my.vercel.app/wishlist.html)** (the Klang Valley wishlist).
 
 ---
 
@@ -38,7 +38,7 @@ The idea is still the same. Almost everything else has been rebuilt since.
 
 ## Version history
 
-**Current version: 3.1.** The first number changes when the site changes character. The second goes up for a major overhaul or a notable new feature. Small fixes don't get a number. To see a version's changes, run `git show <commit>`.
+**Current version: 3.2.** The first number changes when the site changes character. The second goes up for a major overhaul or a notable new feature. Small fixes don't get a number. To see a version's changes, run `git show <commit>`.
 
 ### Early versions (1.x): KTM Selat, station by station
 
@@ -75,7 +75,7 @@ The opening stops looking like a space film and starts looking like a train.
 
 ### Latest version (3.x): Mind the Train
 
-Every line on one site. You stand on a platform, and each carriage that pulls in is a railway.
+Every line on one site. The front page began as a drawn platform and became a 3D ride.
 
 | A carriage | The Melaka tram |
 |---|---|
@@ -85,6 +85,11 @@ Every line on one site. You stand on a platform, and each carriage that pulls in
 |---|---|---|---|
 | **3.0** | 25 Dec | **One site for every line.** A new front page, LRT Laluan Ipoh brought in from its own site, and a new page for the Melaka tram. The lines get icons: a tiger for Selat, limestone hills for Ipoh and a mouse-deer for Melaka. | `75f90dc`, `2483646` |
 | **3.1** | 25 Dec | **Going underground, sort of.** LRT Elmina runs in a green trench, with the park carrying on over the top: three cut-open stations and a scroll from the street to the platform. The Klang Valley wishlist maps the Circle Line, extensions people are asking for and our own ideas, with a new station hidden in a hill at Semenyih. | `d90c1bc` |
+| **3.2** | 25 Dec | **A railway in the sky.** The front page is now real 3D. A train with a carriage for each line flies above the clouds from dawn to night, and stops at a floating station for every line. The last station is made of stars. | this commit |
+
+| The new opening | Melaka at sunset |
+|---|---|
+| ![A yellow train above the clouds, in front of the words Mind the Train](docs/screens/v32-sky.webp) | ![Melaka Old Town station floating at sunset](docs/screens/v32-melaka.webp) |
 
 | LRT Elmina | The Klang Valley wishlist |
 |---|---|
@@ -134,7 +139,7 @@ Then open <http://localhost:8000>. Opening the files directly won't work, becaus
 
 | Path | What it is |
 |---|---|
-| `index.html` | The front page: the platform, the shared map and every stop |
+| `index.html`, `dream.js` | The front page: the 3D ride, the shared map and every stop |
 | `selat.html`, `data.js` | KTM Selat, and its station text and map lines |
 | `ipoh/` | LRT Laluan Ipoh, with its own models and pictures |
 | `melaka.html` | The Melaka tram |
@@ -156,7 +161,7 @@ Vercel leaves out `blender/`, `data/`, `docs/` and `archive/`.
 
 - **A station's text:** change `data.js` and the matching file in `data/`.
 - **A station's model:** read the Blender notes in [`docs/HANDOFF.md`](docs/HANDOFF.md) first. `blender/build.py` overwrites hand edits.
-- **A new line:** add a carriage, a row on the board, a row in the map list and a path on the map, all in `index.html`.
+- **A new line:** add a carriage and an island in `dream.js`, then a card, a button, a row in the map list and a path on the map in `index.html`.
 - **LRT Laluan Ipoh:** its builder looks after it. The handoff lists what to change when copying in a newer version.
 - **A new version:** add a row to the table above and a picture in `docs/screens/`.
 - **Before pushing:** look at it at 390 px wide and on a desktop, with the browser console open.

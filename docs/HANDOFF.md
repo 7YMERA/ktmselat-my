@@ -9,7 +9,8 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 
 | File | What it is |
 |---|---|
-| `index.html` | The front page. You stand on a platform and scrolling brings the train in. Each carriage is a line, and its doors open when it stops. Then the shared map, every stop, and about |
+| `index.html` | The front page. Scrolling rides a 3D train above the clouds, from dawn to night, past a floating station for each line. Then the shared map, every stop, and about |
+| `dream.js` | That 3D ride: track, train, clouds, islands (`IS`), time of day (`DAY`) and camera |
 | `selat.html` | KTM Selat, moved from `index.html`. Where these notes say `index.html`, read `selat.html` |
 | `ipoh/` | A copy of `7YMERA/lrtlaluanipoh-my` at `c5bde79`, without its Blender files and docs. Its builder still looks after it |
 | `melaka.html` | The Melaka tram. The street is imagined, not drawn from real buildings |
@@ -22,7 +23,10 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 - **Only these things differ in `ipoh/index.html`:** it loads `../vendor/`, links to `../selat.html` and `../index.html`, and has the new title and sharing addresses. Do the same again when copying in a newer version
 - **Old links:** `index.html` sends any old KTM Selat address, such as `/#muar`, to `selat.html`. Keep that
 - **Each line keeps its own look.** The front page has its own too: yellow, asphalt grey and stencil letters
-- **Add a new line:** a carriage, a row on the board, a row in the map list and a path on the map, all in `index.html`
+- **Add a new line:** a carriage (`LV`) and an island (`IS`) in `dream.js`; a card, a button, a row in the map list and a path on the map in `index.html`
+- **Front page models:** `models/front/` holds light copies of four stations, 1.4 to 2 MB each. After changing one of those stations, run `node front.mjs <selat|ipoh|melaka|elmina>` in `blender/`
+- **No drawn front page:** the first one was a flat platform. Najmi called it plain for a site full of 3D (25 December 2026). It's kept on the concepts page
+- **Without 3D**, the front page shows station pictures. With reduced motion, nothing moves unless you scroll
 
 **Live since 25 December 2026.** Two loose ends: `ktmselat-my.vercel.app` answers 404 since the rename, so old shared links break until Najmi adds that address back to the Vercel project; and the old LRT site still runs on its own and should redirect to `/ipoh/index.html`.
 
