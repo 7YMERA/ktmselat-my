@@ -210,6 +210,15 @@ window.makeKit = function (THREE) {
     // Borneo
     Bintulu: { l: 19, r: 19, wall: '#f3e6cc', roof: '#b98a4e', kind: 'flat', post: '#6d4a30' },
     'Tanjung Aru': { l: 19, r: 19, wall: '#fbf3e6', roof: '#f39a4a', kind: 'flat', post: '#fbf3e6' },
+    Kuching: { l: 18, r: 18, wall: '#fbf6ea', roof: '#d9a12c', kind: 'flat', post: '#fbf6ea' },
+    Samarahan: { l: 18, r: 18, wall: '#f4f1e8', roof: '#5f8f9a', kind: 'flat', post: '#e9ebe6' },
+    'Sri Aman': { l: 16, r: 16, wall: '#fbf8ee', roof: '#5b4334', post: '#fbf8ee' },
+    Sarikei: { l: 16, r: 16, wall: '#f6e2a8', roof: '#3f7d45', kind: 'flat', post: '#6d4a30' },
+    Sibu: { l: 19, r: 19, wall: '#dfe9e6', roof: '#2f7f86', kind: 'flat', post: '#f4f4ee' },
+    Miri: { l: 18, r: 18, wall: '#efe2c8', roof: '#8f4530', post: '#5a3a24' },
+    Limbang: { l: 17, r: 17, wall: '#ecdcb4', roof: '#5f7f52', post: '#6d4a30' },
+    Beaufort: { l: 18, r: 18, wall: '#8fb8cf', roof: '#a5492e', post: '#fbf6ea' },
+    Tenom: { l: 15, r: 15, wall: '#e9d3a6', roof: '#6b3a28', post: '#5a3a24' },
     'Port Dickson': { l: 19, r: 19, wall: '#fbfaf5', roof: '#fbfaf5', kind: 'flat', post: '#fbfaf5' },
     'Batu Pahat': { l: 21.2, r: 21.2, wall: '#f6e6c0', roof: '#f6e6c0', kind: 'flat', post: '#0c5a60' },
     Manjung: { l: 17.2, r: 17.2, wall: '#a9492f', roof: '#5b4334' },
@@ -460,6 +469,70 @@ window.makeKit = function (THREE) {
       const aru = (x, z, h) => { const b = kitbag(), g = ['#5f7f52', '#4e6e48', '#74905f', '#3f5f40']; b.limb(V(0, 0, 0), V(.3, h * .55, .1), .26, '#7a6350', .17, 8); b.limb(V(.3, h * .55, .1), V(.1, h, 0), .17, '#7a6350', .04, 7); for (let i = 0; i < 46; i++) { const t = .24 + .76 * i / 45, a = i * 2.4, l = (1 - t) * h * .27 + .55, y = t * h, q = V(.25 + Math.sin(a) * l, y + l * .5, Math.cos(a) * l); b.limb(V(.25, y, .05), q, .05, '#7a6350', .02, 5); for (let k = 0; k < 7; k++) { const f = .35 + k * .12, m = V(.25, y, .05).lerp(q, Math.min(1, f)); b.limb(m, V(m.x + rr(-.3, .3), m.y - rr(.7, 1.5), m.z + rr(-.3, .3)), .085, g[(i + k) % 4], .012, 5) } } const o = add(b.done(), folkMat, x, 0, z); o.rotation.y = rnd() * 6; return o };
       each(9, i => aru([-31, -26, -35, 31, 26, 35, -21, 22, 30][i], [-6, 2, 3, -7, 1, 4, -10, -11, 25][i], 9 + (i * 7 % 5))); each(3, i => palm([-30, 14, -12][i], [25, 32, 32][i], 7)); sail(-11, -26, 1.1, .3); sail(10, -30, 1, -.3, '#fbf7ec'); boat(20, -25, '#0c5a60', .9, .5); each(3, i => brolly(-25 + i * 25, -13.2, ['#f7c948', '#0c5a60', '#e4573a'][i])); stall(-23, 7, '#c23a22', .4); spread(field(150, (x, z) => clear(x, z, 26, 14) && z > 27), grassBlade(.9, .12), ['#8fae5a', '#a9bd6a'])
     },
+    // The rest of KBK. First sketches: used for the pictures in the ride, no walk-around model yet. Sources are in docs/HANDOFF.md
+    // Kuching: a golden umbrella roof like the State Assembly's, by the Sarawak River
+    Kuching() {
+      base({ g: 'paved', p: '#d8ccb0', people: 12 }); backSea(-16, 1.8, .13, '#6f9a8c'); const wh = M('#fbf6ea'), gd = M('#e0a52e', { roughness: .4, metalness: .25, side: 2 }), gl = M('#2f7f86', { roughness: .15, metalness: .2 });
+      box(36, .4, 12, M('#e6dcc2'), 0, 0, -.6); for (const s of [-1, 1]) { box(10.5, 4.4, 8, wh, s * 12.4, .4, -.8); box(11.3, .4, 9, gd, s * 12.4, 4.8, -.8); each(4, i => arch(s * 12.4 - 3.9 + i * 2.6, .6, 3.24, 1.7, 3, gl)) }
+      const g = new T.LatheGeometry([[.05, 6.4], [.5, 5.2], [1.6, 3.9], [3.4, 2.5], [5.8, 1.2], [8.6, .1], [8.7, -.35]].map(q => new T.Vector2(...q)), 9); add(g, gd, 0, 7.6, -.6); cyl(6.4, 6.6, 1.1, gl, 0, 6.6, -.6, 9); each(9, i => { const a = (i + .5) / 9 * PI * 2; cyl(.2, .24, 7.2, wh, Math.sin(a) * 6.9, .4, Math.cos(a) * 6.4 - .6, 10); beam(V(Math.sin(a) * .5, 13, Math.cos(a) * .5 - .6), V(Math.sin(a) * 8.4, 7.75, Math.cos(a) * 8.4 - .6), .1, M('#fff1c4')) }); cyl(.05, .16, 2, gd, 0, 13.9, -.6, 8);
+      sign('Kuching', 0, 4.6, 6.3, 5.4); boat(-14, -25, '#c23a22', 1, .3); boat(10, -28, '#0c5a60', .9, -.3); each(7, i => palm([-33, -30, 33, 30, -22, 22, 27][i], [-6, 3, -5, 4, 31, 31, 28][i], 7 + i % 3)); tree(-27, -10, 1.2); tree(27, -10, 1.2); each(6, i => bush(-13 + i * 5, 18.6, .8))
+    },
+    // Samarahan: a campus town, with a lake
+    Samarahan() {
+      base({ g: 'grass', people: 11 }); const wh = M('#f4f1e8'), gl = M('#3f8fa0', { roughness: .15, metalness: .25 }), fin = ['#f0b429', '#0c5a60', '#c23a22'];
+      { const p = []; each(28, i => { const a = i / 28 * PI * 2; p.push([Math.cos(a) * (15 + Math.sin(a * 3)) - 2, Math.sin(a) * 5.4 - 27]) }); water(p, .13, '#5fa3a0') }
+      box(36, .35, 11, M('#dcd6c4'), 0, 0, -.6); box(34, 3.6, 7, gl, 0, .4, -1.2); box(36, .45, 10, wh, 0, 4, -.6); box(24, 3.2, 7.4, gl, -4, 4.45, -1.4); box(26, .45, 9.4, wh, -4, 7.65, -1); each(30, i => box(.16, 3.2, .7, M(fin[i % 3]), -15.4 + i * .79, 4.45, 2.8)); box(5, 10.4, 6, wh, 13, .4, -1.4); box(3.2, 7.4, .2, gl, 13, 2.2, 1.65); each(3, i => box(.4, 3.4, .4, wh, -12 + i * 12, .4, 4)); sign('Samarahan', -4, 2.6, 4.5, 6);
+      each(4, i => bench(-15 + i * 10, 19.2)); each(9, i => tree([-31, -27, 30, 27, -20, 17, 24, -28, 30][i], [-8, 2, -9, 3, -20, -21, -17, 27, 25][i], 1.15))
+    },
+    // Sri Aman: a white timber fort like Fort Alice, above the Batang Lupar, with the benak coming up the river
+    'Sri Aman'() {
+      base({ g: 'grass', people: 9 }); backSea(-17, 1.6, .13, '#a08a62'); const wt = TM(planks('#f6f1e2')), wh = M('#fbf8ee'), dk = M('#3a2a20'), rf = roofT('#6b4b3a');
+      box(31, 1, 13, M('#8f8a80'), 0, 0, -.8); box(26, 4.4, 8.6, wt, 0, 1, -1); for (const y of [1, 5.2]) box(26.3, .3, 8.9, wh, 0, y, -1); hip(28, 11, 3, 16, rf, 0, 5.5, -1); for (const s of [-1, 1]) { box(5.6, 7.4, 5.6, wt, s * 13, 1, 1); box(5.9, .3, 5.9, wh, s * 13, 5, 1); hip(7.2, 7.2, 3.2, .1, rf, s * 13, 8.4, 1); each(2, i => box(1, 1.3, .12, dk, s * 13 - 1.2 + i * 2.4, 6.2, 3.86)) } each(6, i => { if (i !== 2 && i !== 3) box(1.1, 1.5, .12, dk, -7.8 + i * 3.1, 2.6, 3.36) }); box(3.4, 3.4, .14, wood('#6d4a30'), 0, 1, 3.36); each(3, i => box(5, .34, .7, M('#a8a297'), 0, i * .33, 7.4 - i * .6)); sign('Sri Aman', 0, 4.75, 3.7, 5);
+      each(3, i => { const o = beam(V(-24 + i * 2, .5, -23 - i * 2.6), V(24 - i * 2, .5, -23 - i * 2.6), .42 - i * .07, M('#f3ead6')); o.scale.y = 1 }); boat(-6, -31, '#6d4a30', .9, .2); boat(12, -19.6, '#8a5a34', .8, 0); each(9, i => tree([-31, -27, -33, 31, 27, 33, -22, 23, 29][i], [-9, 1, 6, -9, 2, 6, 29, 30, 25][i], 1.2))
+    },
+    // Sarikei: the pineapple town
+    Sarikei() {
+      base({ g: 'grass', people: 9 }); const gr = ['#3f7d45', '#4c8f3a', '#2f6a3a'], sk = ['#f0b429', '#e39a2c'], w = wood('#6d4a30');
+      box(34, .35, 11.6, wood('#b08a58'), 0, 0, -.6); for (const s of [-1, 1]) { box(10, 3.8, 7, M('#f6e2a8'), s * 11.4, .35, -1.2); hip(13, 10.6, 2.6, 6, roofT('#3f7d45'), s * 11.4, 4.2, -.8); each(3, i => box(1.4, 1.7, .12, w, s * 11.4 - 3 + i * 3, 1.3, 2.36)) }
+      const pine = (x, y, z, k) => inGroup(x, y, z, 0, () => { const b = ball(1, M('#e8a52c'), 0, 4.2, 0, 3); b.scale.set(3.4, 4.3, 3.4); each(11, r => { const t = (r + .5) / 11, f = Math.sin(t * PI), n = Math.max(5, Math.round(18 * f)); each(n, i => { const a = (i + r % 2 / 2) / n * PI * 2, q = add(new T.ConeGeometry(.52, .5, 4), M(sk[(i + r) % 2], { flatShading: true }), Math.sin(a) * 3.42 * f, 4.2 - Math.cos(t * PI) * 4.3, Math.cos(a) * 3.42 * f); q.rotation.set(PI / 2, 0, 0); q.rotation.order = 'YXZ'; q.rotation.y = a }) }); each(26, i => { const t = i / 25, a = i * 2.4, r = 2.6 * (1 - t) + .3; const c = beam(V(Math.sin(a) * .5, 8, Math.cos(a) * .5), V(Math.sin(a) * r, 9.6 + t * 3.4, Math.cos(a) * r), .34, M(gr[i % 3])); c.scale.x = 1 }) }).scale.setScalar(k); pine(0, .35, -.8, .92);
+      sign('Sarikei', 0, 3.7, 4.6, 5); each(4, i => { const x = -9 + i * 6; if (Math.abs(x) > 4) bench(x, 3.6, .35) }); each(66, i => { const x = -20 + (i % 22) * 1.9, z = -18 - (i / 22 | 0) * 3; ball(.42, M(sk[i % 2]), x, .7, z, 1).scale.y = 1.4; each(5, k => beam(V(x, .3, z), V(x + Math.sin(k * 1.26) * .9, 1.1, z + Math.cos(k * 1.26) * .9), .07, M(gr[k % 3]))) }); stall(-24, 6, '#f0b429', .3); stall(24, 6, '#3f7d45', -.3); each(6, i => tree([-32, -29, 32, 29, -24, 25][i], [-8, 0, -8, 1, 30, 29][i], 1.15))
+    },
+    // Sibu: the wharf on the Rajang, with long express boats
+    Sibu() {
+      base({ g: 'paved', p: '#d3cdbb', people: 13 }); backSea(-13, 1.2, .13, '#a48f68'); const wh = M('#f4f4ee'), tl = M('#2f7f86', { side: 2 }), gl = M('#3f8f96', { roughness: .15, metalness: .2 });
+      box(38, .35, 11.6, M('#dcd6c4'), 0, 0, -.4); box(33, 3.4, 6, gl, 0, .4, -1.6); each(5, i => { const x = -15 + i * 7.5; sheet(16, 1, (u, v) => { const t = u * 2 - 1; return [x + t * 3.75, 5 + (1 - t * t) * 2.6, -7 + v * 13] }, tl); for (const z of [-6, 5]) for (const q of [-1, 1]) cyl(.15, .18, 5, wh, x + q * 3.6, .2, z, 10) });
+      const ex = (x, z, c, r) => inGroup(x, .2, z, r, () => { const h = add(new T.CylinderGeometry(1.25, 1.25, 15, 18), wh, 0, .75, 0); h.rotation.z = PI / 2; h.scale.set(1, 1, .95); const n = add(new T.ConeGeometry(1.25, 4.4, 18), M(c), 9.7, .75, 0); n.rotation.z = -PI / 2; box(15, .3, 2.56, M(c), 0, .6, 0); each(9, i => { for (const q of [-1, 1]) box(1, .5, .1, M('#24363a'), -6 + i * 1.5, 1.25, q * 1.16) }); box(1.9, .9, 1.7, wh, 5.6, 1.7, 0) }); ex(-9, -23.5, '#c23a22', .04); ex(12, -26.5, '#0c5a60', -.05); ex(-6, -30.5, '#f0b429', .03); each(3, i => jetty(-14 + i * 14, -20, 2, 7));
+      sign('Sibu', 0, 4.3, 6.2, 4.4); each(6, i => palm([-34, -31, 34, 31, -22, 23][i], [-5, 4, -4, 5, 31, 31][i], 7 + i % 3)); each(4, i => bench(-15 + i * 10, 19.2))
+    },
+    // Miri: a timber oil derrick like the Grand Old Lady on Canada Hill
+    Miri() {
+      base({ g: 'grass', people: 11 }); backSea(-29, 1, .13, '#3f8f9f'); hill(-3, -21, 19, 7, 4.6, '#5b8a4a'); const w = wood('#6b4630'), d = '#5a3a24';
+      box(34, .35, 11.6, wood('#b08a58'), 0, 0, -.6); for (const s of [-1, 1]) { box(12, 4, 7, TM(planks('#efe2c8')), s * 10.4, .35, -1); hip(14.6, 10.4, 2.8, 8, roofT('#8f4530'), s * 10.4, 4.4, -.6); each(4, i => box(1.3, 1.8, .12, M('#2f5f66', { roughness: .2 }), s * 10.4 - 4.2 + i * 2.8, 1.4, 2.56)) }
+      { const b = kitbag(), H = 17, at = (k, t) => { const q = 4.1 * (1 - t) + .75 * t, x = [[-1, -1], [1, -1], [1, 1], [-1, 1]][k % 4]; return V(x[0] * q, .3 + t * H, x[1] * q - .6) }; each(4, k => { b.limb(at(k, 0), at(k, 1), .3, d, .17, 8); each(7, i => { const a = i / 7, c = (i + 1) / 7; b.limb(at(k, a), at(k + 1, a), .12, '#7a5136', .12, 6); if (i) { b.limb(at(k, a), at(k + 1, c), .09, '#8a6040', .09, 6); b.limb(at(k + 1, a), at(k, c), .09, '#8a6040', .09, 6) } }) }); add(b.done(), folkMat, 0, 0, 0) } box(2.4, .3, 2.4, w, 0, 17.2, -.6); cyl(.7, .7, .3, M('#33413f'), 0, 17.5, -.6, 16); cyl(.09, .09, 17, M('#33413f'), 0, .4, -.6, 6);
+      sign('Miri', 0, 4.4, 4.5, 4.2); each(4, i => bench(-13 + i * 8.6, 3.6, .35)); each(8, i => palm([-33, -30, 33, 30, -24, 24, -21, 27][i], [-6, 3, -6, 3, -9, -10, 31, 27][i], 7 + i % 3)); tree(-25, 1, 1.1); tree(26, 0, 1.1)
+    },
+    // Limbang: a long river front, on the Limbang River
+    Limbang() {
+      base({ g: 'grass', people: 9 }); backSea(-14, 2.4, .13, '#7f9a78'); const w = wood('#6d4a30'), rf = roofT('#5f7f52');
+      box(36, .35, 11.6, wood('#b08a58'), 0, 0, -.4); each(3, i => { const x = -12 + i * 12, H = i === 1 ? 6.2 : 4.7; for (const a of [-1, 1]) for (const z of [-4.6, 3.8]) cyl(.2, .24, H, w, x + a * 4.4, .3, z, 10); hip(12.6, 12.4, 3.4, .8, rf, x, H, -.4); hip(5, 5, 1.8, .3, rf, x, H + 2.9, -.4); box(8, 2.6, .2, TM(planks('#ecdcb4')), x, .35, -4.4) });
+      box(44, .3, 3, wood('#a5814f'), 0, .5, -19.6); each(12, i => { cyl(.12, .14, 1.4, w, -21 + i * 3.8, 0, -21, 8); box(.1, 1, .1, w, -21 + i * 3.8, .8, -21) }); beam(V(-21, 1.8, -21), V(21, 1.8, -21), .06, w); boat(-12, -25, '#0c5a60', 1, .1); boat(4, -28, '#c23a22', 1, -.2); boat(17, -25, '#f0b429', .85, .2);
+      sign('Limbang', 0, 4.6, 5.9, 5); each(3, i => bench(-12 + i * 12, 1.6, .35, 4)); each(9, i => tree([-32, -28, -33, 32, 28, 33, -23, 24, 30][i], [-8, 1, 6, -8, 1, 6, 30, 30, 25][i], 1.25)); each(5, i => bush(-12 + i * 6, 18.6, .8))
+    },
+    // Beaufort: shophouses on stilts, kept above the Padas River's floods
+    Beaufort() {
+      base({ g: 'grass', people: 10 }); backSea(-22, 2.6, .13, '#9a8a5a'); const wn = wood('#6d4a30'), rf = roofT('#a5492e'), wh = M('#fbf6ea');
+      each(6, i => inGroup(-15 + i * 6, 0, -1, 0, () => { const c = ['#7fb0cc', '#a8cbd8', '#6a9fc0', '#c4dbe0', '#7fb0cc', '#94bfd2'][i]; for (const x of [-2.6, 2.6]) for (const z of [-3, 0, 3, 5]) box(.36, 2.1, .36, wh, x, 0, z); box(6, .3, 9.4, wn, 0, 2.1, .6); box(5.8, 5.6, 6.4, TM(planks(c)), 0, 2.4, -.6); box(5.9, .2, 2.3, wn, 0, 5, 3.6); gable(6.1, 8, 2.1, rf, 0, 8, -.4); each(3, k => { box(1, 1.7, .1, wh, -1.8 + k * 1.8, 5.8, 2.64); box(.8, 1.5, .12, M('#2f5f77'), -1.8 + k * 1.8, 5.9, 2.66) }); box(3.6, 2.1, .1, M('#3a2a20'), 0, 2.4, 2.64); beam(V(-2.8, 3.4, 5.1), V(2.8, 3.4, 5.1), .07, wh); each(6, k => box(.08, 1, .08, wh, -2.7 + k * 1.08, 2.4, 5.1)) }));
+      each(6, i => box(4, .3, .6, wn, 0, .1 + i * .34, 8 - i * .5)); sign('Beaufort', 0, 4.5, 5.4, 5); boat(-12, -28, '#6d4a30', .9, .2); boat(10, -30, '#0c5a60', .8, -.2); each(9, i => (i % 2 ? palm : tree)([-32, -28, -33, 32, 28, 33, -22, 24, 29][i], [-9, 2, 6, -9, 2, 6, 30, 30, 26][i], i % 2 ? 8 : 1.2))
+    },
+    // Tenom: the centre of Sabah's coffee industry
+    Tenom() {
+      base({ g: 'grass', people: 8 }); hill(-15, -28, 13, 6, 7, '#4a7d48'); hill(6, -30, 14, 5.4, 9, '#3f7044'); hill(21, -25, 9, 6, 6, '#5b8a4a'); const w = wood('#5a3a24'), rf = roofT('#6b3a28'), be = '#7a4526';
+      box(28, .35, 11.6, wood('#a5713f'), 0, 0, -.6); box(24, 3.8, 6.6, TM(planks('#e9d3a6')), 0, .35, -1.4); each(6, i => cyl(.17, .2, 4, w, -12.5 + i * 5, .3, 4.2, 10)); hip(30, 14, 3.4, 18, rf, 0, 4.2, -.6); each(5, i => { if (i !== 2) box(1.6, 1.8, .12, M('#2f4a40'), -9 + i * 4.5, 1.4, 1.96) }); box(3, 3, .14, w, 0, .35, 1.96);
+      // a giant coffee cup on the roof
+      inGroup(0, 7, -.4, 0, () => { const c = M('#fdf8ec', { roughness: .35 }); cyl(4.1, 3.4, .35, c, 0, 0, 0, 36); cyl(2.8, 1.8, 3, c, 0, .35, 0, 36); cyl(2.5, 2.5, .06, M('#4a2a18', { roughness: .3 }), 0, 3.33, 0, 36); const h = add(new T.TorusGeometry(1, .26, 10, 24), c, 2.9, 1.95, 0); h.scale.y = 1.05; box(4.2, .5, .1, M('#c23a22'), 0, 1.6, 2.36) });
+      const co = (x, z) => { ball(.95, M(['#2f6a3a', '#3f7d45', '#357040'][(x * 7 | 0) & 1]), x, 1, z, 1).scale.y = 1.15; cyl(.09, .11, .7, w, x, 0, z, 6); each(7, k => ball(.14, M(k % 3 ? '#c23a22' : '#e0a02c'), x + Math.sin(k * .9) * .9, .7 + (k % 4) * .3, z + Math.cos(k * .9) * .9, 0)) }; each(36, i => co(-19 + (i % 12) * 3.4, -12.5 - (i / 12 | 0) * 3.4)); each(5, i => { const x = 15.6 + (i % 3) * 1.3, z = 2 + (i > 2 ? 1.3 : 0); cyl(.6, .55, 1.1, M('#c9a26a'), x, .2, z, 12); ball(.55, M(be), x, 1.25, z, 1).scale.y = .4 });
+      sign('Tenom', 0, 3.6, 5.6, 4.6); each(2, i => bench(-7 + i * 14, 3, .35, 4)); each(7, i => tree([-31, -27, 31, 28, -22, 24, 30][i], [-7, 3, -7, 3, 30, 30, 26][i], 1.25))
+    },
     'Port Dickson'() {
       base({ g: 'sand', p: '#ded3b8', people: 11 }); backSea(-15, 2, .14, '#3f9fae'); const w = M('#faf7ee', { roughness: .6 }), tl = M('#0c5a60'), rd = M('#d9482f'), gl = M('#2f7f86', { roughness: .15, metalness: .2 });
       box(36, .5, 12, M('#e2dac4'), 0, 0, 1);
@@ -669,6 +742,15 @@ window.makeKit = function (THREE) {
       inGroup(-10, .45, 1.6, 0, () => { box(3.4, .12, 1, wood('#a5773f'), 20.5, .85, 2); for (const q of [-1.4, 1.4]) box(.14, .85, .8, wood('#6b4b32'), 20.5 + q, 0, 2); each(5, i => { const l = cyl(.2, .24, 1.3 + i * .12, wood(['#b57a48', '#8a5530'][i % 2]), 23.3 + i * .55, 0, 2 + (i % 2) * .5, 12); l.rotation.z = .04 * (i - 2) }); each(2, i => cyl(.14, .16, .8, wood('#b57a48'), 20 + i, .97, 2, 12)); }); folk(-7, 2.2, { y: .45, tud: '#f3b6c4', long: 1 }); folk(1, 2, { y: .45, pose: 'hold', item: 'book' }); folk(8.5, 2.5, { y: .45, pose: 'walk', item: 'pack' }); cat(-3.4, 3.2, .7, '#3b3430', .45); net(-6, -16.2, -10.5, -16)
     },
     Bintulu() { lane(); taman(); bus(-16, 22.3, '#0c5a60'); kapcai(3, 21.4, 0, '#c23a22', {}); cycle(12, 23.2, PI, '#0c5a60', { hat: 'cone' }); grass(480, onLand(-12)); folk(-13, 5, { hat: 'cone', pose: 'wave', y: .35 }); folk(12, 5, { hat: 'cone', y: .35 }); each(3, i => commuter(-4 + i * 4, 4.4, { y: .35 })); cat(6, 5, -.4) },
+    Kuching() { lane(); taman(); bus(-16, 22.3, '#d9a12c'); kapcai(3, 21.4, 0, '#c23a22', {}); stall(9, 33, '#d9a12c', 0); grass(300, onLand(-12)); each(3, i => commuter(-5 + i * 5, 4.4, { y: .35 })) },
+    Samarahan() { lane(); taman(); bus(-16, 22.3, '#5f8f9a'); cycle(4, 21.6, 0, '#c23a22', {}); cycle(12, 23.2, PI, '#0c5a60', {}); grass(300, onLand(-12)); each(3, i => commuter(-5 + i * 5, 4.4, { y: .35 })) },
+    'Sri Aman'() { lane(20.4, 23.8, '#77705f'); taman(); bus(-16, 22.3, '#6b4b3a'); kapcai(5, 21.4, 0, '#0c5a60', {}); cycle(13, 23.2, PI, '#c23a22', { hat: 'cone' }); grass(300, onLand(-12)); each(3, i => commuter(-5 + i * 5, 4.4, { y: .35 })) },
+    Sarikei() { lane(); taman(); lorry(-14, 21.8, 0, '#3f7d45', 'fruit'); kapcai(3, 21.4, 0, '#c23a22', {}); cycle(12, 23.2, PI, '#0c5a60', { hat: 'cone' }); grass(300, onLand(-12)); each(3, i => commuter(-5 + i * 5, 4.4, { y: .35 })) },
+    Sibu() { lane(); taman(); bus(-16, 22.3, '#2f7f86'); kapcai(3, 21.4, 0, '#c23a22', {}); stall(9, 33, '#c23a22', 0); grass(300, onLand(-12)); each(3, i => commuter(-5 + i * 5, 4.4, { y: .35 })) },
+    Miri() { lane(); taman(); bus(-16, 22.3, '#c23a22'); kapcai(4, 21.4, 0, '#0c5a60', {}); cycle(12, 23.2, PI, '#f0b429', {}); grass(300, onLand(-12)); each(3, i => commuter(-5 + i * 5, 4.4, { y: .35 })) },
+    Limbang() { lane(20.4, 23.8, '#77705f'); taman(); bus(-16, 22.3, '#5f7f52'); cycle(5, 21.6, 0, '#c23a22', { hat: 'cone' }); grass(300, onLand(-12)); each(3, i => commuter(-5 + i * 5, 4.4, { y: .35 })) },
+    Beaufort() { lane(); taman(); bus(-16, 22.3, '#6a9fc0'); kapcai(3, 21.4, 0, '#c23a22', {}); cycle(12, 23.2, PI, '#0c5a60', {}); grass(300, onLand(-12)); each(3, i => commuter(-5 + i * 5, 4.4, { y: .35 })) },
+    Tenom() { lane(20.4, 23.8, '#77705f'); taman(); lorry(-14, 21.8, 0, '#6b3a28', 'fruit'); kapcai(5, 21.4, 0, '#0c5a60', {}); grass(300, onLand(-12)); each(3, i => commuter(-5 + i * 5, 4.4, { y: .35 })) },
     'Tanjung Aru'() { lane(20.4, 23.8, '#8a7d66'); taman('#e6d3a2', '#c9b07a'); bus(-14, 22.3, '#c23a22'); kapcai(3, 21.4, 0, '#0c5a60', {}); cycle(12, 23, PI, '#f0b429', {}); grass(160, (x, z) => z > 31.5 && x * x + z * z < 1490, ['#8fae5a', '#a9bd6a']); each(4, i => commuter(-6 + i * 4, 4, { y: .35 })) },
     'Port Dickson'() {
       lane(20.4, 24.2, '#77736a'); taman('#e6d3a2', '#c9b07a', 0); grass(200, (x, z) => onLand(99)(x, z) || z > 25 && x * x + z * z < 1490, ['#8fae5a', '#a9bd6a']); bus(-17, 22.3, '#d9482f'); kapcai(3, 21.4, 0, '#0c5a60', {}); cycle(10, 23.1, PI, '#f0b429', {}); cycle(12.6, 23.4, PI, '#c23a22', { s: .8 });
