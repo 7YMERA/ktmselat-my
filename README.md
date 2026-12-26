@@ -66,7 +66,7 @@ The idea is still the same. Almost everything else has been rebuilt since.
 
 ## Version history
 
-**Current version: 3.13.** The old versions below were started up again from git and recorded, so you can watch them move. The first number changes when the site changes character. The second goes up for a major overhaul or a notable new feature. Small fixes don't get a number. To see a version's changes, run `git show <commit>`.
+**Current version: 3.14.** The old versions below were started up again from git and recorded, so you can watch them move. The first number changes when the site changes character. The second goes up for a major overhaul or a notable new feature. Small fixes don't get a number. To see a version's changes, run `git show <commit>`.
 
 ### Early versions (1.x): KTM Selat, station by station
 
@@ -128,7 +128,8 @@ Every line on one site. The front page began as a drawn platform and became a 3D
 | **3.10** | 26 Dec | **Melaka, for real.** Tram Melaka gets a 3D city built from satellite pictures and mapped buildings, a longer route and six new stops, from the tiger bank at the zoo to the red square. New voices welcome you on every line. | `33c96a1` |
 | **3.11** | 26 Dec | **The trailer.** Forty seconds, all six railways, with the site's own music. Open it from the front page or send people the link. | `5ebdfe8` |
 | **3.12** | 27 Dec | **Hear the stations.** Every station with a recording has a Play announcement button. Tram Melaka turns old town red with a new logo, and the tram and Ipoh pages get a proper phone layout. The six line logos become one set. | `da1661d` |
-| **3.13** | 27 Dec | **Light on its feet.** Phones get low-poly stations on their round base, with a switch in the Lines menu. The train above the clouds waits until the next page is ready, and carriage doors shut between stops. | `21f370c` |
+| **3.13** | 27 Dec | **Light on its feet.** A low-poly version with stations on their round base, and a switch in the Lines menu. The train above the clouds waits until the next page is ready, and carriage doors shut between stops. | `21f370c` |
+| **3.14** | 27 Dec | **The train always comes.** Every flight waits for the train, keeps it on screen while the next page loads, then lets it burst past. Full 3D is the default everywhere, with a 3D switch that rebuilds the train as it changes version. | |
 
 Tried and dropped along the way (still in git history): the globe, the fall from orbit, the drawn platform, a scroll through the four building phases, and a hand-drawn map that lost to the real satellite one. The design sheets are on the site, under *Early concepts*.
 

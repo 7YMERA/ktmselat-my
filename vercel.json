@@ -67,7 +67,7 @@
   ],
   "headers": [
     {
-      "source": "/(.*)\\.(glb|webp|mp3)",
+      "source": "/(.*)\\.(glb|webp|mp3|png|jpg|woff2)",
       "headers": [
         {
           "key": "Cache-Control",
