@@ -1,0 +1,22 @@
+const SL={'slice.js':[["Slice.leave","Slice.leave"]].slice(1)};
+module.exports={
+sky:{url:'index.html',sec:16,warm:20,settle:60,wait:14000,css:'.top,#dn,#rt,.pt,#tg{display:none!important}#ti{top:15svh!important}#world{top:0!important;height:100%!important}',pre2:"dispatchEvent(new Event('resize'))",
+ patch:{'dream.js':[['if(slow>32)','if(slow>1e9)'],['p||H<520&&0?0:-W*.115*oz','0']]},
+ step:"const e=document.getElementById('platform');scrollTo(0,(e.offsetHeight-innerHeight)*path([[0,0],[1.4,.0],[7,1],[8.4,1.06],[15,2.03],[16,2.08]],t)/6)"},
+city:{url:'melaka.html',sec:9.5,warm:30,wait:12000,css:'.tp,#line,#cr,#hero,#stop,.vl,.bt,.sbig{display:none!important}#home,#stage{position:fixed!important;inset:0!important;height:auto!important}',pre:"dispatchEvent(new Event('resize'))",
+ patch:{'melaka/city.js':[['if(slow>27)','if(slow>1e9)'],['const g=aim(),f=calm?1:','const g=window.__aim||aim(),f=window.__aim?1:calm?1:'],['const near=C((60-d)/38)',"if(window.__run!=null)run=window.__run;const near=C((60-d)/38)*(window.__aim?0:1)"]]},
+ step:"const v=path([[0,[29,1,36,96,-1.42,.44]],[4,[24,1,46,74,-1.3,.44]],[9.5,[14.5,1.6,62.5,30,-1.05,.4]]],t);window.__aim={x:v[0],y:v[1],z:v[2],d:v[3],a:v[4],e:v[5],ox:0,oy:0};window.__run=path([[0,.42],[9.5,.97]],t)"},
+oldtown:{url:'melaka.html#old-town',sec:8.5,wait:12000,css:'.tp,header,#info,#mini,#strip,.zb,#pv,#nx,.ld,.sbig{display:none!important}#show,#show .host{position:fixed!important;inset:0!important;height:auto!important;z-index:99999!important}',
+ patch:{'melaka.html':[["q('#show .host'),.13","q('#show .host'),0"]]},pre2:"dispatchEvent(new Event('resize'))",
+ step:"const v=path([[0,[62,30,60,2,4,0]],[8.5,[20,9,42,-5,5,-6]]],t);Slice.view([v.slice(0,3),v.slice(3)],true)"},
+map:{url:'map.html',sec:9,wait:12000,css:'.top,#in,#ls,#lb,#hi,.eg,.gl,#zz,#gp,#gk,#cd,.cr,.d,#sw{display:none!important}',
+ patch:{'map.js':[['const n=cam(),','const n=window.__cam||cam(),'],['if(fr.t&&n.d<lp(6.6))','if(n.d<lp(6.6))']]},
+ step:"const l=Math.log,v=path([[0,[4.5,109.3,4.02,.46]],[2.6,[4.35,110.4,3.88,.47]],[6,[3.6,112.6,2.75,.62]],[9,[3.17,113.04,1.35,.86]]],t);window.__cam={la:v[0],lo:v[1],d:v[2],ti:v[3],x:0,y:0};document.querySelectorAll('.nm').forEach(e=>e.style.setProperty('opacity',1-ss((t-1.4)/1.4),'important'))"},
+bintulu:{url:'ktmkbk.html#bintulu',sec:9.5,wait:12000,css:'dialog.sl>*:not(canvas):not(:has(canvas)){display:none!important}dialog.sl{outline:0!important}',
+ step:"const v=path([[0,[74,40,84,0,4,0]],[9.5,[34,13,62,-3,5,0]]],t);Slice.view([v.slice(0,3),v.slice(3)],true)"},
+ipoh:{url:'ipoh.html',sec:6,warm:30,wait:12000,css:'.tp,.bar,header,#line,#cr,#hero,#stop,.vl,.bt,.sbig{display:none!important}#home,#stage{position:fixed!important;inset:0!important;height:auto!important}',pre:"dispatchEvent(new Event('resize'))",
+ patch:{'ipoh/valley.js':[['const g=aim(),f=calm?1:','const g=window.__aim||aim(),f=window.__aim?1:calm?1:']]},
+ step:"const v=path([[0,[46,1.5,24,82,-1.75,.42]],[6,[42,1.5,21,60,-1.4,.32]]],t);window.__aim={x:v[0],y:v[1],z:v[2],d:v[3],a:v[4],e:v[5],ox:0,oy:.04}"},
+elmina:{url:'elmina.html',sec:6.5,warm:20,wait:12000,css:'.top,.tp,header,.cd,#depth,.bt,.sbig,#poster,.bar{display:none!important}.pin #stage{inset:0!important}',pre2:"dispatchEvent(new Event('resize'))",step:"const e=document.getElementById('dig');scrollTo(0,(e.offsetHeight-innerHeight)*path([[0,.02],[6.5,.56]],t))"},
+putra:{url:'putrajaya.html',sec:6.5,warm:20,wait:12000,css:'.top,.tp,header,.cd,#depth,.bt,.sbig,#poster,.bar{display:none!important}.pin #stage{inset:0!important}',pre2:"dispatchEvent(new Event('resize'))",step:"const e=document.getElementById('ride');scrollTo(0,(e.offsetHeight-innerHeight)*path([[0,.05],[6.5,.8]],t))"},
+dickson:{url:'map.html#port-dickson',sec:6.5,wait:14000,css:'dialog.sl>*:not(canvas):not(:has(canvas)){display:none!important}dialog.sl{outline:0!important}',step:"const v=path([[0,[-60,26,72,0,5,0]],[6.5,[-30,14,62,2,6,0]]],t);Slice.view([v.slice(0,3),v.slice(3)],true)"}};

@@ -48,8 +48,8 @@ const beat=()=>{if(!on||!band||C.state!=='running'||performance.now()-liveT<400)
 const begin=()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;if(!C){C=new A();bus=C.createGain();bus.gain.value=0;const lim=C.createDynamicsCompressor();lim.threshold.value=-8;lim.ratio.value=8;bus.connect(lim);lim.connect(C.destination);mus=C.createGain();mus.gain.value=.8;duk=C.createGain();duk.connect(bus);mus.connect(duk);amb=C.createGain();amb.gain.value=.9;amb.connect(bus);setInterval(beat,100);C.addEventListener('statechange',()=>{if(C.state==='running'&&want&&!on)go()})}return true};
 const session=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
 // a slow phone can take a while to wake its audio, so go() also runs when it reports that it is ready
-const start=()=>{if(!want||on||!begin())return;if(C.state==='running')go();else C.resume().then(()=>{if(C.state==='running')go()}).catch(()=>{})};
-const go=()=>{if(on||!want)return;on=true;if(!band){band=makeBand(C,amb);band.out.gain.value=.9}bus.gain.cancelScheduledValues(0);bus.gain.setTargetAtTime(1,C.currentTime,.35);swap(now2().tune);sync();arrive(spot?spot.id:hello||{'#ktm':'selat','#kbk':'kbk'}[location.hash]||'')};
+let held=false;const start=()=>{if(held||!want||on||!begin())return;if(C.state==='running')go();else C.resume().then(()=>{if(C.state==='running')go()}).catch(()=>{})};
+const go=()=>{if(on||!want||held)return;on=true;if(!band){band=makeBand(C,amb);band.out.gain.value=.9}bus.gain.cancelScheduledValues(0);bus.gain.setTargetAtTime(1,C.currentTime,.35);swap(now2().tune);sync();arrive(spot?spot.id:hello||{'#ktm':'selat','#kbk':'kbk'}[location.hash]||'')};
 const stop=()=>{on=false;call++;sync();if(!C)return;hush();bus.gain.cancelScheduledValues(0);bus.gain.setTargetAtTime(0,C.currentTime,.12);const p=play;play=null;cur='';setTimeout(()=>{if(p)try{p.s.stop()}catch(e){}if(!on)C.suspend()},600)};
 const set=b=>{want=b;try{localStorage.setItem(KEY,b?'1':'0')}catch(e){}if(b){session('playback');start()}else stop()};
 // arrivals. Every line has its own jingle (music/jingle/, made by music/src/jingles.py and chime.py) and a spoken welcome (music/voice/).
@@ -83,4 +83,6 @@ scene(t,air){sc.air=air||null;tune(t)},
 place(n){const q=n&&SPOT[n];if(!q&&!spot)return;spot=q?{id:n,tune:q[0],mix:q[1],night:q[2],level:1}:null;if(on)swap(now2().tune);if(q)arrive(n)},
 // the window seat drives everything itself
 live(s,dt){liveT=performance.now();if(band&&on&&C.state==='running'){band.tick(s,dt);mus.gain.setTargetAtTime(.35+.6*(s.music||.5),C.currentTime,.6)}},
+// a video has its own sound, so ours waits until it closes
+film(b){held=b;b?on&&stop():start()},
 arrive,fx(k,...a){if(on&&band)band[k](...a)}}})();

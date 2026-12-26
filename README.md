@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://mindthetrain-my.vercel.app"><img src="docs/gif/sky-ride.gif" width="100%" alt="The words Mind the Train in the sky. A yellow train pulls in and flies past floating stations, from dawn to night"></a>
+<a href="https://mindthetrain-my.vercel.app"><img src="docs/clips/sky-ride.webp" width="100%" alt="The words Mind the Train in the sky. A yellow train flies through the clouds, past Port Dickson and Ipoh stations"></a>
 
 # Mind the Train
 
@@ -13,6 +13,12 @@
 The big three: **Mind the Train** · [KakiLima](https://kakilima-my.vercel.app), safer streets · [7YMERA](https://7ymera.github.io), my portfolio
 
 </div>
+
+### Watch the trailer
+
+[![Port Dickson station by the sea, with a train at the platform](trailer/poster.jpg)](https://mindthetrain-my.vercel.app/#trailer)
+
+*Click the picture for the trailer: 40 seconds, with sound. The file itself is [here](trailer/mind-the-train.mp4).*
 
 ### Take the tour
 
@@ -60,7 +66,7 @@ The idea is still the same. Almost everything else has been rebuilt since.
 
 ## Version history
 
-**Current version: 3.10.** The old versions below were started up again from git and recorded, so you can watch them move. The first number changes when the site changes character. The second goes up for a major overhaul or a notable new feature. Small fixes don't get a number. To see a version's changes, run `git show <commit>`.
+**Current version: 3.11.** The old versions below were started up again from git and recorded, so you can watch them move. The first number changes when the site changes character. The second goes up for a major overhaul or a notable new feature. Small fixes don't get a number. To see a version's changes, run `git show <commit>`.
 
 ### Early versions (1.x): KTM Selat, station by station
 
@@ -120,6 +126,7 @@ Every line on one site. The front page began as a drawn platform and became a 3D
 | **3.8** | 26 Dec | **Selamat datang.** Trains now arrive to a chime in the sound of a caklempong and gong, and a Malay voice welcomes you to each line and station. The front page has a big *Experience with sound* button. | `001b892` |
 | **3.9** | 26 Dec | **Free to roam.** The shared map moves like a real one: drag, throw, zoom, and dive through clouds into a station that now stands in a whole landscape. LRT Laluan Ipoh opens on the Kinta Valley in 3D. Every line has its own jingle. | `a14b60f` |
 | **3.10** | 26 Dec | **Melaka, for real.** Tram Melaka gets a 3D city built from satellite pictures and mapped buildings, a longer route and six new stops, from the tiger bank at the zoo to the red square. New voices welcome you on every line. | `33c96a1` |
+| **3.11** | 26 Dec | **The trailer.** Forty seconds, all six railways, with the site's own music. Open it from the front page or send people the link. | this commit |
 
 Tried and dropped along the way (still in git history): the globe, the fall from orbit, the drawn platform, a scroll through the four building phases, and a hand-drawn map that lost to the real satellite one. The design sheets are on the site, under *Early concepts*.
 
@@ -149,6 +156,8 @@ KTM Selat and KBK side by side. Drag to move, scroll or pinch to zoom. Go close 
 
 ![The mouse pushes the map from the peninsula to Borneo and back, then zooms down to Sekinchan](docs/gif/two-railways.gif)
 
+![The map glides from the peninsula to Borneo, then dives through the clouds to Bintulu station](docs/clips/borneo-dive.webp)
+
 ### KBK, Keretapi Bayu Kenyalang (`ktmkbk.html#kbk`)
 
 The peninsula has KTM, so Sabah and Sarawak get KBK. It runs from Kuching to Beaufort, then joins the Sabah State Railway, which is real and running. The route follows the towns in the 2026 Trans-Borneo Railway study. The name, the stations and the join are ours.
@@ -160,6 +169,8 @@ Bayu is the wind, for Sabah, the land below the wind. Kenyalang is the hornbill,
 | ![Bintulu station turning around, with roofs like woven sun hats](docs/gif/bintulu.gif) | ![Tanjung Aru station turning around, with arches from yellow to pink](docs/gif/tanjung-aru.gif) |
 
 ### Tram Melaka (`melaka.html`)
+
+![A flight over Melaka along the tram line, down to the red square in the old town](docs/clips/melaka.webp)
 
 A ground-level tram from KTM Selat at Ayer Keroh to the old town: about 18 km and seven stops, all in 3D. The page opens on a 3D Melaka with its real streets and buildings. The stops borrow from the places around them and aren't copies.
 
