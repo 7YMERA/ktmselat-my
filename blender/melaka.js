@@ -75,7 +75,7 @@ window.makeMelaka = kit => {
   const B = {
     'old-town': k => {
       const { T, V, M, TM, box, cyl, ball, add, each, roofT, gable, hip, kitbag, folkMat, folk, commuter, kid, backSea, raintree, plate, inGroup, stall, cat, cycle, kapcai, mat, rr, PI, nyonya, arch, bench } = k;
-      stop(k, 'Bandar Lama Melaka', { g: 'paved', c: '#c23a22' }); backSea(-21.5, 1, .14, '#5f8f7c'); riverWalk(k, -25.4);
+      stop(k, 'Kota Lama Melaka', { g: 'paved', c: '#c23a22' }); backSea(-21.5, 1, .14, '#5f8f7c'); riverWalk(k, -25.4);
       const C = [['#e8a0a8', '#2d6b57', 'Kopitiam'], ['#8fc7cf', '#7a3b2a', 0], ['#f3cf73', '#2d6b57', 'Kuih Nyonya'], ['#fdf6ea', '#8a3a4c', 0], ['#a9cf9a', '#8a3a4c', 'Cendol'], ['#f0b48c', '#2a5c78', 0], ['#c9b3dd', '#2d6b57', 'Beads']]; C.forEach((c, i) => shophouse(k, -11.6 + i * 4.95, -13.2, c[0], c[1], 0, c[2]));
       // the red square: a Dutch church front, a clock tower and a fountain
       const dr = M('#a8392a'), wh = M('#fbf4e6'), rf = roofT('#8f3f28'), dk = M('#20303a', { roughness: .25 });
