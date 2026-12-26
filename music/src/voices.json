@@ -1,0 +1,166 @@
+{
+ "elmina": {
+  "say": "selamat datang ke elarti elmina",
+  "seed": 1
+ },
+ "ipoh": {
+  "say": "selamat datang ke el aar ti laluan ipoh",
+  "seed": 12
+ },
+ "kbk": {
+  "say": "selamat datang ke keretapi bayu kenyalang",
+  "seed": 10
+ },
+ "klang": {
+  "say": "selamat datang ke lembah kelang",
+  "seed": 0
+ },
+ "melaka": {
+  "say": "selamat datang ke tram melaka",
+  "seed": 20
+ },
+ "putrajaya": {
+  "say": "selamat datang ke monorel putra jaya",
+  "seed": 11
+ },
+ "selat": {
+  "say": "selamat datang ke kei ti em selat",
+  "seed": 0
+ },
+ "ayer-keroh-hub": {
+  "say": "selamat datang ke stesen ayer keroh",
+  "seed": 3
+ },
+ "banting": {
+  "say": "selamat datang ke stesen banting",
+  "seed": 2
+ },
+ "batu-pahat": {
+  "say": "selamat datang ke stesen batu pahat",
+  "seed": 0
+ },
+ "bintulu": {
+  "say": "selamat datang ke stesen bintulu",
+  "seed": 0
+ },
+ "butterworth": {
+  "say": "selamat datang ke stesen batterworth",
+  "seed": 10
+ },
+ "denai-alam": {
+  "say": "selamat datang ke stesen denai alam",
+  "seed": 0
+ },
+ "elmina-central-park": {
+  "say": "selamat datang ke stesen elmina sentral park",
+  "seed": 0
+ },
+ "iskandar-puteri": {
+  "say": "selamat datang ke stesen iskandar puteri",
+  "seed": 0
+ },
+ "kampung-gajah": {
+  "say": "selamat datang ke stesen kampung gajah",
+  "seed": 3
+ },
+ "klia": {
+  "say": "selamat datang ke stesen kei el ai ei",
+  "seed": 0
+ },
+ "kuala-linggi": {
+  "say": "selamat datang ke stesen kuala linggi",
+  "seed": 2
+ },
+ "kuala-selangor": {
+  "say": "selamat datang ke stesen kuala selangor",
+  "seed": 0
+ },
+ "kuala-sungai-baru": {
+  "say": "selamat datang ke stesen kuala sungai baru",
+  "seed": 2
+ },
+ "kwasa-damansara": {
+  "say": "selamat datang ke stesen kuasa damansara",
+  "seed": 0
+ },
+ "manjung": {
+  "say": "selamat datang ke stesen manjung",
+  "seed": 0
+ },
+ "melaka-old-town": {
+  "say": "selamat datang ke stesen bandar lama melaka",
+  "seed": 2
+ },
+ "merlimau": {
+  "say": "selamat datang ke stesen merlimau",
+  "seed": 2
+ },
+ "muar": {
+  "say": "selamat datang ke stesen muar",
+  "seed": 0
+ },
+ "parit-raja-selatan": {
+  "say": "selamat datang ke stesen parit raja selatan",
+  "seed": 0
+ },
+ "pengkalan-balak": {
+  "say": "selamat datang ke stesen pengkalan balak",
+  "seed": 3
+ },
+ "pontian": {
+  "say": "selamat datang ke stesen pontian",
+  "seed": 0
+ },
+ "port-dickson": {
+  "say": "selamat datang ke stesen pot dikson",
+  "seed": 2
+ },
+ "port-klang": {
+  "say": "selamat datang ke stesen pot klang",
+  "seed": 2
+ },
+ "putrajaya-bridge": {
+  "say": "selamat datang ke stesen jambatan putrajaya",
+  "seed": 0
+ },
+ "sekinchan": {
+  "say": "selamat datang ke stesen sekinchan",
+  "seed": 1
+ },
+ "semenyih": {
+  "say": "selamat datang ke stesen semenyih",
+  "seed": 2
+ },
+ "semerah": {
+  "say": "selamat datang ke stesen semerah",
+  "seed": 1
+ },
+ "sungai-besar": {
+  "say": "selamat datang ke stesen sungai besar",
+  "seed": 2
+ },
+ "taiping": {
+  "say": "selamat datang ke stesen taiping",
+  "seed": 3
+ },
+ "tanjung-aru": {
+  "say": "selamat datang ke stesen tanjung aru",
+  "seed": 2
+ },
+ "telok-mas": {
+  "say": "selamat datang ke stesen telok mas",
+  "seed": 2
+ },
+ "teluk-intan": {
+  "say": "selamat datang ke stesen teluk intan",
+  "seed": 1
+ },
+ "teluk-kemang": {
+  "say": "selamat datang ke stesen teluk kemang",
+  "seed": 1
+ },
+ "temerlok": {
+  "say": "selamat datang ke stesen temerlok",
+  "seed": 0
+ }
+}

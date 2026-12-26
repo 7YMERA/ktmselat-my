@@ -60,7 +60,7 @@ The idea is still the same. Almost everything else has been rebuilt since.
 
 ## Version history
 
-**Current version: 3.7.** The old versions below were started up again from git and recorded, so you can watch them move. The first number changes when the site changes character. The second goes up for a major overhaul or a notable new feature. Small fixes don't get a number. To see a version's changes, run `git show <commit>`.
+**Current version: 3.8.** The old versions below were started up again from git and recorded, so you can watch them move. The first number changes when the site changes character. The second goes up for a major overhaul or a notable new feature. Small fixes don't get a number. To see a version's changes, run `git show <commit>`.
 
 ### Early versions (1.x): KTM Selat, station by station
 
@@ -116,7 +116,8 @@ Every line on one site. The front page began as a drawn platform and became a 3D
 | **3.4** | 25 Dec | **The bridge gets its train.** The Putrajaya Monorail stopped in 2004 with its lake bridge already built. Here it runs, beside the walking and cycling path that opened there in December 2026. | `a7ca3f8` |
 | **3.5** | 25 Dec | **Two railways, one map.** KTM Selat and KBK now open together. Push your mouse to the edge of the screen to cross the sea, zoom in on a side, then keep going until you're inside a station. The Borneo line also got its name, KBK, and its hornbill. You can also lay the government's own RFN5 rail map over KTM Selat. | `3e4cec9`, `ae5eaed` |
 | **3.6** | 25 Dec | **Sound on, and all aboard.** Ten original tunes, one for each part of the country, with waves, birds, ports and towns behind them. The station list is now a ride past the real 3D stations, for KTM Selat and KBK. Both railways share one page, addresses are shorter, and every page has a way home. | `e3338d6` |
-| **3.7** | 25 Dec | **One smooth crossing.** Going from KTM Selat to KBK is now one movement: the map zooms out, glides over the sea and zooms in, and panels wait until it lands. KBK no longer has a page of its own. It shares one with KTM Selat. A *Lines* menu on every page reaches every line, and links to KakiLima and 7YMERA. | this version |
+| **3.7** | 25 Dec | **One smooth crossing.** Going from KTM Selat to KBK is now one movement: the map zooms out, glides over the sea and zooms in, and panels wait until it lands. KBK no longer has a page of its own. It shares one with KTM Selat. A *Lines* menu on every page reaches every line, and links to KakiLima and 7YMERA. | `a6e82e1` |
+| **3.8** | 26 Dec | **Selamat datang.** Trains now arrive to a chime in the sound of a caklempong and gong, and a Malay voice welcomes you to each line and station. The front page has a big *Experience with sound* button. | this version |
 
 Tried and dropped along the way (still in git history): the globe, the fall from orbit, the drawn platform, a scroll through the four building phases, and a hand-drawn map that lost to the real satellite one. The design sheets are on the site, under *Early concepts*.
 
@@ -225,4 +226,4 @@ Vercel leaves out `blender/`, `data/`, `docs/` and `archive/`.
 
 ## Credits
 
-Satellite imagery: Esri, Maxar, Earthstar Geographics. City lights at night: NASA. Malaysia outline: Natural Earth. Station positions on the wishlist map: Wikidata. Fonts on the newer pages: Saira Stencil One, Overpass, Chonburi, Baloo 2, Bowlby One and Righteous, licences in [`fonts/LICENSE.txt`](fonts/LICENSE.txt).
+Satellite imagery: Esri, Maxar, Earthstar Geographics. City lights at night: NASA. Malaysia outline: Natural Earth. Station positions on the wishlist map: Wikidata. Station announcements: made with [MMS text to speech, Malay](https://huggingface.co/facebook/mms-tts-zlm) by Meta, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), with a station-speaker effect added. Fonts on the newer pages: Saira Stencil One, Overpass, Chonburi, Baloo 2, Bowlby One and Righteous, licences in [`fonts/LICENSE.txt`](fonts/LICENSE.txt).

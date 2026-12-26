@@ -11,7 +11,7 @@ const out=G(0),lim=C.createDynamicsCompressor();lim.threshold.value=-14;lim.rati
 const buf=(s,f)=>{const b=C.createBuffer(1,SR*s|0,SR),d=b.getChannelData(0);f(d);return b},white=buf(3,d=>{for(let i=0;i<d.length;i++)d[i]=rnd()*2-1}),pink=buf(6,d=>{let a=0,b=0,c=0;for(let i=0;i<d.length;i++){const w=rnd()*2-1;a=.997*a+w*.03;b=.963*b+w*.075;c=.57*c+w*.25;d[i]=(a+b+c)*.55}for(let i=0;i<4000;i++){const k=i/4000;d[d.length-1-i]=d[d.length-1-i]*k+d[4000-i]*(1-k)}}),brown=buf(6,d=>{let a=0;for(let i=0;i<d.length;i++){a=(a+.02*(rnd()*2-1))/1.02;d[i]=a*3.2}for(let i=0;i<8000;i++){const k=i/8000;d[d.length-1-i]=d[d.length-1-i]*k+d[8000-i]*(1-k)}});
 const loop=(b,to,r=1)=>{const s=C.createBufferSource();s.buffer=b;s.loop=true;s.playbackRate.value=r;s.connect(to);s.start(0,rnd()*2);return s},tone=(type,f,to,t0,t1)=>{const o=C.createOscillator();o.type=type;o.frequency.value=f;o.connect(to);o.start(t0);if(t1)o.stop(t1);return o};
 const env=(to,t,a,v,d)=>{const g=C.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);g.connect(to);return g},hit=(b,to,t,v,d,r=1)=>{const g=env(to,t,.003,v,d),s=C.createBufferSource();s.buffer=b;s.playbackRate.value=r;s.connect(g);s.start(t,rnd()*2,d+.2)};
-// a small hall for the music and the chime
+// a small hall for the doors and the blind
 const hall=C.createConvolver();{const n=SR*2.4|0,b=C.createBuffer(2,n,SR);for(let c=0;c<2;c++){const d=b.getChannelData(c);let l=0;for(let i=0;i<n;i++){l+=((rnd()*2-1)*Math.pow(1-i/n,3)-l)*.45;d[i]=l}}hall.buffer=b}const wetG=G(.5,out);hall.connect(wetG);
 const rail=G(1,out),fx=G(.7,out),glassF=C.createBiquadFilter();glassF.type='lowpass';glassF.frequency.value=900;const air=G(.0,out);glassF.connect(air);fx.connect(hall);
 // the carriage: hum, wind and the joints in the rail
@@ -29,15 +29,14 @@ return{C,out,
 tick(s,dt){const t=now(),v=Math.min(38,Math.abs(s.v)),k=v/38,m=AIR[s.place]||s.mix||AIR.Merlimau;set(hum.gain,s.ride*(.1+.42*Math.sqrt(k)));set(wind.gain,s.ride*.3*k);set(air.gain,s.air*(.55+.55*s.door));set(glassF.frequency,mix(1500,9000,Math.max(s.door,1-s.ride)),.3);m.forEach((q,i)=>set(L[i].gain,i===3?q*Math.max(s.night,.25)*.9:i===2?q*(1-s.night):q,.9));
 gone+=v*dt;if(s.ride>.2&&gone>13&&t>busyT){gone=0;const g=Math.max(.075,.24-k*.2),a=s.ride*(.16+.22*Math.sqrt(k));clack(t+.02,a);clack(t+.02+g,a*.8);clack(t+.02+g*2.7,a*.62);clack(t+.02+g*3.7,a*.5);busyT=t+Math.max(.62,g*5.2)}
 every('bird',.7,2.6,bird,m[2]*(1-s.night));every('clang',3,8,clang,m[1]);every('horn',16,30,horn,m[1]*(m[1]>.3));every('jet',13,20,jet,m[5]);every('bike',7,15,bike,m[4])},
-chime(){[[0,69],[.34,74],[.68,78],[1.15,76]].forEach(([d,n])=>{const t=now()+.05+d;for(const[k,a,l]of[[1,.2,1.9],[2.76,.05,.7],[5.4,.018,.3]])tone('sine',hz(n)*k,env(fx,t,.004,a,l),t,t+l+.1)})},
 punch(){const t=now()+.02;hit(white,F('bandpass',2600,1.4,fx),t,.7,.03);hit(white,F('bandpass',900,1.2,fx),t+.07,.5,.05)},
 doors(){const t=now()+.02,g=C.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+1.1);const f=F('highpass',2400,.4,g);g.connect(fx);const s=C.createBufferSource();s.buffer=white;s.connect(f);s.start(t,0,1.2);hit(brown,F('lowpass',190,1,fx),t+1,.9,.2)},
 blind(up){const t=now()+.02;for(let i=0;i<9;i++)hit(white,F('bandpass',(up?700:1300)+(up?90:-70)*i,2.2,fx),t+i*.055,.11,.05);hit(brown,F('lowpass',240,1,fx),t+.54,.6,.12)}}};
 
 const BARS='<i></i><i></i><i></i><i></i>',slug=n=>n.toLowerCase().replace(/ /g,'-'),SPOT={};for(const n in AIR)SPOT[slug(n)]=[/^(Melaka|Telok Mas|Ayer Keroh)/.test(n)?'melaka':n==='Kuala Selangor'?'night':'selat',AIR[n],n==='Kuala Selangor'?1:0];
 Object.assign(SPOT,{'seri-iskandar':['ipoh',[0,0,.7,.1,.2,0,.5],0],'bagan-datuk':['selat',[.6,0,.5,.2,0,0,.4],0],kuching:['sarawak',[.3,0,.4,0,.4,0,.3],0],bintulu:['sarawak',[.3,.2,.6,.1,0,0,.6],0],'tanjung-aru':['sabah',[1,0,.35,0,.1,.3,.3],0],beaufort:['sabah',[.1,0,.8,.1,.1,0,.6],0],tenom:['sabah',[0,0,.9,.2,0,0,.9],0],'elmina-central-park':['elmina',[0,0,.9,0,.15,0,.6],0],'denai-alam':['elmina',[0,0,.6,0,.35,0,.4],0],'kwasa-damansara':['elmina',[0,0,.35,0,.7,0,.3],0],semenyih:['klang',[0,0,.7,.4,.05,0,1],0],'putrajaya-bridge':['putrajaya',[.4,0,.5,0,.2,0,.3],0]});
-let want=true;try{want=localStorage.getItem(KEY)!=='0'}catch(e){}
-let C=null,bus,mus,amb,band=null,on=false,cur='',play=null,sc={tune:'',air:null},spot=null,liveT=0,shown='';const cache=new Map();
+let hello='',want=true;try{want=localStorage.getItem(KEY)!=='0'}catch(e){}
+let C=null,bus,mus,duk,amb,band=null,on=false,cur='',play=null,sc={tune:'',air:null},spot=null,liveT=0,shown='';const cache=new Map();
 const root=document.documentElement,get=n=>{if(!cache.has(n)){cache.set(n,fetch(BASE+'music/'+n+'.mp3').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>C.decodeAudioData(b,ok,no))).catch(e=>{cache.delete(n);throw e}));if(cache.size>3)for(const k of cache.keys())if(k!==n&&k!==cur){cache.delete(k);break}}return cache.get(n)};
 // one tune fades out as the next fades in. A tune picks up where it left off if the next page plays it too
 const where=()=>play?(play.at+C.currentTime-play.t)%play.len:0;
@@ -46,13 +45,21 @@ const swap=async n=>{if(n===cur||!C)return;cur=n;const old=play;play=null;if(old
 let at=0;try{const[k,t]=(sessionStorage.getItem(POS)||'').split('|');if(k===n)at=+t%b.duration||0;sessionStorage.removeItem(POS)}catch(e){}const s=C.createBufferSource(),g=C.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g);g.connect(mus);s.start(0,at);g.gain.setTargetAtTime(1,C.currentTime,old||at?.7:.25);play={s,g,at,t:C.currentTime,len:b.duration};if(shown!==n){shown=n;note('\u266a '+TUNES[n])}};
 const now2=()=>spot||{tune:sc.tune,mix:sc.air&&sc.air.mix,place:sc.air&&sc.air.place,night:sc.air&&sc.air.night||0,level:sc.air?sc.air.level||1:0};
 const beat=()=>{if(!on||!band||C.state!=='running'||performance.now()-liveT<400)return;const q=now2();band.tick({v:0,place:q.place,mix:q.mix,night:q.night,door:1,ride:0,air:q.level*1.1},.1);mus.gain.setTargetAtTime(.8,C.currentTime,.6)};
-const begin=()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;if(!C){C=new A();bus=C.createGain();bus.gain.value=0;const lim=C.createDynamicsCompressor();lim.threshold.value=-8;lim.ratio.value=8;bus.connect(lim);lim.connect(C.destination);mus=C.createGain();mus.gain.value=.8;mus.connect(bus);amb=C.createGain();amb.gain.value=.9;amb.connect(bus);setInterval(beat,100);C.addEventListener('statechange',()=>{if(C.state==='running'&&want&&!on)go()})}return true};
+const begin=()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)return false;if(!C){C=new A();bus=C.createGain();bus.gain.value=0;const lim=C.createDynamicsCompressor();lim.threshold.value=-8;lim.ratio.value=8;bus.connect(lim);lim.connect(C.destination);mus=C.createGain();mus.gain.value=.8;duk=C.createGain();duk.connect(bus);mus.connect(duk);amb=C.createGain();amb.gain.value=.9;amb.connect(bus);setInterval(beat,100);C.addEventListener('statechange',()=>{if(C.state==='running'&&want&&!on)go()})}return true};
 const session=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}};
 // a slow phone can take a while to wake its audio, so go() also runs when it reports that it is ready
 const start=()=>{if(!want||on||!begin())return;if(C.state==='running')go();else C.resume().then(()=>{if(C.state==='running')go()}).catch(()=>{})};
-const go=()=>{if(on||!want)return;on=true;if(!band){band=makeBand(C,amb);band.out.gain.value=.9}bus.gain.cancelScheduledValues(0);bus.gain.setTargetAtTime(1,C.currentTime,.35);swap(now2().tune);sync()};
-const stop=()=>{on=false;sync();if(!C)return;bus.gain.cancelScheduledValues(0);bus.gain.setTargetAtTime(0,C.currentTime,.12);const p=play;play=null;cur='';setTimeout(()=>{if(p)try{p.s.stop()}catch(e){}if(!on)C.suspend()},600)};
+const go=()=>{if(on||!want)return;on=true;if(!band){band=makeBand(C,amb);band.out.gain.value=.9}bus.gain.cancelScheduledValues(0);bus.gain.setTargetAtTime(1,C.currentTime,.35);swap(now2().tune);sync();arrive(spot?spot.id:hello||{'#ktm':'selat','#kbk':'kbk'}[location.hash]||'')};
+const stop=()=>{on=false;call++;sync();if(!C)return;hush();bus.gain.cancelScheduledValues(0);bus.gain.setTargetAtTime(0,C.currentTime,.12);const p=play;play=null;cur='';setTimeout(()=>{if(p)try{p.s.stop()}catch(e){}if(!on)C.suspend()},600)};
 const set=b=>{want=b;try{localStorage.setItem(KEY,b?'1':'0')}catch(e){}if(b){session('playback');start()}else stop()};
+// arrivals: the chime (music/src/chime.py), then a Malay announcement (music/src/voice.py), with the music turned down under it.
+// Each announcement is spoken once a visit, so going back and forth doesn't nag. After that it's just the chime
+const LINES={selat:'KTM Selat',ipoh:'LRT Laluan Ipoh',kbk:'Keretapi Bayu Kenyalang',melaka:'Tram Melaka',elmina:'LRT Elmina',putrajaya:'Monorel Putrajaya',klang:'Lembah Klang'},NAMES={'melaka-old-town':'Bandar Lama Melaka','ayer-keroh-hub':'Ayer Keroh','putrajaya-bridge':'Jambatan Putrajaya',klia:'KLIA'};
+const clips=new Map(),clip=f=>{if(!clips.has(f))clips.set(f,fetch(BASE+'music/'+f+'.mp3').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>C.decodeAudioData(b,ok,no))).catch(()=>{clips.delete(f);return null}));return clips.get(f)};
+const told=(k,mark)=>{try{const a=(sessionStorage.getItem('mtt-told')||'').split(' ');if(a.includes(k))return true;if(mark)sessionStorage.setItem('mtt-told',a.concat(k).join(' '))}catch(e){}return false};
+let air2=[],call=0,rung=-1e9;const hush=()=>{air2.forEach(([s,g])=>{g.gain.setTargetAtTime(0,C.currentTime,.12);try{s.stop(C.currentTime+.7)}catch(e){}});air2=[]};
+const arrive=async k=>{if(!on||!C)return;const me=++call,speak=k&&(LINES[k]||SPOT[k])&&!told(k);if(!speak&&performance.now()-rung<5000)return;/* two arrivals in a row share one chime */const wait=performance.now()-rung<2000&&air2.length===1?rung:0;if(!wait){hush();rung=performance.now()}const[a,v]=await Promise.all([clip('chime'),speak?clip('voice/'+k):null]);if(me!==call||!on)return;const t=C.currentTime+.05,put=(b,at,l)=>{const s=C.createBufferSource(),g=C.createGain();s.buffer=b;g.gain.value=l;s.connect(g);g.connect(bus);s.start(at);air2.push([s,g])};const lead=wait?Math.max(.1,2.15-(performance.now()-wait)/1000):2.15;if(a&&!wait)put(a,t,.62);if(v){put(v,t+lead,1);told(k,true)}
+const end=v?lead+v.duration:2.2;duk.gain.cancelScheduledValues(t);duk.gain.setTargetAtTime(.28,t,.15);duk.gain.setTargetAtTime(1,t+end,.7);if(v)setTimeout(()=>{if(me===call&&on)note('Selamat datang ke '+(LINES[k]||'stesen '+(NAMES[k]||k.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()))))},lead*1000)};
 // the buttons: any .snd on the page, plus the little bars in each header
 const sync=()=>{document.documentElement.classList.toggle('son',on);document.querySelectorAll('.snd,.snb').forEach(e=>{e.setAttribute('aria-pressed',on);if(e.classList.contains('snd'))e.textContent=on?'Sound: on':'Sound: off'})};
 // browsers keep a page silent until someone taps, so ask plainly. The front page has the big button in it already
@@ -65,13 +72,14 @@ const first=e=>{if(e.target&&e.target.closest&&e.target.closest('.snd,.snb,.sbig
 document.addEventListener('visibilitychange',()=>{if(!C||!on)return;document.hidden?C.suspend():C.resume()});
 addEventListener('pagehide',()=>{try{if(play)sessionStorage.setItem(POS,cur+'|'+where().toFixed(2));sessionStorage.setItem('mtt-heard',on?'1':'')}catch(e){}});
 const DEF={index:['platform',{mix:[0,0,.35,0,.25,0,.2],level:.45}],kbk:['sarawak',{mix:[.4,0,.5,.1,0,0,.6],level:.5}],melaka:['melaka',{mix:[.15,0,.4,0,.55,0,.2],level:.5}],elmina:['elmina',{mix:[0,0,.9,0,.2,0,.6],level:.55}],putrajaya:['putrajaya',{mix:[.4,0,.5,0,.2,0,.3],level:.5}],wishlist:['klang',{mix:[0,0,.1,.2,.9,0,.1],level:.5}],map:['selat',{mix:[.8,0,.2,0,0,0,0],level:.35}],ktmkbk:['selat',null]};
-{const k=(location.pathname.match(/(\w+)(\.html)?$/)||[0,'index'])[1],d=DEF[k]||DEF.index;sc.tune=d[0];sc.air=d[1]}
+{const k=(location.pathname.match(/(\w+)(\.html)?$/)||[0,'index'])[1],d=DEF[k]||DEF.index;sc.tune=d[0];sc.air=d[1];hello={melaka:'melaka',elmina:'elmina',putrajaya:'putrajaya',wishlist:'klang',ktmkbk:/^#(kbk|stops|bintulu|tanjung-aru)$/.test(location.hash)?'kbk':/^#[a-z]+(-[a-z]+)*$/.test(location.hash)&&SPOT[location.hash.slice(1)]?location.hash.slice(1):'selat'}[k]||''}
 const ready=()=>{document.querySelectorAll('[data-sound]').forEach(e=>e.replaceWith(button()));document.querySelectorAll('.sbig').forEach(b=>b.insertAdjacentHTML('afterbegin','<span>'+BARS+'</span>'));sync();let h='';try{h=sessionStorage.getItem('mtt-heard')}catch(e){}if(!want)return;if(h)start();setTimeout(()=>{if(!on&&want)invite()},h?1500:3200)};document.readyState==='loading'?addEventListener('DOMContentLoaded',ready):ready();
 return{get on(){return on},get band(){return on?band:null},get playing(){return play?cur:''},get ctx(){return C},set,tune,
 // where we are: which tune, and the place around it ({place} or {mix}, night, level)
 scene(t,air){sc.air=air||null;tune(t)},
 // a station opened in 3D takes over until it closes
-place(n){const q=n&&SPOT[n];if(!q&&!spot)return;spot=q?{tune:q[0],mix:q[1],night:q[2],level:1}:null;if(on)swap(now2().tune)},
+place(n){const q=n&&SPOT[n];if(!q&&!spot)return;spot=q?{id:n,tune:q[0],mix:q[1],night:q[2],level:1}:null;if(on)swap(now2().tune);if(q)arrive(n)},
 // the window seat drives everything itself
 live(s,dt){liveT=performance.now();if(band&&on&&C.state==='running'){band.tick(s,dt);mus.gain.setTargetAtTime(.35+.6*(s.music||.5),C.currentTime,.6)}},
-fx(k,...a){if(on&&band)band[k](...a)}}})();
+// a station or a line: chime, then the voice the first time
+arrive,fx(k,...a){if(k==='chime')arrive('');else if(on&&band)band[k](...a)}}})();
