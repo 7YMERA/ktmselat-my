@@ -128,7 +128,7 @@ Every line on one site. The front page began as a drawn platform and became a 3D
 | **3.10** | 26 Dec | **Melaka, for real.** Tram Melaka gets a 3D city built from satellite pictures and mapped buildings, a longer route and six new stops, from the tiger bank at the zoo to the red square. New voices welcome you on every line. | `33c96a1` |
 | **3.11** | 26 Dec | **The trailer.** Forty seconds, all six railways, with the site's own music. Open it from the front page or send people the link. | `5ebdfe8` |
 | **3.12** | 27 Dec | **Hear the stations.** Every station with a recording has a Play announcement button. Tram Melaka turns old town red with a new logo, and the tram and Ipoh pages get a proper phone layout. The six line logos become one set. | `da1661d` |
-| **3.13** | 27 Dec | **Light on its feet.** Phones get low-poly stations on their round base, with a switch in the Lines menu. The train above the clouds waits until the next page is ready, and carriage doors shut between stops. | |
+| **3.13** | 27 Dec | **Light on its feet.** Phones get low-poly stations on their round base, with a switch in the Lines menu. The train above the clouds waits until the next page is ready, and carriage doors shut between stops. | `21f370c` |
 
 Tried and dropped along the way (still in git history): the globe, the fall from orbit, the drawn platform, a scroll through the four building phases, and a hand-drawn map that lost to the real satellite one. The design sheets are on the site, under *Early concepts*.
 
