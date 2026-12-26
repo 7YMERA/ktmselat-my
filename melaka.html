@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tram Melaka · Mind the Train</title><script src="pierce.js"></script><script src="sound.js"></script><script src="nav.js"></script>
+<title>Tram Melaka · Mind the Train</title><script src="lite.js"></script><script src="pierce.js"></script><script src="sound.js"></script><script src="nav.js"></script>
 <meta name="description" content="A concept tram for Melaka: about 18 km and seven stops, from the coast railway at Ayer Keroh to the old town. Fly over the city and walk around every stop in 3D. Independent concept, not an official project.">
 <meta property="og:type" content="website"><meta property="og:title" content="Tram Melaka"><meta property="og:description" content="Seven stops from Ayer Keroh to the old town, dressed in Nyonya tiles. Walk around every one in 3D."><meta property="og:url" content="https://mindthetrain-my.vercel.app/melaka"><meta property="og:image" content="https://mindthetrain-my.vercel.app/melaka/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/melaka.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-mind-180.png"><meta name="theme-color" content="#0b5a56">
@@ -13,7 +13,7 @@ h1,h2,b.k{font-family:Chon,Georgia,serif;font-weight:400;line-height:1.02;margin
 button{font:700 16px/1.2 Over,sans-serif;min-height:44px;cursor:pointer;color:var(--ink);border:0;border-radius:12px;padding:10px 18px;background:#fffdf7}button:hover{background:#fff}
 .go{background:var(--ox);color:#fff;font-size:18px;padding:14px 24px}.go:hover{background:#963329}
 :focus-visible{outline:3px solid #1d5f8a;outline-offset:2px}
-.v{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .45s}.v.on{visibility:visible;opacity:1}
+.v{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .45s}.v.on{visibility:visible;opacity:1}#trains:not(.on),#concepts:not(.on){display:none}
 canvas{display:block;touch-action:none}#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab}#gl:active{cursor:grabbing}
 .ld{position:absolute;left:0;right:0;top:50%;text-align:center;font-weight:700;pointer-events:none}
 .bar{position:absolute;left:14px;right:14px;top:14px;display:flex;gap:8px;align-items:center;pointer-events:none}.bar>*{pointer-events:auto}.bar b.k{font-size:24px;margin-right:auto}
@@ -117,7 +117,7 @@ Sound.place(s?s.m:null);const c=$('stop');c.hidden=!s;if(still)still.src=pic((s|
 const where=i=>i===0?'Start of the line':i===S.length-1?`Last stop, about ${LAST} km from Ayer Keroh`:`Stop ${i+1} of ${S.length}, about ${S[i].km} km from Ayer Keroh`;
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h},hop=k=>{const n=at+k;if(n>=-1&&n<S.length)ride(n)},inside=()=>{if(at>=0&&webgl)go(S[at].m)};
 const plain=()=>{if(still)return;still=new Image();still.id='still';still.alt='';$('stage').append(still);ride(at)};
-if(webgl)try{city=City($('stage'),{calm,stops:S.map(s=>({n:s.n,id:s.m,x:s.x,z:s.z})),pick:i=>i===at?inside():ride(i),step:hop});city.go.catch(e=>{console.warn(e);plain()})}catch(e){console.warn(e);plain()}else plain();
+if(webgl)try{city=City($('stage'),{calm,stops:S.map(s=>({n:s.n,id:s.m,x:s.x,z:s.z})),pick:i=>i===at?inside():ride(i),step:hop});Lite.hold(city.go);city.go.catch(e=>{console.warn(e);plain()})}catch(e){console.warn(e);plain()}else plain();
 $('line').innerHTML=S.map((s,i)=>`<button data-i="${i}">${s.n}</button>`).join('');$('line').onclick=e=>{const b=e.target.closest('button');if(b)ride(+b.dataset.i)};
 $('ride').onclick=()=>ride(0);q('#stop .in').onclick=inside;q('#stop .in').hidden=!webgl;q('#stop .all').onclick=()=>ride(-1);
 // the 3D stop
@@ -127,7 +127,7 @@ const progress=i=>{$('mini').hidden=i<0;if(i<0)return;const s=S[i],p=$('lit'),n=
 const shot=(i,jump)=>{const s=shots[i],u=$('tour');u.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));u.querySelectorAll('p').forEach((p,j)=>p.hidden=j!==i);$('say').textContent=s[1];const b=u.querySelectorAll('button')[i];if(u.scrollWidth>u.clientWidth+4)u.scrollTo({left:b.offsetLeft-u.offsetLeft-40,behavior:calm?'auto':'smooth'});Slice.view(s[2]?[s[2],s[3]]:null,jump)};
 const open=s=>{const i=S.indexOf(s),L=q('#show .ld');progress(i);document.querySelectorAll('#strip button').forEach((b,k)=>{b.classList.toggle('done',k<i);if(k===i){b.setAttribute('aria-current','true');$('strip').scrollLeft=b.offsetLeft-$('strip').clientWidth/2+60}else b.removeAttribute('aria-current')});
 shots=[['The whole stop',s.t],...s.v,...(s.v.length?G:[])];$('info').innerHTML=`<div class="hd"><button data-st="-1" aria-label="Previous stop">‹</button><div><h2>${s.n}</h2><p class="ch">${i<0?'Early concept':where(i)}</p></div><button data-st="1" aria-label="Next stop">›</button></div>${Sound.ann(s.m)}<ul id="tour">${shots.map(x=>`<li><button aria-pressed="false">${x[0]}</button><p hidden>${x[1]}</p></li>`).join('')}</ul><p id="say" aria-live="polite"></p>${s.m==='ayer-keroh-hub'?'<p><a href="ktmkbk.html#ayer-keroh-hub">See it on KTM Selat</a></p>':''}`;$('tour').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>shot(j));
-cur=s;L.textContent='Loading the stop…';if(!Slice.embed(q('#show .host'),.13)){L.textContent="This browser can't show 3D.";return}shot(0,true);Slice.at(s.m).then(()=>{if(cur===s)L.textContent=''},()=>{if(cur===s)L.textContent="The stop didn't load. Check your connection and try again."})};
+cur=s;L.textContent='Loading the stop…';if(!Slice.embed(q('#show .host'),.13)){L.textContent="This browser can't show 3D.";return}shot(0,true);Doors.run('melaka',s.n,()=>Slice.at(s.m)).then(()=>{if(cur!==s)return;L.textContent='';const x=S[(i+1)%S.length];if(x)Lite.ahead(Lite.url('models/'+x.m+'.glb'))},()=>{if(cur===s)L.textContent="The stop didn't load. Check your connection and try again."})};
 const step=k=>{const i=S.indexOf(cur);go(S[i<0?(k>0?0:S.length-1):(i+k+S.length)%S.length].m)};$('info').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)step(+b.dataset.st)});$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);q('.zb').onclick=e=>{const b=e.target.closest('button');if(b)Slice.turn(0,0,+b.dataset.z)};
 // pull all the way out of a stop and you're back over the city
 Slice.leave=()=>go('home');

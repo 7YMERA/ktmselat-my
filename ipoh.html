@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><base href="ipoh/"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LRT Laluan Ipoh · Mind the Train</title><script src="../pierce.js"></script><script src="../sound.js"></script><script src="../nav.js"></script>
+<title>LRT Laluan Ipoh · Mind the Train</title><script src="../lite.js"></script><script src="../pierce.js"></script><script src="../sound.js"></script><script src="../nav.js"></script>
 <meta name="description" content="A concept light rail from Ipoh to Seri Iskandar, through the old tin towns of the Kinta Valley. Turn nine stations in 3D. Independent concept, not an official project.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="LRT Laluan Ipoh"><meta property="og:title" content="LRT Laluan Ipoh"><meta property="og:description" content="A concept light rail from Ipoh to Seri Iskandar, through the old tin towns of the Kinta Valley. Turn nine stations in 3D. Independent concept, not an official project.">
 <meta property="og:url" content="https://mindthetrain-my.vercel.app/ipoh"><meta property="og:image" content="https://mindthetrain-my.vercel.app/ipoh/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Train doors open on a 3D model of Tronoh station, beside the words LRT Laluan Ipoh"><meta name="twitter:card" content="summary_large_image">
@@ -14,7 +14,7 @@ h1,h2,b.k{font-family:Shrik,Georgia,serif;font-weight:400;line-height:1.02;margi
 button{font:600 16px/1.2 Work,sans-serif;min-height:44px;cursor:pointer;color:var(--ink);border:0;border-radius:12px;padding:10px 18px;background:#fffdf7}button:hover{background:#fff}
 .go{background:var(--ox);color:#fff;font-size:18px;padding:14px 24px}.go:hover{background:#8d2716}
 :focus-visible{outline:3px solid #1d5f8a;outline-offset:2px}
-.v{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .45s}.v.on{visibility:visible;opacity:1}
+.v{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .45s}.v.on{visibility:visible;opacity:1}#trains:not(.on),#concepts:not(.on){display:none}
 canvas{display:block;touch-action:none}#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab}#gl:active{cursor:grabbing}
 .ld{position:absolute;left:0;right:0;top:50%;text-align:center;font-weight:600;pointer-events:none}
 .bar{position:absolute;left:14px;right:14px;top:14px;display:flex;gap:8px;align-items:center;pointer-events:none}.bar>*{pointer-events:auto}.bar b.k{font-size:24px;margin-right:auto}
@@ -133,12 +133,12 @@ const canvas=document.createElement('canvas');canvas.id='gl';canvas.setAttribute
 const O={yaw:.55,pitch:.33,dist:98,vy:0,vp:0,idle:0,x:0,y:5,z:0,go:null};
 try{
  THREE.ColorManagement.legacyMode=false;
- ren=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;ren.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.6:2));
+ ren=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;ren.setPixelRatio(Math.min(devicePixelRatio,Lite.px));
  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(32,1,1,1400);
  sky=new THREE.Mesh(new THREE.SphereGeometry(1200,24,24),new THREE.MeshBasicMaterial({vertexColors:true,side:1,fog:false,toneMapped:false,depthWrite:false}));sky.renderOrder=-1;sky.frustumCulled=false;scene.add(sky);scene.fog=new THREE.Fog('#fff',100,600);
  const es=new THREE.Scene(),eg=new THREE.SphereGeometry(50,32,16),col=[];for(let i=0;i<eg.attributes.position.count;i++){const y=eg.attributes.position.getY(i)/50,c=new THREE.Color('#e9d9b8').lerp(new THREE.Color(y>0?'#7fb8d0':'#5d6b45'),Math.min(1,Math.abs(y)*1.6));col.push(c.r,c.g,c.b)}eg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));es.add(new THREE.Mesh(eg,new THREE.MeshBasicMaterial({vertexColors:true,side:1})));
  const pm=new THREE.PMREMGenerator(ren);scene.environment=pm.fromScene(es).texture;
- hemi=new THREE.HemisphereLight('#dfeef5','#7a6a45',.35);sun=new THREE.DirectionalLight('#ffe6bd',2.6);sun.position.set(-42,52,38);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-46,right:46,top:46,bottom:-46,near:1,far:150});sun.shadow.bias=-.0006;sun.shadow.normalBias=.06;scene.add(hemi,sun);
+ hemi=new THREE.HemisphereLight('#dfeef5','#7a6a45',.35);sun=new THREE.DirectionalLight('#ffe6bd',2.6);sun.position.set(-42,52,38);sun.castShadow=true;sun.shadow.mapSize.set(Lite.shadow,Lite.shadow);Object.assign(sun.shadow.camera,{left:-46,right:46,top:46,bottom:-46,near:1,far:150});sun.shadow.bias=-.0006;sun.shadow.normalBias=.06;scene.add(hemi,sun);
  loader=new THREE.GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);ren.shadowMap.autoUpdate=false;
 }catch(e){webgl=false;console.warn(e)}
 const has=n=>webgl&&MODELS.includes(n);
@@ -213,7 +213,7 @@ return g};
 // keep only the last few models in memory, so phones don't run out
 const trim=()=>{for(const[k,g]of store){if(store.size<=4)break;if(k===curName||k===want)continue;store.delete(k);g.traverse(o=>{if(!o.material)return;o.geometry.dispose();glows.delete(o.material);for(const t of Object.values(o.material))if(t&&t.isTexture)t.dispose();o.material.dispose()})}};
 const say=t=>document.querySelectorAll('.ld').forEach(e=>e.textContent=t);
-const load=async n=>{want=n;canvas.setAttribute('aria-label','3D model of '+n+' station. Drag to turn it.');if(n!==curName){let g=store.get(n);if(g){store.delete(n);store.set(n,g)}else{if(cur)cur.visible=false;if(area)area.visible=false;say('Loading '+n);try{g=prep((await new Promise((ok,no)=>loader.load('models/'+slug(n)+'.glb',ok,e=>say(`Loading ${n}, ${(e.loaded/1048576).toFixed(1)} MB`),no))).scene,n);store.set(n,g)}catch(e){console.warn(e);if(want===n)say('This model could not load. Check your connection and try again.');return}}if(want!==n)return;if(cur)scene.remove(cur);cur=g;curName=n;cur.visible=true;scene.add(cur);trim();{const c=sun.shadow.camera,e=n==='Ipoh'?64:46;c.left=c.bottom=-e;c.right=c.top=e;c.updateProjectionMatrix()}if(area){scene.remove(area);area.userData.free()}area=land(n);scene.add(area)}say('');eve=false;light();return true};
+let inShow=false;const load=async n=>{want=n;canvas.setAttribute('aria-label','3D model of '+n+' station. Drag to turn it.');if(n!==curName){let g=store.get(n);if(g){store.delete(n);store.set(n,g)}else{const hide=()=>{if(cur)cur.visible=false;if(area)area.visible=false};if(!inShow)hide();say('Loading '+n);try{g=prep((await new Promise((ok,no)=>loader.load(Lite.src('models/'+slug(n)+'.glb'),ok,e=>{if(want===n&&e.total)Doors.got(e.loaded/e.total);say(`Loading ${n}, ${(e.loaded/1048576).toFixed(1)} MB`)},no))).scene,n);store.set(n,g)}catch(e){hide();console.warn(e);if(want===n)say('This model could not load. Check your connection and try again.');return}}if(want!==n)return;if(cur)scene.remove(cur);cur=g;curName=n;cur.visible=true;scene.add(cur);trim();{const c=sun.shadow.camera,e=n==='Ipoh'?64:46;c.left=c.bottom=-e;c.right=c.top=e;c.updateProjectionMatrix()}if(area){scene.remove(area);area.userData.free()}area=null;if(!Lite.on){area=land(n);scene.add(area)}}say('');eve=false;light();return true};
 const host=h=>{h.appendChild(canvas);size()};
 const size=()=>{if(!webgl||!canvas.parentNode)return;const r=canvas.parentNode.getBoundingClientRect(),w=r.width||innerWidth,h=r.height||innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;const wide=w/h>1.15;cam.clearViewOffset();if(view==='show')wide?cam.setViewOffset(w,h,-w*(h<521?.2:.11),h*(h<521?-.15:.05),w,h):cam.setViewOffset(w,h,0,h/2-(60+Math.min(h,$('side').getBoundingClientRect().top||h*.6))/2,w,h);O.fit=(w/h<1?.92/Math.max(.5,w/h):1);cam.updateProjectionMatrix()};
 document.querySelectorAll('.host').forEach(h=>h.style.cssText='position:absolute;inset:0');
@@ -258,7 +258,7 @@ const ride=i=>{at=i;const s=LRT[i];H.classList.toggle('st',i>=0);if(vly)vly.to(i
  Sound.place(s?key(s.n):null);const c=$('stop');c.hidden=!s;if(!s){if(still)still.src='valley/tronoh.webp';return}q('h2',c).textContent=s.n;q('.ch',c).textContent=i===0?'Start of the line':i===LRT.length-1?`Last stop, about ${s.km} km from Ipoh`:`Stop ${i+1} of ${LRT.length}, about ${s.km} km from Ipoh`;q('.tx',c).textContent=s.s;if(still)still.src='valley/'+slug(s.n)+'.webp'};
 const hop=k=>{const n=at+k;if(n>=-1&&n<LRT.length)ride(n)},inside=()=>{if(at>=0&&webgl)go(slug(LRT[at].n))};let still=null;
 const plain=()=>{if(still)return;still=new Image();still.id='still';still.alt='';$('stage').append(still);ride(at)};
-if(webgl)try{const w=n=>window.VALLEY.S.find(q=>q[0]===n);vly=Valley($('stage'),{calm,stops:LRT.map(s=>({n:s.n,id:slug(s.n),x:w(s.n)[1],z:w(s.n)[2]})),bus:BUS.map(s=>({n:s.n,x:w(s.n)[1],z:w(s.n)[2]})),pick:i=>i===at?inside():ride(i),step:hop});vly.go.catch(e=>{console.warn(e);plain()})}catch(e){console.warn(e);plain()}else plain();
+if(webgl)try{const w=n=>window.VALLEY.S.find(q=>q[0]===n);vly=Valley($('stage'),{calm,stops:LRT.map(s=>({n:s.n,id:slug(s.n),x:w(s.n)[1],z:w(s.n)[2]})),bus:BUS.map(s=>({n:s.n,x:w(s.n)[1],z:w(s.n)[2]})),pick:i=>i===at?inside():ride(i),step:hop});Lite.hold(vly.go);vly.go.catch(e=>{console.warn(e);plain()})}catch(e){console.warn(e);plain()}else plain();
 $('line').innerHTML=LRT.map((s,i)=>`<button data-i="${i}">${s.n}</button>`).join('');$('line').onclick=e=>{const b=e.target.closest('button');if(b)ride(+b.dataset.i)};
 $('ride').onclick=()=>ride(0);q('#stop .in').onclick=inside;q('#stop .in').hidden=!webgl;q('#stop .all').onclick=()=>ride(-1);
 addEventListener('keydown',e=>{if(view!=='home'||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('#menu.s'))return;const k=e.key;if(k==='ArrowRight'||k==='ArrowDown')hop(1);else if(k==='ArrowLeft'||k==='ArrowUp')hop(-1);else if(k==='Escape')ride(-1);else return;e.preventDefault()});
@@ -266,7 +266,7 @@ const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 addEventListener('keydown',e=>{if(view!=='show')return;if(e.key==='ArrowLeft')O.yaw-=.15;else if(e.key==='ArrowRight')O.yaw+=.15;else if(e.key==='ArrowUp')O.pitch+=.08;else if(e.key==='ArrowDown')O.pitch-=.08;else if(e.key==='Escape')go('home');else return;O.go=null;O.idle=0});
 const route=()=>{const h=location.hash.slice(1),s=L.find(s=>slug(s.n)===h);view=s?'show':['trains','concepts'].includes(h)?h:'home';for(const v of['home','show','trains','concepts'])$(v).classList.toggle('on',v===view);
-if(view==='show'){openStation(s);canvas.style.visibility='';load(s.n);host(q('#show .host'))}else{openStation.v=view;canvas.style.visibility=''}
+if(view==='show'){openStation(s);canvas.style.visibility='';(has(s.n)?Doors.run('ipoh',s.n,()=>load(s.n)):load(s.n)).then(()=>{const x=LRT[(LRT.indexOf(s)+1)%LRT.length];if(want===s.n&&x&&has(x.n))Lite.ahead(Lite.url('models/'+slug(x.n)+'.glb'))});host(q('#show .host'))}else{openStation.v=view;canvas.style.visibility=''}inShow=view==='show';
 if(vly)vly.show(view==='home');if(s)at=LRT.indexOf(s);
 if(view==='home')ride(at);else if(view==='show')Sound.place(key(s.n));else Sound.place(null);
 };

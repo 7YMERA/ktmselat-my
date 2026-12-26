@@ -25,6 +25,7 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 | `borneo-line.js` | KBK's stops and lines. The Sabah part is the real railway, the rest is a rough sketch |
 | `malaysia.js`, `malaysia/` | The 3D map of Malaysia used by `map.html` and `ktmkbk.html`. It replaced the globe |
 | `pierce.js` | The flight through the clouds when you click from one page to another. A new page needs an entry in its `LINE` list |
+| `lite.js` | Loaded before `pierce.js` on every page. `Lite` is the light 3D for phones: models from the `lite/` folders, no land around a station, fewer pixels. The Lines menu switches it, and `?3d=light` or `?3d=full` sets it for a test. `Doors.run(line, name, job)` shuts carriage doors until `job` has loaded a stop. `Lite.hold(promise)` tells the clouds what to wait for: a new page with 3D should call it |
 | `slice.js` | The 3D viewer for those two pages: one canvas, moved between the scroll and the full-screen view |
 | `icons/` | Line icons: tiger (T2) and limestone hills (L1) picked by Najmi. Rules from Najmi (27 December 2026): no animals and no religious signs on any logo, the same clean train in front, the personality in the background, and a clearly different colour per line. The set is drawn by `icons/make.py`: sun and sea (Selat), Mount Kinabalu and a longhouse (KBK), clock tower (Melaka), tree (Elmina), lake bridge (Putrajaya). Older ones are in `concepts/` |
 | `stops/` | Small copies of the station pictures, for the front page |
@@ -254,7 +255,8 @@ These are general station parts, not claims about a town. Each station's own loo
 
 1. Model it in Blender, or add it to `stations.js` and run the two scripts.
 2. Export to `models/<slug>.glb`. The slug is the lowercase name with hyphens.
-3. Shrink it: `node shrink.mjs <slug>` from `blender/` (setup is at the top of that file). It skips models that are already shrunk. For the shared props, export `area` from `draft.html`, copy it to `models/area.glb` and run `node shrink.mjs area`.
+3. After shrinking (next line), make its light copy too: `node lite.mjs <slug>`. Without it, phones get a missing file. It only reads the full model.
+   Shrink it: `node shrink.mjs <slug>` from `blender/` (setup is at the top of that file). It skips models that are already shrunk. For the shared props, export `area` from `draft.html`, copy it to `models/area.glb` and run `node shrink.mjs area`.
 4. Add its name to `MODELS` in `index.html`, and set `model_3d` to true in `data/stations.json`.
 
 **Model rules the site relies on:** disk radius 40 m, station centred, tracks in front. Materials named `glow…` light up in the evening. Materials named `plants…` sway. Kuala Selangor's fireflies are added in `index.html`.

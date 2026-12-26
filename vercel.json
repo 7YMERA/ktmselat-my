@@ -64,5 +64,16 @@
       "source": "/ipoh",
       "destination": "/ipoh.html"
     }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.(glb|webp|mp3)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=604800"
+        }
+      ]
+    }
   ]
 }

@@ -30,7 +30,7 @@ const add=(d,c,w,dash,z)=>d.split(/(?=M)/).forEach(x=>{const n=x.match(/-?[\d.]+
 const TL=new T.TextureLoader(),pic=(f,ok,_,no)=>{const old=()=>TL.load(f,ok,_,no);if(!window.createImageBitmap)return old();fetch(f).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b,{imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none'})).then(i=>{const t=new T.Texture(i);t.flipY=false;t.needsUpdate=true;ok(t)}).catch(old)},big=innerWidth>900&&gr.capabilities.maxTextureSize>=4096,get=(f,k)=>new Promise(ok=>pic(f,t=>{t.anisotropy=gr.capabilities.getMaxAnisotropy();u[k].value=t;ok(1)},undefined,()=>ok(0)));
 let W=1,H=1;const n=UP,no=new T.Vector3(0,0,-1),q=new T.Vector3(),tg=new T.Vector3();
 const o={earth:0,map:0};return Object.assign(o,{cv,at,ll,px,u,net,ribbon,line,add,cm,sc,U,
-load(detail=true){o.load=()=>{};Promise.all([get(big?'malaysia/map.webp':'malaysia/map-2k.webp','my'),get('malaysia/mask.webp','ms'),get('malaysia/lights.webp','li')]).then(()=>{o.earth=1;return detail?get('map.jpg','m'):0}).then(r=>{o.map=r;o.done&&o.done()})},
+load(detail=true){o.load=()=>{};Lite.hold(Promise.all([get(big?'malaysia/map.webp':'malaysia/map-2k.webp','my'),get('malaysia/mask.webp','ms'),get('malaysia/lights.webp','li')])).then(()=>{o.earth=1;return detail?get(Lite.on?'map-small.jpg':'map.jpg','m'):0}).then(r=>{o.map=r;o.done&&o.done()})},
 size(el,offx=0,offy=0){W=el.clientWidth||innerWidth;H=el.clientHeight||innerHeight;gr.setSize(W,H,false);cm.aspect=W/H;o.off(offx,offy)},off(x,y){cm.clearViewOffset();if(x||y)cm.setViewOffset(W,H,x,y,W,H);cm.updateProjectionMatrix();vp.value=2*Math.tan(20*D)/H},
 W:()=>W,H:()=>H,sun(deg){u.uD.value=ss(-14,16,deg)},
 // how far back to stand to fit a width and height given in degrees
