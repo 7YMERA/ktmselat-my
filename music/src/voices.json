@@ -1,32 +1,4 @@
 {
- "elmina": {
-  "say": "selamat datang ke elarti elmina",
-  "seed": 1
- },
- "ipoh": {
-  "say": "selamat datang ke el aar ti laluan ipoh",
-  "seed": 12
- },
- "kbk": {
-  "say": "selamat datang ke keretapi bayu kenyalang",
-  "seed": 10
- },
- "klang": {
-  "say": "selamat datang ke lembah kelang",
-  "seed": 0
- },
- "melaka": {
-  "say": "selamat datang ke tram melaka",
-  "seed": 20
- },
- "putrajaya": {
-  "say": "selamat datang ke monorel putra jaya",
-  "seed": 11
- },
- "selat": {
-  "say": "selamat datang ke kei ti em selat",
-  "seed": 0
- },
  "ayer-keroh-hub": {
   "say": "selamat datang ke stesen ayer keroh",
   "seed": 3
@@ -51,8 +23,20 @@
   "say": "selamat datang ke stesen denai alam",
   "seed": 0
  },
+ "elmina": {
+  "say": "selamat datang ke elarti elmina",
+  "seed": 1
+ },
  "elmina-central-park": {
   "say": "selamat datang ke stesen elmina sentral park",
+  "seed": 0
+ },
+ "ipoh": {
+  "say": "selamat datang ke el aar ti laluan ipoh",
+  "seed": 12
+ },
+ "ipoh-stn": {
+  "say": "selamat datang ke stesen ipoh",
   "seed": 0
  },
  "iskandar-puteri": {
@@ -62,6 +46,14 @@
  "kampung-gajah": {
   "say": "selamat datang ke stesen kampung gajah",
   "seed": 3
+ },
+ "kbk": {
+  "say": "selamat datang ke keretapi bayu kenyalang",
+  "seed": 10
+ },
+ "klang": {
+  "say": "selamat datang ke lembah kelang",
+  "seed": 0
  },
  "klia": {
   "say": "selamat datang ke stesen kei el ai ei",
@@ -83,13 +75,25 @@
   "say": "selamat datang ke stesen kuasa damansara",
   "seed": 0
  },
+ "lahat": {
+  "say": "selamat datang ke stesen lahat",
+  "seed": 2
+ },
  "manjung": {
   "say": "selamat datang ke stesen manjung",
   "seed": 0
  },
+ "melaka": {
+  "say": "selamat datang ke tram melaka",
+  "seed": 20
+ },
  "melaka-old-town": {
   "say": "selamat datang ke stesen bandar lama melaka",
   "seed": 2
+ },
+ "menglembu": {
+  "say": "selamat datang ke stesen menglembu",
+  "seed": 0
  },
  "merlimau": {
   "say": "selamat datang ke stesen merlimau",
@@ -119,6 +123,14 @@
   "say": "selamat datang ke stesen pot klang",
   "seed": 2
  },
+ "pusing": {
+  "say": "selamat datang ke stesen pusing",
+  "seed": 2
+ },
+ "putrajaya": {
+  "say": "selamat datang ke monorel putra jaya",
+  "seed": 11
+ },
  "putrajaya-bridge": {
   "say": "selamat datang ke stesen jambatan putrajaya",
   "seed": 0
@@ -127,12 +139,24 @@
   "say": "selamat datang ke stesen sekinchan",
   "seed": 1
  },
+ "selat": {
+  "say": "selamat datang ke kei ti em selat",
+  "seed": 0
+ },
  "semenyih": {
   "say": "selamat datang ke stesen semenyih",
   "seed": 2
  },
  "semerah": {
   "say": "selamat datang ke stesen semerah",
+  "seed": 1
+ },
+ "seri-iskandar": {
+  "say": "selamat datang ke stesen seri iskandar",
+  "seed": 2
+ },
+ "siputeh": {
+  "say": "selamat datang ke stesen siputeh",
   "seed": 1
  },
  "sungai-besar": {
@@ -161,6 +185,18 @@
  },
  "temerlok": {
   "say": "selamat datang ke stesen temerlok",
+  "seed": 0
+ },
+ "tronoh": {
+  "say": "selamat datang ke stesen teronoh",
+  "seed": 11
+ },
+ "uitm-perak": {
+  "say": "selamat datang ke stesen uitem perak",
+  "seed": 20
+ },
+ "utp": {
+  "say": "selamat datang ke stesen yu ti pi",
   "seed": 0
  }
 }

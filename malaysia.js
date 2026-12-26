@@ -37,5 +37,7 @@ W:()=>W,H:()=>H,sun(deg){u.uD.value=ss(-14,16,deg)},
 fit(lo,la){return Math.max(la*U,lo*U*H/W)/(2*Math.tan(20*D))},
 // look at a place from a distance; tilt 0 is straight down
 view(la,lo,d,ti,hd=0){tg.copy(at(la,lo));cm.near=Math.max(.01,d*.03);cm.far=d*4+300;cm.position.copy(tg).addScaledVector(n,Math.cos(ti)*d);q.copy(no).multiplyScalar(Math.cos(hd)).addScaledVector(no.clone().cross(n),Math.sin(hd));cm.position.addScaledVector(q,-Math.sin(ti)*d);cm.up.copy(n).multiplyScalar(Math.sin(ti)).addScaledVector(q,Math.cos(ti));cm.lookAt(tg);cm.updateProjectionMatrix();cm.updateMatrixWorld();const f=ss(4,18,d),h=Math.max(.001,Math.min(2.2,d*.045)*f);u.uF.value=f;u.uL.value=h;land.scale.y=h;low.position.y=-h},
+// the place under a point on the screen, as [lat, lon]
+ground(x,y){q.set(x/W*2-1,1-y/H*2,.5).unproject(cm).sub(cm.position);if(q.y>-.02*q.length())return null;const k=-cm.position.y/q.y;return[LA-(cm.position.z+q.z*k)/U,LO+(cm.position.x+q.x*k)/U]},
 screen(p){q.copy(p).project(cm);return{x:(q.x*.5+.5)*W,y:(-q.y*.5+.5)*H,v:q.z<1}},
 draw(t,dt){u.uT.value=calm?0:t/1000;if(o.earth)u.uE.value=Math.min(1,u.uE.value+dt*1.2);if(o.map)u.uM.value=Math.min(1,u.uM.value+dt*1.2);/* resizing wipes the canvas, so do it before drawing, never after */if(dt>0&&dt<.09&&pr>.8){slow=slow*.94+dt*60;if(slow>25){pr=Math.max(.8,pr*.8);slow=16;gr.setPixelRatio(pr)}}gr.render(sc,cm)}})};
