@@ -118,7 +118,8 @@ Every line on one site. The front page began as a drawn platform and became a 3D
 | **3.6** | 25 Dec | **Sound on, and all aboard.** Ten original tunes, one for each part of the country, with waves, birds, ports and towns behind them. The station list is now a ride past the real 3D stations, for KTM Selat and KBK. Both railways share one page, addresses are shorter, and every page has a way home. | `e3338d6` |
 | **3.7** | 25 Dec | **One smooth crossing.** Going from KTM Selat to KBK is now one movement: the map zooms out, glides over the sea and zooms in, and panels wait until it lands. KBK no longer has a page of its own. It shares one with KTM Selat. A *Lines* menu on every page reaches every line, and links to KakiLima and 7YMERA. | `a6e82e1` |
 | **3.8** | 26 Dec | **Selamat datang.** Trains now arrive to a chime in the sound of a caklempong and gong, and a Malay voice welcomes you to each line and station. The front page has a big *Experience with sound* button. | `001b892` |
-| **3.9** | 26 Dec | **Free to roam.** The shared map moves like a real one: drag, throw, zoom, and dive through clouds into a station that now stands in a whole landscape. LRT Laluan Ipoh opens on the Kinta Valley in 3D. Every line has its own jingle. | this version |
+| **3.9** | 26 Dec | **Free to roam.** The shared map moves like a real one: drag, throw, zoom, and dive through clouds into a station that now stands in a whole landscape. LRT Laluan Ipoh opens on the Kinta Valley in 3D. Every line has its own jingle. | `a14b60f` |
+| **3.10** | 26 Dec | **Melaka, for real.** Tram Melaka gets a 3D city built from satellite pictures and mapped buildings, a longer route and six new stops, from the tiger bank at the zoo to the red square. New voices welcome you on every line. | this version |
 
 Tried and dropped along the way (still in git history): the globe, the fall from orbit, the drawn platform, a scroll through the four building phases, and a hand-drawn map that lost to the real satellite one. The design sheets are on the site, under *Early concepts*.
 
@@ -158,9 +159,9 @@ Bayu is the wind, for Sabah, the land below the wind. Kenyalang is the hornbill,
 |---|---|
 | ![Bintulu station turning around, with roofs like woven sun hats](docs/gif/bintulu.gif) | ![Tanjung Aru station turning around, with arches from yellow to pink](docs/gif/tanjung-aru.gif) |
 
-### Melaka Heritage Line (`melaka.html`)
+### Tram Melaka (`melaka.html`)
 
-A ground-level tram from Ayer Keroh to the old town: about 11 km and four stops. Two of the stops are in 3D. The street on this page is imagined, not drawn from real buildings.
+A ground-level tram from KTM Selat at Ayer Keroh to the old town: about 18 km and seven stops, all in 3D. The page opens on a 3D Melaka with its real streets and buildings. The stops borrow from the places around them and aren't copies.
 
 ### LRT Elmina (`elmina.html`)
 
@@ -195,13 +196,13 @@ Then open <http://localhost:8000>. Opening the files directly won't work, becaus
 | `sound.js`, `music/` | Music and place sounds for every page. `music/src/compose.py` writes the tunes |
 | `stops/cut/` | Cut-out pictures of each 3D station for the ride |
 | `ipoh/` | LRT Laluan Ipoh, with its own models and pictures |
-| `melaka.html` | The Melaka tram |
+| `melaka.html`, `melaka/` | Tram Melaka: the 3D city and its seven stops |
 | `elmina.html`, `wishlist.html` | LRT Elmina and the Klang Valley wishlist |
 | `map.html`, `map.js` | The shared map of KTM Selat and KBK |
 | `borneo-line.js` | KBK's stops and lines |
 | `nav.js` | The *Lines* menu on every page |
 | `putrajaya.html` | The Putrajaya Monorail |
-| `slice.js` | The 3D viewer for LRT Elmina, the wishlist, KBK and Putrajaya |
+| `slice.js` | The 3D viewer for LRT Elmina, the wishlist, KBK, Putrajaya and Tram Melaka |
 | `pierce.js` | The flight through the clouds between pages |
 | `malaysia.js`, `malaysia/` | The 3D map of Malaysia, and its pictures |
 | `models/` | The stations (GLB), plus `area.glb` with shared trees, houses and cars |
@@ -227,4 +228,4 @@ Vercel leaves out `blender/`, `data/`, `docs/` and `archive/`.
 
 ## Credits
 
-Satellite imagery: Esri, Maxar, Earthstar Geographics. City lights at night: NASA. Malaysia outline: Natural Earth. Hills of the Kinta Valley: SRTM heights from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). Station positions on the wishlist map: Wikidata. Station announcements: made with [MMS text to speech, Malay](https://huggingface.co/facebook/mms-tts-zlm) by Meta, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), with a station-speaker effect added. Fonts on the newer pages: Saira Stencil One, Overpass, Chonburi, Baloo 2, Bowlby One and Righteous, licences in [`fonts/LICENSE.txt`](fonts/LICENSE.txt).
+Satellite imagery: Esri, Maxar, Earthstar Geographics. City lights at night: NASA. Malaysia outline: Natural Earth. Hills of the Kinta Valley: SRTM heights from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). Station positions on the wishlist map: Wikidata. Streets, route and buildings of Melaka: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL. Announcements: voices by [ElevenLabs](https://elevenlabs.io). Fonts on the newer pages: Saira Stencil One, Overpass, Chonburi, Baloo 2, Bowlby One and Righteous, licences in [`fonts/LICENSE.txt`](fonts/LICENSE.txt).

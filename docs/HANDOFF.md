@@ -16,7 +16,7 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 | `stops/cut/` | Transparent pictures of the 3D stations for the ride. Made with `blender/cutouts/`, so redo them if a model changes |
 | `ipoh.html`, `ipoh/` | LRT Laluan Ipoh, now part of this site and served at `/ipoh`. `ipoh.html` has `<base href="ipoh/">`, so its paths start in `ipoh/`. `ipoh/valley.js` draws the 3D Kinta Valley it opens on, `ipoh/valley/` holds the land, heights and station cut-outs (made by the scripts in `blender/valley/`). It began as a copy of `7YMERA/lrtlaluanipoh-my` at `c5bde79` |
 | `land.js` | The world around a round station: ground to the horizon, sea or river, tracks, road, trees, the gerbang and drop-off. Used by `ktmkbk.html` and by the 3D pop-ups in `slice.js`. A new round station needs a line in `PL` and `AR` there, or it floats alone on its disc |
-| `melaka.html` | The Melaka tram. The street is imagined, not drawn from real buildings |
+| `melaka.html`, `melaka/` | Tram Melaka: the 3D city and seven stops. `melaka-street.html` is its first page, a drawn street |
 | `elmina.html` | LRT Elmina. Scrolling moves a camera from the street down to the platform |
 | `wishlist.html` | The Klang Valley wishlist map, and LRT Bangi–Semenyih |
 | `nav.js` | The Lines menu, on every page. A page puts `<span data-nav></span>` in its header. Its foot links to KakiLima and 7YMERA, Najmi's other two big sites |
@@ -39,7 +39,9 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
   3. "Laluan ini menghala ke UiTM Perak". The last stop is the tune of it: **UiTM** goes up high, then **Perak** slows down and settles
   - Malaysian Malay, not Indonesian: a last "a" is said like "e" (saya is "saye", Melaka is "Melake"). LRT is run together, "elarti", not three separate letters
   - It has to sound enthusiastic. Najmi found the first voices flat
-  - The clips on the site are still the first voice. New samples in this style wait for Najmi's ear. They come from Mesolitica's malay-VITS model, whose page states no licence, so settle that before publishing any
+  - **Voices [Najmi picked them]: only Zain and Vyrantinie, from ElevenLabs.** Zain says the front page, KTM Selat, KBK and their stations. Vyrantinie says every other line. Voice ids `5AJNmy3mzgQSxSMUy4q7` and `Iz6sgrDWkBkgxoO7eJ3r`, model `eleven_v4`
+  - Write letters with dots so they're read out: "U.I.T.M.", "L.R.T.", "K.T.M."
+  - `music/src/cut.py` cuts a long take into clips. The free ElevenLabs plan is for non-commercial use with credit, so keep the credit on the front page and in the README
 - **KBK has no page of its own** (Najmi, 25 December 2026: a separate one is counter-intuitive). `ktmkbk.html` holds both. `#ktm` and `#kbk` pick a line, `#stations` and `#stops` go to the ride, `#bintulu` and `#tanjung-aru` open in 3D there. The old scrolling page is on the early concepts page
 - **The shared map moves like a map [Najmi].** Drag to move, wheel or pinch to zoom to where you point, a throw glides. That is the free camera, `F` and `roam()` in `map.js`. Zooming down on a station with a model goes through clouds into it (`dive()`, `Pierce.through`), and pulling all the way back out of a station rises to the map again (`Slice.leave`). The buttons, the edge push and picking a station still fly the camera along one spring from KTM Selat (0) to KBK (1); `fr` blends between the two, so nothing jumps. Panels hide during those flights (`off()`, `land()`), never while someone is dragging
 - **A way home:** every page and view has the yellow train sign, linking to `index.html`. Keep it on anything new
@@ -134,7 +136,7 @@ Lengths are measured from approximate lines. See `data/routes.geojson` and `docs
 | Phase 4: Port Klang to Taiping | 255 km | Only if budget allows |
 | Bagan Datuk bus | 27 km | Express bus from Teluk Intan, timed to meet the trains |
 | Taiping to Butterworth | 80 km | Shares KTM's existing track |
-| Melaka Heritage Line | 11 km | Tram |
+| Tram Melaka | 18 km | Tram |
 | LRT Laluan Ipoh | 32 km rail, 39 km bus | Separate project |
 
 **Express stops:** Butterworth, Taiping, Manjung, Teluk Intan, Kuala Selangor, Port Klang, KLIA, Port Dickson, Ayer Keroh, Muar, Batu Pahat, Iskandar Puteri.
@@ -162,18 +164,23 @@ No Intercity service: ETS does that job, and a fourth speed on the same track ad
 
 **Express times,** assuming a 110 km/h average including stops: KLIA to Ayer Keroh 50 min, Port Klang to Ayer Keroh 1 hr 15, Ayer Keroh to Batu Pahat 50 min, Batu Pahat to Iskandar Puteri 50 min, Port Klang to Iskandar Puteri about 3 hr.
 
-## 5. Melaka Heritage Line
+## 5. Tram Melaka (`melaka.html`)
 
-Ayer Keroh hub, Zoo Melaka and MITC, Melaka Sentral, edge of the old town by the river. About 11 km, 25 to 30 minutes.
+**[Najmi, 26 December 2026]:** the page was neglected, so "build Tram Melaka to its fullest". It was the Melaka Heritage Line, part of the KTM Selat page. Now KTM Selat only says "Check out Tram Melaka" and links here. `ktmkbk.html#melaka-old-town` forwards to `melaka.html#old-town`.
+
+Seven stops, about 18.3 km: Ayer Keroh (0), Zoo Melaka (1.5), Bukit Beruang (7.2), Al-Azim (12.4), Melaka Sentral (15.1), Kampung Morten (17.7), Old Town (18.3). 45 to 50 minutes is our estimate at 22 to 25 km/h with stops. The route follows real roads from OpenStreetMap, except the first leg. Nobody has checked that a tram fits on them.
 
 It should be a **ground-level tram, not an LRT**. An LRT needs fenced-off track, which doesn't suit narrow heritage streets. A full KTM train through the UNESCO area would mean demolition and vibration.
 
-- Trams in Peranakan colours with new tile patterns by local artists
-- Last stop in the style of an old Malayan railway station
-- One ticket for ETS, tram and river cruise
-- Later trams on Jonker Walk nights
+- **City scene:** `melaka/city.js`, with its data in `melaka/city/`. `blender/melaka-city/` holds the scripts that made it: `get.py` fetches, `route.py` finds the way along the roads, `build.py` writes the ground, heights and `buildings.bin`. `cut.js` takes the cut-out pictures of the stops
+- **Stops:** `blender/melaka.js` draws them and `python3 melaka.py <name>` builds them, then `node shrink.mjs <name>`. The building kit is shared with `stations.js`. Ayer Keroh is KTM Selat's own model
+- **3D view:** the shared `slice.js` viewer, kept inside the page with `Slice.embed`, `at` and `view`. The land around is in `land.js`, with `tram:2` for track set flush in grass or paving
+- Battery trams with a charging arm at each stop, so no wires near the old streets
+- **Old versions are kept:** the drawn street is `melaka-street.html` and the first old town station opens at `melaka.html#melaka-old-town`. Both are linked from the page's early concepts
 
-Earlier attempts: a tram from Ayer Keroh to Banda Hilir planned in 2010, and a 19 km system put to the public in 2023. No sign was found that either was built. Check again before publishing claims about them.
+Sources for the stops: Kampung Morten https://en.wikipedia.org/wiki/Kampung_Morten, Zoo Melaka https://en.wikipedia.org/wiki/Malacca_Zoo, Al-Azim https://en.wikipedia.org/wiki/Al_Azim_Mosque (its roof colour wasn't confirmed, ours is inspired by it), MMU https://en.wikipedia.org/wiki/Multimedia_University, Melaka Sentral https://en.wikipedia.org/wiki/Melaka_Sentral.
+
+Earlier attempts: a tram from Ayer Keroh to Banda Hilir planned in 2010, and a 19 km system put to the public in 2023. No news of progress was found after early 2024. Check again before publishing claims about them.
 
 ## 6. Community and growth
 

@@ -45,6 +45,10 @@
       "destination": "/melaka.html"
     },
     {
+      "source": "/melaka-street",
+      "destination": "/melaka-street.html"
+    },
+    {
       "source": "/elmina",
       "destination": "/elmina.html"
     },

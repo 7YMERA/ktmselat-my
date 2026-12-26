@@ -8,10 +8,10 @@ import {mkdirSync,statSync} from 'fs';
 await Promise.all([MeshoptDecoder.ready,MeshoptEncoder.ready,MeshoptSimplifier.ready]);
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder,'meshopt.encoder':MeshoptEncoder});
 mkdirSync('../models/front',{recursive:true});
-for(const [src,out,ratio] of [['../models/port-dickson.glb','selat',.55],['../ipoh/models/ipoh.glb','ipoh',.2],['../models/bintulu.glb','kbk',.55],['../models/melaka-old-town.glb','melaka',.55],['../models/elmina-central-park.glb','elmina',.55]].filter(q=>!process.argv[2]||process.argv.includes(q[1]))){
+for(const [src,out,ratio,error=.0012] of [['../models/port-dickson.glb','selat',.55],['../ipoh/models/ipoh.glb','ipoh',.2],['../models/bintulu.glb','kbk',.55],['../models/old-town.glb','melaka',.4,.0015],['../models/elmina-central-park.glb','elmina',.55]].filter(q=>!process.argv[2]||process.argv.includes(q[1]))){
   const d=await io.read(src),R=d.getRoot();
   await d.transform(dequantize(),flatten(),dedup());
-  await d.transform(palette({min:2}),join({keepNamed:false,keepMeshes:false}),weld(),simplify({simplifier:MeshoptSimplifier,ratio,error:.0012}),prune());
+  await d.transform(palette({min:2}),join({keepNamed:false,keepMeshes:false}),weld(),simplify({simplifier:MeshoptSimplifier,ratio,error}),prune());
   const f=`../models/front/${out}.glb`;await d.transform(meshopt({encoder:MeshoptEncoder,level:'medium'}));await io.write(f,d);
   let t=0,n=0;for(const m of R.listMeshes())for(const p of m.listPrimitives()){n++;t+=(p.getIndices()||p.getAttribute('POSITION')).getCount()/3}
   console.log(out,(statSync(f).size/1024|0)+' KB',n+' parts',(t|0)+' triangles');
