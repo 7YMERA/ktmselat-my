@@ -55,6 +55,8 @@ Updated 23 December 2026. Covers the whole discussion from first note to first 3
 - **Showcase:** `docs/showcase/` has the tour of the site as MP4 and WebM (1280 x 720, no sound) and a poster picture, for the README and for Najmi's portfolio. `docs/gif/showcase.gif` is the short loop of it. Vercel leaves `docs/` out, so other sites should copy the files, not link to them
 - **Front page models:** `models/front/` holds light copies of five stations, 1.4 to 2 MB each. After changing one of those stations, run `node front.mjs <selat|ipoh|kbk|melaka|elmina>` in `blender/`
 - **No drawn front page:** the first one was a flat platform. Najmi called it plain for a site full of 3D (25 December 2026). It's kept on the concepts page
+- **Why trains (`#why`):** Najmi's meme (`train-meme.webp`, the same picture KakiLima uses) and East Coast Rail Link ticket sales, right after the ride. His caption and the "great tradeoff" line stay word for word. The three trains are drawn to scale by `--w`
+  - Figures are from Malay Mail, 6 and 12 December 2026: nearly 40,000 in 3 hours, 72,646 by midnight, 120,000 in 7 days. They are tickets sold, not people carried, and don't prove demand for our lines. Keep saying so
 - **Without 3D**, the front page shows station pictures. With reduced motion, nothing moves unless you scroll
 
 **Live since 25 December 2026.** Two loose ends: `ktmselat-my.vercel.app` answers 404 since the rename, so old shared links break until Najmi adds that address back to the Vercel project; and the old LRT site still runs on its own and should redirect to `/ipoh/index.html`.

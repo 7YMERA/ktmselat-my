@@ -60,7 +60,7 @@ The idea is still the same. Almost everything else has been rebuilt since.
 
 ## Version history
 
-**Current version: 3.9.** The old versions below were started up again from git and recorded, so you can watch them move. The first number changes when the site changes character. The second goes up for a major overhaul or a notable new feature. Small fixes don't get a number. To see a version's changes, run `git show <commit>`.
+**Current version: 3.10.** The old versions below were started up again from git and recorded, so you can watch them move. The first number changes when the site changes character. The second goes up for a major overhaul or a notable new feature. Small fixes don't get a number. To see a version's changes, run `git show <commit>`.
 
 ### Early versions (1.x): KTM Selat, station by station
 
@@ -119,7 +119,7 @@ Every line on one site. The front page began as a drawn platform and became a 3D
 | **3.7** | 25 Dec | **One smooth crossing.** Going from KTM Selat to KBK is now one movement: the map zooms out, glides over the sea and zooms in, and panels wait until it lands. KBK no longer has a page of its own. It shares one with KTM Selat. A *Lines* menu on every page reaches every line, and links to KakiLima and 7YMERA. | `a6e82e1` |
 | **3.8** | 26 Dec | **Selamat datang.** Trains now arrive to a chime in the sound of a caklempong and gong, and a Malay voice welcomes you to each line and station. The front page has a big *Experience with sound* button. | `001b892` |
 | **3.9** | 26 Dec | **Free to roam.** The shared map moves like a real one: drag, throw, zoom, and dive through clouds into a station that now stands in a whole landscape. LRT Laluan Ipoh opens on the Kinta Valley in 3D. Every line has its own jingle. | `a14b60f` |
-| **3.10** | 26 Dec | **Melaka, for real.** Tram Melaka gets a 3D city built from satellite pictures and mapped buildings, a longer route and six new stops, from the tiger bank at the zoo to the red square. New voices welcome you on every line. | this version |
+| **3.10** | 26 Dec | **Melaka, for real.** Tram Melaka gets a 3D city built from satellite pictures and mapped buildings, a longer route and six new stops, from the tiger bank at the zoo to the red square. New voices welcome you on every line. | `33c96a1` |
 
 Tried and dropped along the way (still in git history): the globe, the fall from orbit, the drawn platform, a scroll through the four building phases, and a hand-drawn map that lost to the real satellite one. The design sheets are on the site, under *Early concepts*.
 
