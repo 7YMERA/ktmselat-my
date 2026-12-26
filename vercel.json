@@ -61,6 +61,10 @@
       "destination": "/wishlist.html"
     },
     {
+      "source": "/studies",
+      "destination": "/studies.html"
+    },
+    {
       "source": "/ipoh",
       "destination": "/ipoh.html"
     }

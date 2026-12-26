@@ -66,7 +66,7 @@ The idea is still the same. Almost everything else has been rebuilt since.
 
 ## Version history
 
-**Current version: 3.16.** The old versions below were started up again from git and recorded, so you can watch them move. The first number changes when the site changes character. The second goes up for a major overhaul or a notable new feature. Small fixes don't get a number. To see a version's changes, run `git show <commit>`.
+**Current version: 3.17.** The old versions below were started up again from git and recorded, so you can watch them move. The first number changes when the site changes character. The second goes up for a major overhaul or a notable new feature. Small fixes don't get a number. To see a version's changes, run `git show <commit>`.
 
 ### Early versions (1.x): KTM Selat, station by station
 
@@ -132,6 +132,7 @@ Every line on one site. The front page began as a drawn platform and became a 3D
 | **3.14** | 27 Dec | **The train always comes.** Every flight waits for the train, keeps it on screen while the next page loads, then lets it burst past. Full 3D is the default everywhere, with a 3D switch that rebuilds the train as it changes version. | `6a3a756` |
 | **3.15** | 27 Dec | **Sound on by default.** Music starts with the first press anywhere, and every visit begins with sound again. | `46b373c` |
 | **3.16** | 27 Dec | **Every saucer is full.** The station ride waits until all its stations are loaded, and nine KBK stops got their first design. KLIA has its whole airport behind it. The tram's last stop is now Kota Lama, with a new recording. | `c4dcd4c` |
+| **3.17** | 27 Dec | **Not just a daydream.** A new page of studies and news, with a link for every number, what is on record for each line, and what goes against us. | `HASH` |
 
 Tried and dropped along the way (still in git history): the globe, the fall from orbit, the drawn platform, a scroll through the four building phases, and a hand-drawn map that lost to the real satellite one. The design sheets are on the site, under *Early concepts*.
 
