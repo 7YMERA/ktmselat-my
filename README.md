@@ -129,7 +129,7 @@ Every line on one site. The front page began as a drawn platform and became a 3D
 | **3.11** | 26 Dec | **The trailer.** Forty seconds, all six railways, with the site's own music. Open it from the front page or send people the link. | `5ebdfe8` |
 | **3.12** | 27 Dec | **Hear the stations.** Every station with a recording has a Play announcement button. Tram Melaka turns old town red with a new logo, and the tram and Ipoh pages get a proper phone layout. The six line logos become one set. | `da1661d` |
 | **3.13** | 27 Dec | **Light on its feet.** A low-poly version with stations on their round base, and a switch in the Lines menu. The train above the clouds waits until the next page is ready, and carriage doors shut between stops. | `21f370c` |
-| **3.14** | 27 Dec | **The train always comes.** Every flight waits for the train, keeps it on screen while the next page loads, then lets it burst past. Full 3D is the default everywhere, with a 3D switch that rebuilds the train as it changes version. | |
+| **3.14** | 27 Dec | **The train always comes.** Every flight waits for the train, keeps it on screen while the next page loads, then lets it burst past. Full 3D is the default everywhere, with a 3D switch that rebuilds the train as it changes version. | `6a3a756` |
 
 Tried and dropped along the way (still in git history): the globe, the fall from orbit, the drawn platform, a scroll through the four building phases, and a hand-drawn map that lost to the real satellite one. The design sheets are on the site, under *Early concepts*.
 
