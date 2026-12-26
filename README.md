@@ -127,7 +127,7 @@ Every line on one site. The front page began as a drawn platform and became a 3D
 | **3.9** | 26 Dec | **Free to roam.** The shared map moves like a real one: drag, throw, zoom, and dive through clouds into a station that now stands in a whole landscape. LRT Laluan Ipoh opens on the Kinta Valley in 3D. Every line has its own jingle. | `a14b60f` |
 | **3.10** | 26 Dec | **Melaka, for real.** Tram Melaka gets a 3D city built from satellite pictures and mapped buildings, a longer route and six new stops, from the tiger bank at the zoo to the red square. New voices welcome you on every line. | `33c96a1` |
 | **3.11** | 26 Dec | **The trailer.** Forty seconds, all six railways, with the site's own music. Open it from the front page or send people the link. | `5ebdfe8` |
-| **3.12** | 27 Dec | **Hear the stations.** Every station with a recording has a Play announcement button. Tram Melaka turns old town red with a new logo, and the tram and Ipoh pages get a proper phone layout. | `da1661d` |
+| **3.12** | 27 Dec | **Hear the stations.** Every station with a recording has a Play announcement button. Tram Melaka turns old town red with a new logo, and the tram and Ipoh pages get a proper phone layout. The six line logos become one set. | `da1661d` |
 
 Tried and dropped along the way (still in git history): the globe, the fall from orbit, the drawn platform, a scroll through the four building phases, and a hand-drawn map that lost to the real satellite one. The design sheets are on the site, under *Early concepts*.
 
